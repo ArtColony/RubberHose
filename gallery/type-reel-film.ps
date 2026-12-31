@@ -59,7 +59,7 @@
 /chorus { pale                 % set wide enough that every letter has room for its elbows
   0 1 6 { /i exch def (SO LONG) i get dup 32 eq { pop } { /c_ exch def
     /u t2 i .1 mul sub def u 0 gt {
-    gsave i 136 mul 78 add i 1 gt { 60 sub } if u .5 lt { 1 u .5 div sub dup mul 500 mul add } if 132 translate .58 dup scale 0 -4 54 rh.bar
+    gsave i 136 mul 102 add i 1 gt { 60 sub } if u .5 lt { 1 u .5 div sub dup mul 500 mul add } if 132 translate .53 dup scale 0 -4 54 rh.bar
       << /glyph 1 string dup 0 c_ put cvn /gx i 3 sub -.2 mul >> letter.rest rh.pose
       [ [0 /idle] [.6 i .08 mul add /celebrate .25] [3.4 i .12 mul add /farewell .3] ] u rh.direct [ 1.2 i .37 mul add 4.6 ] u rh.blinks letter.draw grestore } if } ifelse } for
   B 60 scalefont setfont .2 setgray (Help yourself) 480 600 rh.cshow } bind def

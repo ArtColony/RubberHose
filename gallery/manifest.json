@@ -14,7 +14,7 @@
    "alt": "Lucky and Professor Hoot in portrait frames beside a colour backgammon board", "text": "Lucky and Hoot play backgammon in GamingDen, an ArtColony program with its own room, rules and board. The voices are synthetic. 50 seconds."},
   {"id": "studio", "section": "elsewhere", "title": "In the Studio", "video": true, "file": "gallery/studio.mp4", "poster": 9.1, "source": "scripts/take.py",
    "alt": "Professor Hoot on a small stage, wings out, startled", "text": "The Professor listens, thinks, lectures, is interrupted and answers. A scripted take through psavatar, the program that lets you talk to him yourself. 14 seconds."},
-  {"id": "type-reel", "section": "pictures", "title": "Letters That Move", "video": true, "poster": 25, "source": "gallery/type-reel-film.ps", "score": "score/type-reel.ps",
+  {"id": "type-reel", "section": "pictures", "title": "Letters That Move", "video": true, "poster": 28.4, "source": "gallery/type-reel-film.ps", "score": "score/type-reel.ps",
    "alt": "The letters of SO LONG jump and wave on their own legs", "text": "Two typefaces, what can be done to them, and some letters with legs. 30 seconds."},
   {"id": "lucky", "section": "cast", "title": "Lucky", "image": "lucky-sheet.png", "source": "cast/lucky/model.ps", "voice": "fixtures/den/00.wav",
    "alt": "Model sheet of Lucky, a die in a straw boater and spats", "text": "A die who runs the game on the corner. His face is the side with one spot, and the spot is his nose. He plays everything to the back row."},

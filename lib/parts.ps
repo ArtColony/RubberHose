@@ -38,13 +38,15 @@
             { rh.flips k known { i 3 eq p q add 0 eq and } { false } ifelse { late { q } { p } ifelse } { p q p sub u mul add } ifelse }  % a flip of -1 to 1 switches
             { late { /q load } { /p load } ifelse } ifelse } for ] put }
         { late { R k /v load put } if } ifelse } ifelse } ifelse } forall
+  % what was kept or switched is copied, so that nobody who writes on this pose writes on a key
+  R { dup type /arraytype eq 1 index xcheck not and { dup length array copy R 3 1 roll put } { pop pop } ifelse } forall
   R end
 } bind def
 
 % ---- limbs -------------------------------------------------------------------
 % x0 y0 x1 y1 length side rh.bend mx my
 %   Where the middle of a boneless limb of fixed length goes. side 1 bows to the left of
-%   the way from start to end, -1 to the right. Pulled past its length, it goes straight.
+%   the way from start to end, -1 to the right. Pulled past its length, it keeps a shallow bow.
 /rh.bend {
   12 dict begin /sd exch def /lng exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
   /dx x1 x0 sub def /dy y1 y0 sub def /d dx dup mul dy dup mul add sqrt 1e-3 add def

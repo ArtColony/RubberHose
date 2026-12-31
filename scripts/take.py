@@ -6,12 +6,12 @@
 It goes through psavatar's own replay, with our cast and adapter: the same drawing and acting as the live window.
 It is a scripted take, not a live conversation. Lucky, off stage, asks the questions.
 """
-import json, re, shutil, subprocess, wave
+import json, os, re, subprocess, tempfile, wave
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-APP, DIR, OUT = ROOT / "build/psavatar", ROOT / "build/studio-take", ROOT / "gallery/studio.mp4"
+APP, OUT = ROOT / "build/psavatar", ROOT / "gallery/studio.mp4"
 LENGTH, CUT = 14.2, 8.6     # seconds; CUT is when he is interrupted
 cues = (ROOT / "fixtures/speech/cues.ps").read_text()
 den = (ROOT / "fixtures/den/lines.ps").read_text()
@@ -49,14 +49,15 @@ def main():
                 if not cut or t0 + t < cut:
                     ev.append((t0 + t, "viseme", s, 1, (min(t0 + u, cut) if cut else t0 + u) - t0 - t))
     ev = sorted(ev + FACE, key=lambda e: e[0])
-    shutil.rmtree(DIR, ignore_errors=True)           # ours: made by this script
-    DIR.mkdir(parents=True)
+    tmp = tempfile.TemporaryDirectory(prefix="take-", dir=ROOT / "build"); DIR = Path(tmp.name) / "clip"; DIR.mkdir()
     with wave.open(str(DIR / "voice.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(np.clip(mix, -32000, 32000).astype("<i2").tobytes())
     (DIR / "events.jsonl").write_text("".join(json.dumps({"v": 1, "turn": 0, "seq": n + 1, "at_us": int(t * 1e6), "kind": k, "name": s, "intensity": a, "duration_us": max(1000, int(d * 1e6))}) + "\n" for n, (t, k, s, a, d) in enumerate(ev)))
     (DIR / "clip.json").write_text(json.dumps({"v": 1, "asset": 1, "actor": "hoot", "turn": 0, "seed": 73, "duration_us": int(LENGTH * 1e6), "view": False, "audio": "voice.wav", "initial": "neutral"}))
-    OUT.unlink(missing_ok=True)
-    subprocess.run(["target/release/psavatar", "replay", str(DIR), str(OUT)], cwd=APP, check=True)
+    film = Path(tmp.name) / "studio.mp4"
+    subprocess.run(["target/release/psavatar", "replay", str(DIR), str(film)], cwd=APP, check=True)
+    os.replace(film, OUT)                            # the old film stays until there is a new one
+    tmp.cleanup()
 
 
 if __name__ == "__main__":

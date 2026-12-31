@@ -6,11 +6,12 @@
     python3 scripts/package.py psavatar CHECKOUT     install the talking characters in a psavatar checkout
     python3 scripts/package.py gamingden CHECKOUT    install those with table talk in a GamingDen checkout
 
-They refuse to replace any file there that they did not put there themselves, or that has been edited since.
+They refuse to replace any file there that they did not put there themselves, or that has been edited since, and a
+failed install leaves the checkout as it was.
 The last two add files, and an entry each in psavatar's cast/approved.json. Classic characters are never
 installed: psavatar takes original characters only.
 """
-import hashlib, json, re, shutil, subprocess, sys
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,24 +81,61 @@ UNIT = ["jaw", "roundness", "blink", "view"]
 DEPS = ["core", "expressions", "features/face", "styles/hose", "styles/hose_close"]
 
 
-RECORD = "cast/rubberhose.json"
+RECORD, MAKER = "cast/rubberhose.json", "RubberHose scripts/package.py"
 
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def install(home, targets, work):
-    """Run work only if every target is new, or exactly what we left there last time."""
+def install(home, targets, work, also=()):
+    """Make everything beside the checkout first, then put it in place, or put back what was there.
+
+    We replace only files that are not there yet, or are exactly what we left last time. `also` names files that belong to
+    the checkout and that work() edits."""
     record = home / RECORD
-    ours = json.loads(record.read_text()) if record.is_file() else {}
-    foreign = [t for t in targets if (home / t).exists() and ours.get(t) != sha(home / t)]
+    for t in [*targets, *also, RECORD]:
+        at = home
+        for part in Path(t).parts:
+            at /= part
+            if at.is_symlink():
+                raise SystemExit(f"not installed: {at} is a link, and we write only inside the checkout")
+    ours = {}
+    if record.exists():
+        try:
+            d = json.loads(record.read_text())
+            assert d["made by"] == MAKER
+            ours = {t: list(h) for t, h in d["files"].items()}      # a file may be the old or the new one, if we were stopped half way
+        except (ValueError, KeyError, TypeError, AttributeError, AssertionError):
+            raise SystemExit(f"not installed: {record} is not our record")
+    foreign = [t for t in targets if (home / t).exists() and sha(home / t) not in ours.get(t, [])]
     if foreign:
         raise SystemExit(f"not installed: these files in {home} are not ours, or were edited since:\n  " + "\n  ".join(foreign))
-    try:
-        work(home)
-    finally:
-        record.write_text(json.dumps({t: sha(home / t) for t in targets if (home / t).is_file()}, indent=2) + "\n")
+    with tempfile.TemporaryDirectory(prefix=".rubberhose-", dir=home) as tmp:
+        stage = Path(tmp)
+        shutil.copytree(home / "lib", stage / "lib", ignore=lambda d, names: [n for n in names if (Path(d) / n).is_symlink()])
+        for t in [*also, *targets]:
+            (stage / t).parent.mkdir(parents=True, exist_ok=True)
+        for t in also:
+            shutil.copy(home / t, stage / t)
+        work(stage)                                             # nothing in the checkout has changed yet
+        new = {t: sha(stage / t) for t in targets}              # and every file must have been made
+
+        def note(files):                                        # files we no longer install stay on the record: they are still ours
+            (stage / "record").write_text(json.dumps({"made by": MAKER, "files": {**ours, **files}}, indent=2) + "\n")
+            os.replace(stage / "record", record)
+        note({t: [*ours.get(t, []), h] for t, h in new.items()})
+        was = {}
+        try:
+            for t in [*targets, *also]:
+                (home / t).parent.mkdir(parents=True, exist_ok=True)
+                was[t] = (home / t).read_bytes() if (home / t).exists() else None
+                os.replace(stage / t, home / t)
+        except BaseException:
+            for t, b in was.items():
+                (home / t).unlink(missing_ok=True) if b is None else (home / t).write_bytes(b)
+            raise
+        note({t: [h] for t, h in new.items()})
 
 
 def talkers():
@@ -118,7 +156,7 @@ def actors(home):
     for id, d in talkers().items():
         a = d["psavatar"]
         to = home / "cast" / id
-        to.mkdir(exist_ok=True)
+        to.mkdir(parents=True, exist_ok=True)
         spread, eye, top = a["figure"]
         (to / "model.ps").write_text((ROOT / f"cast/{id}/model.ps").read_text() + f"\n/{id} {d['rest']} {{ {d['draw']} }} [{spread} {eye} {top}] hose.actor\n")
         (to / "load.ps").write_text("".join(f"(lib/{x}.ps) run\n" for x in deps) + f"(cast/{id}/model.ps) run\n")
@@ -139,7 +177,7 @@ def actors(home):
 def psavatar(home):
     if not (home / "cast/approved.json").is_file():
         raise SystemExit(f"{home} is not a psavatar checkout")
-    install(home, STYLES + [f"cast/{id}/{f}" for id in talkers() for f in ACTOR + ["profile.json"]], to_psavatar)
+    install(home, STYLES + [f"cast/{id}/{f}" for id in talkers() for f in ACTOR + ["profile.json"]], to_psavatar, also=["cast/approved.json"])
 
 
 def to_psavatar(home):
@@ -167,7 +205,7 @@ def to_gamingden(home):
         if not talk.is_file():
             continue
         p = home / "personas" / id
-        p.mkdir(exist_ok=True)
+        p.mkdir(parents=True, exist_ok=True)
         shutil.copy(talk, p / "persona.ps")
         g = d["gamingden"]
         (p / "manifest.toml").write_text(

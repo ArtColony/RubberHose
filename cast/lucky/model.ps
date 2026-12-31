@@ -10,10 +10,11 @@
 %   /grin 0..1      teeth clenched in a wide smile; takes over from the mouth above 0.3
 %   /plain 0..1     the face goes in and leaves the plain side of a die: one pip, dead centre
 %   /limbs false    arms and legs tucked in, as when he rolls
+%   /doff 0..1      his right hand goes up to the brim and brings the boater down before him
 %   /hatup h  /hat false     the boater lifts, or has gone (it is /lucky.boater, to draw elsewhere)
 
 /lucky.rest << rh.stand { } forall
-  /turn 0.4 /gx 0.2 /smile 0.7 /brow 0.15 /asym 0.35 /grin 0 /plain 0 /tumble 0 /spin 0 /hat true /limbs true
+  /turn 0.4 /gx 0.2 /smile 0.7 /brow 0.15 /asym 0.35 /grin 0 /plain 0 /tumble 0 /spin 0 /hat true /doff 0 /limbs true
     /moods <<       % he plays everything to the back row
     /surprise { /q_ t -5 mul 2.718 exch exp def  1 150 .98 q_ 14 mul /splay H  -1 150 .98 q_ 14 mul /splay H
       1 /brow S 1 /lid S -.1 /smile S .9 /jaw S .9 /roundness S t 1500 mul sin q_ mul 26 mul /spin S 40 q_ 30 mul add /hatup S 1.14 /squash S 0 14 q_ 30 mul add B q_ 34 mul J }
@@ -23,7 +24,7 @@
       0 h_ 62 mul u_ .3 lt { u_ .3 div 180 mul sin -22 mul add } if B h_ 54 mul J h_ 26 mul /hatup S 1 h_ .1 mul add /squash S }
     /laugh { /h_ 4.2 W def  1 14 .72 h_ abs 14 mul /open H  -1 62 .5 0 /fist H   % slaps his own side
       1 /smile S .9 /jaw S 1 /blink S .7 /brow S 13 h_ 3 mul add /lean S -9 /tumble S 0 h_ 6 mul B h_ abs 9 mul /hatup S }
-    /sadness { false /hat S  1 -36 .8 0 /hold H  -1 -36 .8 0 /hold H { gsave 14 40 translate 180 rotate lucky.boater grestore } /holdR S   % bareheaded, hat in both hands, for the gallery
+    /sadness { 1 /doff S  1 20 .8 0 /hold H  -1 20 .8 0 /hold H   % bareheaded, hat in both hands, for the gallery
       -.9 /smile S .7 /brow S -.5 /lid S .9 /gy S 9 .4 W 3 mul add /lean S 0 -6 .4 W 3 mul add B .94 /squash S }
     /frustration { /h_ 2.4 W def  1 150 .8 h_ 20 mul /fist H  -1 150 .8 h_ -20 mul /fist H
       -1 /brow S -.4 /lid S -.8 /smile S .7 /jaw S 0 h_ abs 16 mul B h_ 7 mul /lean S h_ abs 18 mul /hatup S 1 h_ abs .1 mul add .06 sub /squash S } >>
@@ -140,13 +141,30 @@
 % the shoulder is wherever the cube's own edge is
 /lucky.sx { /yw_ turn 33 mul spin add def yw_ cos abs yw_ sin abs add lucky.r mul 1.11 mul 3 sub } bind def
 /lucky.armL { handL armL lucky.sx neg 50 104 6.6 6 rh.arm handL /holdL load /overL load { 4.6 rh.glove } rh.grip } bind def
+% /doff: from 0 to .4 the right hand travels to the brim; from there hand and boater come down together, and the left hand
+% meets them, until he holds it before him by the brim. hx_ hy_ ha_ is where it sits on his head.
+/lucky.ease { dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if dup dup mul exch 2 mul 3 exch sub mul } bind def
+/lucky.doffed { % hand side share lucky.doffed hand'     the hand, that share of the way to its end of the brim
+  /k_ exch def /g_ exch def /H_ exch def
+  /bx_ px_ pa_ cos 60 9 v_ mul add g_ mul mul add pa_ sin 4 mul sub def /by_ py_ pa_ sin 60 9 v_ mul add g_ mul mul add pa_ cos 4 mul add 14 v_ mul sub def
+  [ H_ 0 get bx_ H_ 0 get sub k_ mul add  H_ 1 get by_ H_ 1 get sub k_ mul add  H_ 2 get g_ 50 mul H_ 2 get sub k_ mul add  H_ 3 get  k_ .5 lt { H_ 4 get } { /hold } ifelse ] } bind def
+/lucky.doff { % after the body: his arms, and what they carry
+  /v_ doff .4 sub .6 div lucky.ease def
+  /px_ hx_ hip 0 get 6 add hx_ sub v_ mul add v_ 180 mul sin 34 mul add def /py_ hy_ 54 hy_ sub v_ mul add def /pa_ ha_ v_ 180 mul sin -40 mul add 4 ha_ sub v_ mul add def
+  /handR handR 1 doff .4 div lucky.ease lucky.doffed def /handL handL -1 doff .6 sub .4 div lucky.ease lucky.doffed def
+  handL armL lucky.sx neg 50 104 6.6 6 rh.arm handR armR lucky.sx 50 104 6.6 6 rh.arm
+  doff .4 ge { gsave px_ py_ translate pa_ rotate 1.12 dup scale lucky.boater grestore } if
+  handL null null { 4.6 rh.glove } rh.grip handR null null { 4.6 rh.glove } rh.grip } bind def
 /lucky.armR { handR armR lucky.sx 50 104 6.6 6 rh.arm handR /holdR load /overR load { 4.6 rh.glove } rh.grip } bind def
 
 % pose lucky.draw -
 /lucky.draw { {
+  /fig_ matrix currentmatrix def /hx_ 0 def /hy_ 0 def /ha_ 0 def
   limbs { footL legL -20 lucky.leg footR legR 20 lucky.leg
     backL { lucky.armL } if backR { lucky.armR } if } if
   gsave rh.body tilt 5 mul rotate 0 66 translate lucky.cube
-    hat { gsave turn 6 mul 12 sub 62 hatup add translate drag 9 add rotate 1.12 dup scale lucky.boater grestore } if grestore
-  limbs { backL not { lucky.armL } if backR not { lucky.armR } if } if
+    hat { gsave turn 6 mul 12 sub 62 hatup add translate drag 9 add rotate
+      0 0 transform fig_ itransform /hy_ exch store /hx_ exch store /ha_ drag 9 add tilt 5 mul add lean add store
+      doff .4 lt { 1.12 dup scale lucky.boater } if grestore } if grestore
+  limbs { doff .02 gt hat and { lucky.doff } { backL not { lucky.armL } if backR not { lucky.armR } if } ifelse } if
 } rh.perform } bind def

@@ -15,11 +15,11 @@ the backgammon film running beside the others:
 
 | | Frames | Time | Frames a second |
 |---|---|---|---|
-| *A Sure Thing* | 1368 | 30.0 s | 46 |
-| *Wet Paint* | 528 | 10.9 s | 49 |
-| Motion laboratory | 1200 | 21.3 s | 57 |
-| Letters That Move | 720 | 25.5 s | 28 |
-| *A Night at the Den* (1280 x 800, one core) | 1515 | 138 s | 11.0 |
+| *A Sure Thing* | 1368 | 28.7 s | 48 |
+| *Wet Paint* | 528 | 10.8 s | 50 |
+| Motion laboratory | 1200 | 24.0 s | 51 |
+| Letters That Move | 720 | 23.9 s | 30 |
+| *A Night at the Den* (1280 x 800, one core) | 1515 | 132 s | 11.5 |
 
 *Letters That Move* is slow because it cuts new fonts while it runs. The Den film remembers its game from frame to
 frame, so it cannot be shared out among cores; its room, board and rules are GamingDen's.

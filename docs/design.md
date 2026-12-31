@@ -80,8 +80,8 @@ sound needs Python 3 with numpy. Costs are in [performance.md](performance.md).
 
 ## Tests
 
-`tests/run.sh`, under fifteen seconds. Every public word leaves the stacks and the page as it found
-them. Every number in every character's rest pose draws at −1, 0 and 1. The same still and the same frame
+`tests/run.sh`, under fifteen seconds. The words tried in `tests/words.ps`, nearly all the public ones, leave the stacks, the page and
+the graphics state as they found them. Every number in every character's rest pose draws at −1, 0 and 1. The same still and the same frame
 come out byte for byte the same twice. Every mood draws on every figure, and an interrupted hand does
 not jump. Every gallery page and every example in the guides runs. Every package draws from its own folder. psanim's own check passes on each film. The band is in
 tune and on time. `scripts/stills.sh` makes fixed pictures to compare before and after a change

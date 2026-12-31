@@ -18,8 +18,8 @@
     /surprise { /q_ t .22 sub dup 0 lt { pop 0 } if -3 mul 2.718 exch exp def /on_ t .22 sub .17 div dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if dup dup mul exch 2 mul 3 exch sub mul def   % it takes a moment to arrive
       1 24 .8 0 on_ 0 eq { /relax } { /splay } ifelse H  -1 24 .8 0 on_ 0 eq { /relax } { /splay } ifelse H
       on_ q_ .35 mul .65 add mul /crane S on_ /tufts S on_ q_ mul /ruffle S on_ .9 mul -.2 add /lid S on_ .8 mul /brow S on_ .3 mul /jaw S on_ .9 mul /roundness S 0 /smile S on_ q_ mul 26 mul /hatup S }
-    /celebrate { /f_ 1.5 W def  1 148 f_ 10 mul add .8 0 /open H  -1 148 f_ 10 mul sub .8 0 /open H   % wings up, feet down, and now and then his head goes right round for joy
-      /u_ t 2.8 div dup floor sub def u_ .72 gt { u_ .72 sub .28 div dup dup mul exch 2 mul 3 exch sub mul 360 mul } { 0 } ifelse /swivel S
+    /celebrate { /f_ 1.5 W def  1 148 f_ 10 mul add .8 0 /open H  -1 148 f_ 10 mul sub .8 0 /open H   % wings up, feet down, and now and then his head goes right round for joy, and next time unwinds
+      /n_ t 2.8 div floor cvi def /u_ t 2.8 div n_ sub def u_ .72 gt { u_ .72 sub .28 div dup dup mul exch 2 mul 3 exch sub mul 360 mul } { 0 } ifelse n_ 2 mod 1 eq { 360 exch sub } if /swivel S
       .9 /smile S .55 /jaw S .6 /brow S 0 /lid S .8 /tufts S f_ .12 mul /tilt S 0 1.5 W abs 6 mul B .25 /crane S }
     /laugh { /h_ 5 W def  1 /chin 0 /relax K  -1 10 .8 0 /relax H   % into his wing
       .9 /blink S .8 /smile S .1 /jaw S .4 /brow S h_ .12 mul .3 sub /crane S 5 /lean S 0 h_ 2.6 mul B .25 h_ .1 mul add /ruffle S }

@@ -7,7 +7,7 @@ Each CLIPDIR is what `psavatar movie ID OUT.mp4 --save-clip` leaves behind. Writ
 adds /NAME [ [seconds /shape] ... ] to fixtures/speech/cues.ps, so a performance can be replayed without
 any speech engine.
 """
-import json, re, shutil, sys
+import json, re, sys
 from pathlib import Path
 if len(sys.argv) < 3: raise SystemExit(__doc__)
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
@@ -18,6 +18,7 @@ if f.exists():
 for a in sys.argv[2:]:      # every name first, before anything is written
     name, eq, _ = a.partition("=")
     if not eq or not re.fullmatch(r"[A-Za-z0-9_-]+", name): raise SystemExit(f"cues: {a!r} should be NAME=CLIPDIR, and NAME only letters, digits, _ and -")
+wavs = []
 for a in sys.argv[2:]:
     name, _, clip = a.partition("="); clip = Path(clip)
     cues, last, end = [], None, 0
@@ -29,7 +30,8 @@ for a in sys.argv[2:]:
     if not cues: raise SystemExit(f"cues: {clip} says nothing: it has no visemes")
     if last != "rest": cues.append(f"[{end / 1e6:.3f} /rest]")
     rows[name] = "[ " + " ".join(cues) + " ]"
-    shutil.copy(clip / "voice.wav", out / f"{name}.wav")
+    wavs.append(((clip / "voice.wav").read_bytes(), out / f"{name}.wav"))
+for b, to in wavs: to.write_bytes(b)        # only now: a bad clip leaves everything as it was
 f.write_text("%!PS\n% Mouth cues made by scripts/cues.py from psavatar performances: seconds from the start of NAME.wav.\n"
              "% The voices are Flite's, synthetic, reading lines written for this project.\n" + "".join(f"/{k} {v} def\n" for k, v in sorted(rows.items())))
 print("wrote", f, *sorted(rows))

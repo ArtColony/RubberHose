@@ -13,7 +13,7 @@ if [ ! -d $H ]; then
 fi
 [ "$(git -C $H rev-parse HEAD)" = $REV ] || { echo "$H is not at $REV" >&2; exit 1; }
 # we run its scripts and build its program, so they must be the ones that were pinned
-git -C $H diff --quiet HEAD -- scripts src mac build.rs Cargo.toml Cargo.lock || { echo "$H has changed scripts or source" >&2; exit 1; }
+git -C $H diff --quiet HEAD -- . ':!cast/approved.json' || { echo "$H has changed files" >&2; exit 1; }
 python3 scripts/package.py psavatar $H
 [ "${1:-}" = --prepare ] && exit 0
 cd $H && bash scripts/build.sh && exec bash scripts/start.sh

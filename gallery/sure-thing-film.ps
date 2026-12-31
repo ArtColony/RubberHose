@@ -42,7 +42,7 @@
   [23.3 23.35 six /cut] [26.6 26.75 six2 /ease] [27.0 27.15 six /snap] [27.4 27.55 six2 /ease] [27.8 27.95 six /snap] [28.2 28.35 six2 /ease] [28.6 28.75 six /snap] [29.0 29.15 six2 /ease] [29.4 29.55 six /snap] ] def
 
 % ---- the Professor ---------------------------------------------------------------------------
-/h0 << /at [668 86] /turn -.9 >> hoot.rest P def
+/h0 << /at [668 86] /turn -.9 /footR [26 20 0 -1] >> hoot.rest P def
 /reads << /at [1060 86] /specs 1 /gx -.3 /gy -.55 /lid -.45 /tilt -.2 /holdL { handL 3 get hoot.book } /handL [-66 100 6 1 /hold] /armL .6 /handR [20 96 80 -1 /relax] /lean 5 >> h0 P def
 /there << /at [650 86] >> reads P def
 /bump << /squash .84 /lean -8 /ruffle .5 /lid .8 /tufts 1 /at [672 86] /hatup 14 /handL [-84 128 20 1 /hold] >> there P def
@@ -70,7 +70,7 @@
 /fs << /spin 0 /turn -.4 /grin 1 /lean 0 /squash 1.05 /handL [-112 150 60 1 /splay] /handR [112 150 -60 -1 /splay] /armL .8 /armR -.8 >> six P def   % spun like a top
 /fsq << /grin 0 /press 1 /blink 1 /smile 0 /brow -.4 /lean 3 /squash .9 /hip [0 92] >> fs P def   % he screws his face up small
 /fp << /plain 1 /turn 0 /lean 0 /tilt 0 /blink 0 /press 0 /squash 1 /hip [0 102] >> fsq P def            % and is, for once, only a die
-/fps << /squash .84 /hip [0 88] >> fp P def        % the die is squeezed, the face is found shut, and then it opens
+/fsqz << /squash .84 /hip [0 88] >> fp P def        % the die is squeezed, the face is found shut, and then it opens
 /f3 << /plain 0 /blink 0 /press 0 /hip [0 108] /turn -.5 /spin 0 /gx 0 /gy -1 /grin 0 /jaw .25 /smile -.2 /lid .7 /brow 1 /lean 0 /squash 1.08 /handL [-108 124 150 1 /open] /handR [108 124 -150 -1 /open] /armL -.7 /armR .7 >> fs P def
 /f4 << /turn -.35 /gy -.7 /jaw 0 /smile -.9 /lid -.7 /brow .8 /squash .8 /hip [0 76] /lean 4 /tilt -.5 /handL [-84 56 184 1 /relax] /handR [84 56 -184 -1 /relax] >> f3 P def
 /f5 << /hat false /squash .86 /hip [0 82] /turn .5 /gx .8 /gy .3 /tilt 0 >> f4 P def
@@ -88,7 +88,7 @@
 /f13 << /plain 1 /blink 0 /press 0 /squash 1 /hip [0 102] >> f12b P def
 /f13b << /squash .84 /hip [0 88] >> f13 P def
 /f14 << /plain 0 /turn .35 /gx 0 /gy 0 /lid -.3 /brow .3 /asym .5 /smile .6 /squash 1 /hip [0 102] /handL [-96 104 120 1 /open] /handR [96 104 -120 -1 /open] /tilt .3 >> f13 P def
-/front [ [0 0 six /cut] [.3 .45 six2 /ease] [.7 .85 six /snap] [1.1 1.25 six2 /ease] [1.45 1.45 fs /cut] [2.4 2.5 fsq /ease] [2.62 2.62 fp /cut] [3.14 3.25 fps /ease] [3.25 3.25 fsq /cut] [3.29 3.54 f3 /over .2]
+/front [ [0 0 six /cut] [.3 .45 six2 /ease] [.7 .85 six /snap] [1.1 1.25 six2 /ease] [1.45 1.45 fs /cut] [2.3 2.56 fsq /ease] [2.62 2.62 fp /cut] [3.14 3.25 fsqz /ease] [3.25 3.25 fsq /cut] [3.29 3.54 f3 /over .2]
   [4.7 5.3 f4 /ease] [6.15 6.3 f5 /snap] [6.85 7.1 f5b /ease] [7.1 7.92 f5c /line] [7.92 8.1 f5d /ease] [8.1 8.42 f6 /over .2] [8.6 8.74 f7 /snap] [9.5 9.7 f8 /over .2]
   [12.3 12.5 f9 /ease] [13.7 13.8 f10 /over] [14.35 14.5 f11 /ease] [15.25 15.35 f12 /snap] [15.72 15.88 f12b /ease] [15.92 15.92 f13 /cut] [16.42 16.55 f13b /ease] [16.55 16.55 f12b /cut] [16.6 16.9 f14 /over .2] ] def
 /k0 << /at [152 86] /turn .9 /specs 1 /gx .5 /lid -.4 /armL .5 /holdL { handL 3 get hoot.book } /handL [-62 84 4 1 /hold] /handR [58 70 -170 -1 /relax] /lean -4 >> hoot.rest P def
@@ -105,7 +105,7 @@
 /k6 << /armR .7 /turn -.9 /gx -.4 /gy 0 /smile .4 /holdR { hoot.winnings } /handR [84 92 0 -1 /open] /lean 5 >> k5 P def
 /k7 << /at [-260 86] >> k6 P def
 /hoot.winnings { gsave 0 72 translate .9 dup scale gsave -14 0 translate 5 corner.coins grestore gsave 12 -2 translate 4 corner.coins grestore 0 -10 translate 180 rotate 1.05 dup scale lucky.boater grestore } bind def
-/visit [ [0 0 gone /cut] [.73 1.0 k1 /ease] [1.05 1.22 kg /ease] [1.22 1.44 kg2 /ease] [1.45 1.45 ks0 /cut] [1.5 1.5 ks /cut] [1.6 1.78 kf /over .2] [2.05 2.33 k1 /ease] [2.45 2.7 k2 /over .2] [3.1 3.27 k3 /ease] [5.4 5.8 k4 /ease .2] [6.1 6.4 k5 /ease .2] [7.45 7.65 k6 /ease] [7.65 11.1 k7 /line] ] def
+/visit [ [0 0 gone /cut] [.73 1.0 k1 /ease] [1.05 1.22 kg /ease] [1.22 1.44 kg2 /ease] [1.45 1.45 ks0 /cut] [1.5 1.5 ks /cut] [1.6 1.78 kf /over .2] [2.05 2.33 k1 /ease] [2.38 2.74 k2 /ease .2] [3.0 3.36 k3 /ease] [5.4 5.8 k4 /ease .2] [6.1 6.4 k5 /ease .2] [7.45 7.65 k6 /ease] [7.65 11.1 k7 /line] ] def
 
 % the last word: a wing comes back from off the screen, for no wing is too short
 /w0 << /at [-130 86] /turn 1 /handR [60 260 -80 1 /fist] /armR 1 /holdR { gsave 0 30 translate 80 rotate 1.12 dup scale lucky.boater grestore } >> hoot.rest P def
@@ -137,6 +137,10 @@
 /crackat { /t0 exch def /cy exch def /cx exch def tt t0 ge tt t0 .3 add le and { gsave cx cy translate tt t0 sub .3 div 86 rh.crack grestore } if } bind def
 /puffat { /sd_ exch def /sz_ exch def /t0 exch def /cy exch def /cx exch def tt t0 ge tt t0 .7 add le and { gsave cx cy translate tt t0 sub .7 div sz_ sd_ rh.puff grestore } if } bind def
 
+% standing walking {/footL|/footR} w walkin -> pose    his planted foot is where he stood, for the walk was timed so; the other has w to get there
+/leaving { dup tt 28 sub 1.06193 add 1.16677 40.569 26 -1 rh.strut tt 29 lt { /footL tt 28 sub .13 div } { /footR 31.71 tt sub .13 div } ifelse walkin } bind def
+/walkin { 6 dict begin /w_ exch 0 max_ dup 1 gt { pop 1 } if def /k_ exch def /wa_ exch def /st_ exch def
+  wa_ k_ [ 0 1 3 { /n_ exch def st_ k_ get n_ get dup wa_ k_ get n_ get exch sub w_ mul add } for ] put wa_ end } bind def
 /still_ { 2 dict begin /rh.boil 0 def } bind def   % painted scenery does not breathe with the ink
 /stand { % pose: shadow, then him
   /ps exch def gsave ps /at get aload pop translate 0 -4 64 ps /hip get 1 get 104 sub 0 max_ .2 mul sub rh.bar ps lucky.draw grestore } bind def
@@ -156,8 +160,8 @@
   /him hero tt rh.play [ 1.4 4.6 9.3 10.4 12.2 16.4 ] tt rh.blinks def
   /it prof tt rh.play [ 5.35 5.6 6.1 11.55 25.4 26.7 ] tt rh.blinks def
   him /cane get .5 lt { gsave 140 92 translate -80 rotate -94 -27 translate lucky.cane grestore } if
-  tt 1.2 ge tt 4.3 lt and { /it it tt 4.3 sub 90 add .225 add .9 40 26 -1 rh.strut def } if
-  tt 28.0 ge { /it it tt 28 sub .311 add 1.2433 43.2 26 -1 rh.strut def } if
+  tt 1.2 ge tt 4.3 lt and { /it it dup tt 4.3 sub 90.07875 add .9 40 26 -1 rh.strut /footR 4.3 tt sub .13 div walkin def } if
+  tt 28.0 ge { /it it leaving def } if
   tt 4.3 lt tt 8.7 ge tt 13 lt and or { /him him tt .5 6 rh.bounce def } if
   tt 12.85 ge tt 13.7 lt and { /q dr 2 mod 0 eq { 6 } { -6 } ifelse def him /handL [ 6 q add 76 q .5 mul sub -74 1 /fist ] put him /handR [ 66 q sub 84 q .5 mul add 74 -1 /fist ] put } if
   /passing tt 28 ge def
@@ -201,10 +205,10 @@
     /v s 1.45 sub def /dy v .7 lt { v .7 div dup 1 exch sub mul 104 mul } { 0 } ifelse def
     him /at [ 360 86 dy add ] put him /hatup v -5 mul 2.718 exch exp v mul 520 mul put him /drag v 330 mul 60 add sin v -1.5 mul 2.718 exch exp mul 24 mul put him /lean v 300 mul sin 9 mul put
     him /footL [ -24 v 400 mul cos 16 mul add 20 v .1 lt { 0 } { dy .4 mul } ifelse sub 14 -1 ] put him /footR [ 24 v 400 mul cos 16 mul sub 20 dy .2 mul sub -14 1 ] put } if
-  /it s .73 lt { prof tt rh.play tt 28 sub .311 add 1.2433 43.2 26 -1 rh.strut } { visit s rh.play } ifelse [ 1.95 3.2 4.9 7.2 ] s rh.blinks def
+  /it s .73 lt { prof tt rh.play leaving } { visit s rh.play } ifelse [ 1.95 3.9 4.9 7.2 ] s rh.blinks def
   s .73 lt { it hstand } if
   gsave 526 92 translate still_ corner.crate end s 6.85 lt { gsave 26 106 translate 8 s 6.35 sub .06 div cvi dup 0 lt { pop 0 } if dup 7 gt { pop 7 } if sub corner.coins grestore } if grestore
-  s 7.65 ge { /it it s 7.65 sub .335 add 1.34 40 26 -1 rh.strut def } if
+  s 7.65 ge { /it it dup s 7.65 sub 1.22275 add 1.34 40 26 -1 rh.strut /footL s 7.65 sub .13 div walkin def } if
   s bestof rolling { cube gsave 360 304 s 12.5 sub 1.2 div dup 1 exch sub mul 440 mul add translate s 12.5 sub 600 mul rotate grestore } { him stand } ifelse
   s .73 ge s 11.2 lt and { it hstand } if
   % his winnings come when they are called

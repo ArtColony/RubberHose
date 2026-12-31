@@ -37,7 +37,7 @@
     q2 u take { d2 } i 226 mul 142 add .84 fig
     u 1.78 ge u 2.1 lt and { gsave i 226 mul 142 add 260 translate u 1.78 sub .32 div 130 176 12 rh.burst grestore } if } for
   % the timing, on a ruler: one tick to a drawing
-  0 1 54 { /i exch def rh.ink rh.tone newpath 150 i 12 mul add 618 1.6 i 12 mod 0 eq { 16 } { 8 } ifelse rectfill } for
+  0 1 108 { /i exch def rh.ink rh.tone newpath 150 i 6 mul add 618 1.4 i 24 mod 0 eq { 16 } { 8 } ifelse rectfill } for
   /m_ t2 4.5 lt { t2 } { 4.5 } ifelse 144 mul 150 add def
   /tl_ () def [ [ .4 (sees it) ] [ 1.2 (sinks) ] [ 1.72 (up!) ] [ 2.1 (shivers) ] [ 3.5 (settles) ] ] { aload pop exch t2 le { /tl_ exch def } { pop } ifelse } forall tl_ 480 556 small
   newpath m_ 636 moveto m_ 6 sub 648 lineto m_ 6 add 648 lineto closepath fill } bind def

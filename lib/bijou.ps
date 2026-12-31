@@ -82,7 +82,7 @@
   ft << /Over [ pt ra ph /rh.lightup cvx ] cvx >> end rh.derive } bind def
 /rh.lightup { % name font pitch radius phase
   12 dict begin /ph exch def /ra exch def /pt exch def /ft exch def /nm exch def
-  ft /Spine known { gsave newpath nm ft /Spine get exec /i 0 def
+  ft /Spine known { gsave newpath nm ft /Spine get currentdict end 3 1 roll exec begin /i 0 def     % a caller's bend must not see our names
     pt rh.walk newpath
     { /s exch def 0 6 s length 6 sub { /o exch def
         /on i ph add 3 mod 0 ne def

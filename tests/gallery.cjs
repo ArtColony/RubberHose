@@ -36,6 +36,7 @@ const serve = root => new Promise(ready => {
         await page.waitForFunction(p => p.currentTime > .15 && p.videoWidth >= 960, await v.elementHandle(), {timeout: 15000});
         await v.evaluate(p => { p.pause(); p.load(); });
       }
+      assert.equal(await page.locator('audio').count(), items.filter(i => i.voice).length, 'a voice is missing');
       for (const a of await page.locator('audio').all()) {
         await a.evaluate(p => { p.muted = true; return p.play(); });
         await page.waitForFunction(p => p.duration > .5 && p.currentTime > .1, await a.elementHandle(), {timeout: 8000});

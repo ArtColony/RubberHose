@@ -86,17 +86,20 @@
 
 /B1 /Ballyhoo rh.font def
 
+/within { /t_ exch def /in_ false def aload length 2 idiv { t_ gt exch t_ le and { /in_ true def } if } repeat in_ } bind def   % [from to from to ...] t -> bool
 /picture { % runs on its own clock
   /tt now 24 rh.on def /dr now 12 mul floor cvi def          % dr counts drawings
   /rh.boil dr 2 idiv 3 mod def
+  % and where neither of them moves there is one drawing, as there would have been
+  [ 4.4 4.95 5.8 6.6 7.15 7.55 8.76 9.0 14.15 14.5 17.0 99 ] tt within { /rh.boil 0 def } if
   /set { garret.set } cachedlayer
   % the moon wakes for the rude part, and stays up for the rest
   tt 4.3 ge tt 5.0 lt and tt 7.8 ge or { 1 garret.moon } if
   /him hero tt rh.play [ 1.75 4.4 6.2 7.7 13.75 17.4 ] tt rh.blinks def
   /it sitter tt rh.act [ 1.2 2.9 6.0 15.2 17.4 ] tt rh.blinks def
   /it2 sitter tt .13 sub rh.act def                         % his other hand is a beat behind
-  % knees keep time whenever he is on the ground and not frozen by what he sees
-  tt 8.45 ge tt 10.45 lt and not { /him him tt .5 tt 10.9 ge tt 13 lt and { 7 } { 5 } ifelse rh.bounce def } if
+  % knees keep time while he works, is tickled, or twirls what he got; otherwise a pose, once struck, is held
+  tt 3.0 lt tt 10.9 ge tt 13 lt and or tt 14.5 ge tt 16.2 lt and or { /him him tt .5 tt 10.9 ge tt 13 lt and { 7 } { 5 } ifelse rh.bounce def } if
   % pedalling in the air
   tt 9.5 ge tt 10.05 lt and { /q dr 2 mod 0 eq { 1 } { -1 } ifelse def
     him /footL [ -66 q 15 mul add 66 q 13 mul add -34 q 16 mul add 1 ] put him /footR [ 28 q 15 mul add 74 q 13 mul sub -26 q 16 mul sub 1 ] put

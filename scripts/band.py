@@ -151,8 +151,8 @@ def play(lines, seconds, clean):
                 y = np.frombuffer(c.readframes(c.getnframes()), "<i2") / 32768; n = int(len(y) * SR / c.getframerate())
             y = np.interp(np.arange(n) / n * len(y), np.arange(len(y)), y)
             loud = y[np.abs(y) > .02]
-            if len(loud): ev.append((float(w[1]), float(w[3]) * y / np.sqrt((loud ** 2).mean()) * .2))
-            else: print(f"band: {w[2]} is silent", file=sys.stderr)
+            ev.append((float(w[1]), float(w[3]) * y / np.sqrt((loud ** 2).mean()) * .2 if len(loud) else y * 0))
+            if not len(loud): print(f"band: {w[2]} is silent", file=sys.stderr)
         else: raise SystemExit(f"band: cannot read {ln!r}")
     if not ev: raise SystemExit("band: an empty score")
     end = seconds or max(t + len(y) / SR for t, y in ev) + .3
