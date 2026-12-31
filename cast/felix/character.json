@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "felix",
+  "name": "Felix the Cat (1928)",
+  "version": "0.1.0",
+  "role": "Classic character",
+  "description": "Felix as he was drawn in the silent films of 1928: black, whiskered, and able to use his tail for anything.",
+  "files": {
+    "model": "model.ps",
+    "preview": "preview.png"
+  },
+  "rest": "felix.rest",
+  "draw": "felix.draw",
+  "needs": [
+    "ink",
+    "parts",
+    "rig"
+  ],
+  "engines": {
+    "pscat": "0.8.0",
+    "psanim": "0.4.0"
+  },
+  "stands": 270,
+  "channels": {
+    "standard": "lib/parts.ps and lib/rig.ps",
+    "own": {
+      "tail": "[x y w ...], or null when it has come off",
+      "ears": "-1..1, folded back or pricked"
+    }
+  },
+  "moods": "lib/acting.ps",
+  "speech": "lib/speech.ps",
+  "tags": [
+    "cat",
+    "silent film",
+    "1928",
+    "public domain in the US"
+  ],
+  "rights": {
+    "kind": "classic",
+    "art": "CC0-1.0 for our drawing only; the character is not ours",
+    "code": "MIT OR Apache-2.0",
+    "creators": [
+      "Pat Sullivan studio",
+      "Otto Messmer"
+    ],
+    "sources": [
+      {
+        "title": "Felix the Cat in Astronomeows",
+        "copyright": "1928-09-17",
+        "registration": "LP25623",
+        "us_public_domain": "2024-01-01"
+      },
+      {
+        "title": "Eskimotive",
+        "copyright": "1928-06-04",
+        "registration": "LP25321",
+        "us_public_domain": "2024-01-01"
+      }
+    ],
+    "clearance": "United States copyright only",
+    "notes": "Active trade marks (DreamWorks). Never in a logo, product name or merchandise. No bag, long legs, gloves or notched pupils.",
+    "evidence": "docs/rights.md",
+    "affiliation": "none with any owner of the name"
+  }
+}

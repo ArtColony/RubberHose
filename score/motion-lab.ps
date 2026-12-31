@@ -1,0 +1,28 @@
+%!PS
+% Music and speech for THE MOTION LABORATORY: "Constant Hoppity", original, CC0. The clock is the reel's.
+(lib/score.ps) run
+/rh.beat .48 def /rh.bar0 .1 def
+/Bb [ (Bb2) (F2) (D4 F4 Bb4) ] def /Gm [ (G2) (D3) (D4 G4 Bb4) ] def /Cm [ (C3) (G2) (Eb4 G4 C5) ] def /F7 [ (F2) (C3) (Eb4 F4 A4) ] def /Eb [ (Eb2) (Bb2) (Eb4 G4 Bb4) ] def
+% sixteen bars' worth, four beats a bar, up to the talk
+0 [ Bb Gm Cm F7  Bb Gm Cm F7  Eb Eb Bb Gm  Cm F7 Bb F7  Bb Gm ] { exch dup 1 4 -1 roll rh.stride 4 add } forall pop
+0 /clarinet .6 [ (F4) .67 (G4) .33 (Bb4) 1 (D5) .67 (C5) .33 (Bb4) 1  (G4) .67 (Bb4) .33 (D5) 1 (Bb4) 1 (-) 1
+  (C5) .67 (D5) .33 (Eb5) 1 (C5) .67 (A4) .33 (G4) 1  (F4) .67 (A4) .33 (C5) 1 (Eb5) .67 (C5) .33 (A4) 1 ] rh.tune
+/muted .6 [ (F4) .67 (G4) .33 (Bb4) 1 (D5) .67 (C5) .33 (Bb4) 1  (G4) .67 (Bb4) .33 (D5) 1 (F5) 1 (-) 1
+  (Eb5) .67 (D5) .33 (C5) 1 (G4) .67 (A4) .33 (C5) 1  (A4) .67 (C5) .33 (Eb5) .67 (D5) .33 (C5) .67 (A4) .33 (F4) 1 ] rh.tune
+/trumpet .55 [ (G5) 1.5 (F5) .5 (Eb5) 1 (C5) 1  (Bb4) .67 (C5) .33 (Eb5) 1 (G5) 2  (F5) 1.5 (D5) .5 (Bb4) 1 (D5) 1  (G4) .67 (Bb4) .33 (D5) 1 (Bb4) 2 ] rh.tune
+/clarinet .6 [ (C5) .33 (D5) .33 (Eb5) .34 (C5) 1 (G4) 1 (C5) 1  (F4) .33 (A4) .33 (C5) .34 (Eb5) 1 (D5) 1 (C5) 1  (Bb4) .67 (D5) .33 (F5) 1 (D5) 1 (Bb4) 1  (A4) .67 (C5) .33 (Eb5) 1 (C5) 1 (A4) 1
+  (Bb4) .67 (G4) .33 (F4) 1 (D5) 1 (Bb4) 1  (G4) .67 (Bb4) .33 (D5) .67 (F5) .33 (Bb5) 1.5 ] rh.tune pop
+% letters land
+[ .75 1.28 1.8 2.3 ] { /tok .4 [ ] rh.hit } forall
+% the take, four times round
+0 1 3 { .22 mul 9.3 add /t exch def t .55 add /tok .4 [ ] rh.hit t 1.3 add /slide .3 [ 500 220 .3 ] rh.hit t 1.76 add /slide .45 [ 300 1500 .14 ] rh.hit t 1.9 add /boing .4 [ .4 ] rh.hit } for
+% the reach
+14.6 /t exch def t 1.8 add /slide .3 [ 420 200 .25 ] rh.hit t 2.12 add /slide .5 [ 260 1900 .16 ] rh.hit t 2.3 add /pop .6 [ 700 ] rh.hit
+t 2.85 add /creak .5 [ .2 ] rh.hit t 3.7 add /creak .5 [ .2 ] rh.hit t 4.38 add /slide .5 [ 1800 200 .2 ] rh.hit t 4.6 add /bell .8 [ 1397 ] rh.hit
+% every change of mind
+0 1 14 { .96 mul 21.4 add /tok .35 [ ] rh.hit } for
+% they talk; a plucked bass keeps them company
+36.5 (fixtures/speech/lucky1.wav) 1 rh.clip 38.35 (fixtures/speech/hoot1.wav) 1.05 rh.clip 41.0 (fixtures/speech/lucky2.wav) 1 rh.clip 43.2 (fixtures/speech/hoot2.wav) 1.05 rh.clip 45.0 (fixtures/speech/lucky3.wav) 1 rh.clip
+/rh.bar0 36.0 def 0 /pizz .28 [ 5 { (Bb2) .5 (-) .5 (D3) .5 (-) .5 (F3) .5 (-) .5 (G3) .5 (-) .5 } repeat ] rh.tune pop
+42.2 /slide .2 [ 420 840 .9 ] rh.hit 44.15 /bell .7 [ 1175 ] rh.hit
+/rh.bar0 48.1 def 0 /trumpet .6 [ (F5) .33 (D5) .33 (Bb4) .34 (C5) .33 (A4) .34 (Bb4) 1 ] rh.tune pop 0 /tuba .8 [ (Bb2) .7 (-) .3 (F2) .5 (-) .17 (Bb2) 1 ] rh.tune pop

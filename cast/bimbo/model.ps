@@ -18,7 +18,7 @@
   /footL [-24 22 0 -1] /footR [24 22 0 1]
   /armL -0.8 /armR 0.8 /legL 0.35 /legR -0.35
   /holdL null /holdR null /overL null /overR null /backL false /backR false
-  /earL 0 /earR 0 /hatup 0 /cloth false
+  /shoulder [13 68 104] /head [46 140 92] /earL 0 /earR 0 /hatup 0 /cloth false
 >> def
 
 % a soft pear with no clothes at all, narrow at the shoulder
@@ -38,7 +38,7 @@
   rh.ink rh.tone 0 8 45 42 rh.disc
   % the eyes share an edge and sit on the root of the muzzle
   [ -1 1 ] { /sd exch def
-    gsave yw 0.7 mul sd 16.5 mul add 17 translate 16.5 27 sd brow -0.25 lt { rh.ink } { 1 } ifelse 4.2 rh.eye grestore } forall
+    gsave yw 0.7 mul sd 16.5 mul add 17 translate 16.5 27 blink 0.8 gt { rh.shut } { sd brow -0.25 lt { rh.ink } { 1 } ifelse 4.2 rh.eye } ifelse grestore } forall
   % a long muzzle pushed toward us: cheeks first, nose at the very tip
   /nx turn 66 mul def /ny turn abs 8 mul 15 sub def
   [ [ yw 0.5 mul 15 sub -26 17 ] [ yw 0.5 mul 15 add -26 17 ] [ yw 0.4 mul -28 21 ] [ nx 0.5 mul -30 20 ] [ nx ny 8 sub 15 ]

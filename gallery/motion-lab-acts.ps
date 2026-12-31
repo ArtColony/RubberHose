@@ -1,0 +1,69 @@
+%!PS
+% The acts of the motion laboratory, shared by the reel (motion-lab-film.ps) and the strips (motion-strips.ps).
+% Each is u -> pose, u in seconds from its own start. Needs lib/ink to lib/speech and the cast.
+/A { rh.pose } bind def
+% ---- walks: [rest {draw} period stride lift start-x], speed follows from the stride, so nobody slides
+/walks [
+  [ << /turn .75 /gx .3 /lean -3 /smile .6 >> hoot.rest A { hoot.draw } 1.0 15 15 640 ]
+  [ << /turn .75 /gx .3 /lean -5 >> felix.rest A { felix.draw } .52 16 15 240 ]
+  [ << /turn .75 /gx .3 /lean -4 >> bimbo.rest A { bimbo.draw } .62 22 20 20 ]
+  [ << /turn .7 /gx .3 /lean -6 /smile .8 >> inkwell.rest A { inkwell.draw } .72 25 20 -190 ]
+  [ << /turn .8 /gx .5 /lean -12 /grin 1 >> lucky.rest A { lucky.draw } .5 19 28 -430 ] ] def
+/walk { % entry u -> pose x
+  6 dict begin /u exch def aload pop /x0 exch def /lf exch def /st exch def /pd exch def pop /Q exch def
+  Q u pd st lf 1 rh.strut u pd rh.swing  x0 u 4 st mul pd div mul add end } bind def
+% ---- the take: sees it, sinks, shoots up, shivers, comes down
+/take { % rest u -> pose
+  8 dict begin /u exch def /Q exch def
+  /a << /squash .66 /hip [ Q /hip get aload pop 24 sub ] /blink 1 /press .6 /brow -.3 /lean 0 >> Q A def
+  /b Q .16 /surprise rh.mood def /b << /hip [ b /hip get aload pop 16 add ] /squash 1.24 /hatup 40 >> b A def
+  /c Q 2 /surprise rh.mood def
+  /p [ [0 0 Q /cut] [.55 .7 << /gx .8 /lid .2 /turn .3 >> Q A /snap] [1.3 1.62 a /ease] [1.75 1.87 b /over] [2.05 2.3 c /ease] [3.6 4.1 Q /ease .1] ] u rh.play def
+  u 1.87 gt u 3.4 lt and { /q u 12 mul floor cvi 2 mod 6 mul 3 sub def
+    [ /handL /handR ] { /k exch def p k [ p k get aload pop 5 -1 roll q add 5 1 roll ] put } forall } if p end } bind def
+% ---- contact: his hand never leaves the post, whatever the rest of him does
+/leanpost { % u -> pose, at x 0; the post is at -96
+  6 dict begin /u exch def /w u .42 mul 360 mul def /s w sin def
+  << /hip [ s 34 mul 86 w 2 mul cos 7 mul sub ] /lean s -13 mul /turn s .7 mul /tilt s -.4 mul /gx s neg /smile .8 /jaw w cos .3 mul dup 0 lt { pop 0 } if
+     /handL [ -88 188 24 1 /fist ] /armL .8 /handR [ s 60 mul 96 add w 1.0 mul cos 26 mul 120 add -120 s 40 mul add -1 /open ] /armR .7
+     /footL [ -24 22 0 -1 ] /footR [ 24 s 0 gt { s 20 mul add } if 22 s 0 gt { s 34 mul add } if s 0 gt { s 26 mul } { 0 } ifelse 1 ] >> bimbo.rest A end } bind def
+% ---- reach: a hose has a length, and does not mind being asked for more
+/star [ 84 452 ] def
+/reach { % u -> pose
+  6 dict begin /u exch def /Q << /turn .3 >> inkwell.rest A def
+  /up << /gx .4 /gy 1 /brow .5 /smile .2 /tilt -.2 >> Q A def
+  /try << /handR [ 104 300 -8 -1 /open ] /armR -.9 /squash 1.1 /hip [ 0 92 ] >> up A def
+  /anti << /handR [ 118 70 -160 -1 /fist ] /armR .9 /squash .74 /hip [ 0 62 ] /blink 1 /press .7 >> up A def
+  /got << /handR [ star 0 get star 1 get 30 sub 0 -1 /fist ] /armR -.3 /squash 1.22 /hip [ 4 100 ] /lid .5 /jaw .6 /smile .7 /hatup 20 >> up A def
+  /tug << /handR [ star 0 get star 1 get 38 sub 0 -1 /fist ] /squash .86 /hip [ -8 72 ] /press .6 /lid -.5 /jaw 0 >> got A def
+  /have << /handR [ 92 150 -6 -1 /fist ] /armR .9 /gx .7 /gy -.1 /jaw .3 /smile 1 /lid .1 /squash 1 /hip [ 0 82 ] /turn .5 >> Q A def
+  /bend << /handR [ 60 26 -120 -1 /fist ] /squash .72 /hip [ 0 58 ] /blink 1 >> have A def
+  [ [0 0 Q /cut] [.4 .55 up /snap] [.9 1.1 try /over] [1.4 1.6 up /ease] [1.8 2.05 anti /ease] [2.15 2.25 got /over] [2.8 2.95 tug /over] [3.3 3.4 got /over] [3.7 3.85 tug /over] [4.4 4.5 bend /drop] [4.62 4.85 have /over] ] u rh.play end } bind def
+/fivepoint { % size: the star itself
+  8 dict begin /z exch def [ 0 1 9 { /i exch def /r i 2 mod 0 eq { z } { z .46 mul } ifelse def /c i 36 mul sin r mul i 36 mul cos r mul } for ] true rh.form 1 4.4 {
+    rh.ink rh.tone [ -5 4 1.8 -5 -3 1.8 ] rh.brush [ 5 4 1.8 5 -3 1.8 ] rh.brush } rh.celwith end } bind def
+% ---- moods
+/Moods [ /idle /greet /listen /think /speak /laugh /smile /surprise /confusion /frustration /sadness /agree /disagree /celebrate /farewell ] def
+/slot .96 def
+/cuesfor [ 0 1 14 { /i_ exch def [ i_ slot mul Moods i_ get .3 ] } for ] def
+% Lucky starts each one .3 of a second late, so every change of mind lands in the middle of the last one
+/latecues [ 0 1 14 { /i_ exch def [ i_ slot mul Moods i_ 7 add 15 mod get .3 ] [ i_ slot mul .2 add Moods i_ get .3 ] } for ] def
+% ---- two of them talking, from recorded cues
+(fixtures/speech/cues.ps) run
+/later { % cues seconds
+  4 dict begin /d exch def [ exch { aload pop exch d add exch [ 3 1 roll ] } forall ] end } bind def
+/Lines [ [ .5 lucky1 (Professor, pick a number.) /lucky ] [ 2.35 hoot1 (You are a cube, my boy.) /hoot ] [ 5.0 lucky2 (So what will it be?) /lucky ]
+  [ 7.2 hoot2 (One.) /hoot ] [ 9.0 lucky3 (How does he do it?) /lucky ] ] def
+/mouths { % who -> all his cues on the scene's clock
+  2 dict begin /w exch def [ Lines { dup 3 get w eq { dup 1 get exch 0 get later aload pop } { pop } ifelse } forall ] end } bind def
+/luckytalk { % u -> pose
+  2 dict begin /u exch def << /turn .6 /gx .7 /smile .8 >> lucky.rest A
+  [ [.35 /speak] [2.2 /listen] [4.85 /speak] [6.2 /listen] [7.6 /sadness .5] [8.8 /confusion] ] u rh.direct
+  << /gx u 8.7 gt { 0 } { .7 } ifelse /gy u 8.7 gt { 0 } { .2 } ifelse /turn u 8.7 gt { .1 } { .6 } ifelse >> exch A
+  /lucky mouths u rh.lips [ 2.0 4.4 6.6 8.3 10.2 ] u rh.blinks end } bind def
+/hoottalk {
+  2 dict begin /u exch def << /turn -.6 /gx -.7 >> hoot.rest A
+  [ [.3 /listen] [2.1 /disagree] [3.4 /speak] [5.0 /listen] [5.9 /think] [7.0 /speak] [8.2 /smile .5] ] u rh.direct
+  /hoot mouths u rh.lips
+  << u 6.2 gt u 7.2 lt and { /swivel u 6.2 sub 1.0 div dup dup mul exch 2 mul 3 exch sub mul -360 mul } if >> exch A
+  [ 1.4 4.7 8.6 10.0 ] u rh.blinks end } bind def

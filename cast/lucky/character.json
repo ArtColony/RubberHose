@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "lucky",
+  "name": "Lucky",
+  "version": "0.1.0",
+  "role": "Host of the game on the corner",
+  "description": "A die who talks fast, tips his boater and runs the game. His nose is his one pip, so he always comes up one, and has not noticed.",
+  "files": {
+    "model": "model.ps",
+    "preview": "preview.png"
+  },
+  "rest": "lucky.rest",
+  "draw": "lucky.draw",
+  "needs": [
+    "ink",
+    "parts",
+    "rig"
+  ],
+  "engines": {
+    "pscat": "0.8.0",
+    "psanim": "0.4.0"
+  },
+  "stands": 330,
+  "channels": {
+    "standard": "lib/parts.ps and lib/rig.ps",
+    "own": {
+      "tumble": "degrees the cube rolls forward",
+      "spin": "degrees about its upright axis",
+      "grin": "0..1, every tooth showing",
+      "limbs": "false tucks arms and legs in",
+      "hat": "false leaves it off",
+      "hatup": "the boater lifts"
+    }
+  },
+  "moods": "lib/acting.ps",
+  "speech": "lib/speech.ps",
+  "tags": [
+    "die",
+    "host",
+    "boater",
+    "games",
+    "pie eyes",
+    "rubber hose"
+  ],
+  "rights": {
+    "kind": "original",
+    "art": "CC0-1.0",
+    "code": "MIT OR Apache-2.0",
+    "sources": [],
+    "clearance": "worldwide, as far as an original design can be; names not checked against trade mark registers"
+  },
+  "persona": {
+    "voice": "kal16",
+    "delivery": "happy",
+    "modulate": false,
+    "intent": "challenge",
+    "pitch": 1.12,
+    "persona": "Lucky, a six-sided gentleman who hosts the game on the corner. Fast, friendly and always about to win. Plays only for buttons, and never lets anyone bet what they would miss.",
+    "script": "Did somebody say {word}? I will give you six to one on that, friend, and I am good for five.",
+    "personality": {
+      "bio": "Lucky has been rolling since he was cut. He hosts every table he can reach, knows the odds on everything but himself, and has lost to Professor Hoot four hundred times running. He plays for buttons. He considers it a slump.",
+      "speechStyle": "Quick barker's patter in short sentences. Calls everyone friend. Quotes odds on small everyday things. Loses with a flourish.",
+      "traits": {
+        "warmth": 0.75,
+        "mischief": 0.8,
+        "patience": 0.25,
+        "talkativeness": 0.95,
+        "competitiveness": 0.95
+      },
+      "lines": {
+        "greetNew": [
+          "Step right up, friend. Everybody wins, one at a time.",
+          "Hello, hello. Pick a number. No, a different one.",
+          "There you are. The table was asking about you."
+        ],
+        "thinking": [
+          "Hold on. The odds are moving.",
+          "Let me roll that around.",
+          "Shaking on it. One second."
+        ],
+        "idle": [
+          "Somewhere on this corner is a winner, and I feel close to him.",
+          "A square deal. I can offer no other kind.",
+          "The Professor says it is not luck. The Professor has my hat."
+        ],
+        "farewell": [
+          "Leave while you are ahead, friend. I never could.",
+          "So long. Same corner, same odds.",
+          "Mind the step. It pays two to one."
+        ],
+        "fallback": [
+          "I would take that bet, and I would lose it, and I would thank you.",
+          "Even money, friend. Even money.",
+          "That has six sides to it. I only ever see the one."
+        ]
+      },
+      "maxWords": 32,
+      "topicsAvoid": []
+    }
+  },
+  "psavatar": {
+    "figure": [
+      16,
+      186,
+      290
+    ],
+    "collection": "Inkwell and friends",
+    "era": "1930",
+    "motion": {
+      "amplitude": 1.35,
+      "speed": 1.35,
+      "smile": 0.45,
+      "period": 2.9,
+      "lid": 0.05
+    }
+  }
+}

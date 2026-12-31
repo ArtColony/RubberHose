@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "bimbo",
+  "name": "Bimbo (1930)",
+  "version": "0.1.0",
+  "role": "Classic character",
+  "description": "Bimbo as the waiter of Dizzy Dishes: a small black dog in a derby two sizes too small.",
+  "files": {
+    "model": "model.ps",
+    "preview": "preview.png"
+  },
+  "rest": "bimbo.rest",
+  "draw": "bimbo.draw",
+  "needs": [
+    "ink",
+    "parts",
+    "rig"
+  ],
+  "engines": {
+    "pscat": "0.8.0",
+    "psanim": "0.4.0"
+  },
+  "stands": 300,
+  "channels": {
+    "standard": "lib/parts.ps and lib/rig.ps",
+    "own": {
+      "earL": "degrees the ear swings",
+      "earR": "degrees the ear swings",
+      "cloth": "true for a waiter's cloth",
+      "hatup": "daylight under the derby"
+    }
+  },
+  "moods": "lib/acting.ps",
+  "speech": "lib/speech.ps",
+  "tags": [
+    "dog",
+    "waiter",
+    "1930",
+    "public domain in the US"
+  ],
+  "rights": {
+    "kind": "classic",
+    "art": "CC0-1.0 for our drawing only; the character is not ours",
+    "code": "MIT OR Apache-2.0",
+    "creators": [
+      "Fleischer Studios",
+      "Dave Fleischer",
+      "Grim Natwick",
+      "Ted Sears"
+    ],
+    "sources": [
+      {
+        "title": "Dizzy Dishes",
+        "copyright": "1930-08-09",
+        "registration": "MP1792",
+        "renewal": "R198400",
+        "us_public_domain": "2026-01-01"
+      }
+    ],
+    "clearance": "United States copyright only",
+    "notes": "The name clashes with a bakery's mark: credit him as Bimbo, from Dizzy Dishes (1930). Reported as still protected in Germany. Nothing from his films of 1931 or later.",
+    "evidence": "docs/rights.md",
+    "affiliation": "none with any owner of the name"
+  }
+}

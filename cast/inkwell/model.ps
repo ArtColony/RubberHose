@@ -24,7 +24,7 @@
   /handL [-112 92 196 1 /relax] /handR [112 92 -196 -1 /relax]
   /footL [-34 22 0 -1] /footR [34 22 0 1]
   /armL -1 /armR 1 /legL 0.5 /legR -0.5
-  /holdL null /holdR null /overL null /overR null /hatup 0 /plume 0 /stache 0 /backL false /backR false
+  /shoulder [68 58 108] /head [66 62 22] /holdL null /holdR null /overL null /overR null /hatup 0 /plume 0 /stache 0 /backL false /backR false
 >> def
 
 % square-shouldered drawing-ink bottle: broad base, short neck, fat glass lip
@@ -61,8 +61,8 @@
 } bind def
 /inkwell.palebrow { % brows are scratched out of the black glass
   8 dict begin /wt exch def /side exch def /bw exch def
-  /raise brow asym side mul add def
-  gsave 0 raise 5 mul translate raise side mul -24 mul side -8 mul add rotate
+  /lift_ brow asym side mul add def
+  gsave 0 lift_ 5 mul translate lift_ side mul -24 mul side -8 mul add rotate
   [ bw neg -2 0.9 0 3 wt bw -2 0.9 ] rh.brush grestore end
 } bind def
 

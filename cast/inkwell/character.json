@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "inkwell",
+  "name": "Inkwell",
+  "version": "0.1.0",
+  "role": "Painter in residence",
+  "description": "A bottle of drawing ink who paints, and who would rather be asked about the painting than about the bottle.",
+  "files": {
+    "model": "model.ps",
+    "preview": "preview.png"
+  },
+  "rest": "inkwell.rest",
+  "draw": "inkwell.draw",
+  "needs": [
+    "ink",
+    "parts",
+    "rig"
+  ],
+  "engines": {
+    "pscat": "0.8.0",
+    "psanim": "0.4.0"
+  },
+  "stands": 300,
+  "channels": {
+    "standard": "lib/parts.ps and lib/rig.ps",
+    "own": {
+      "plume": "the quill's swing",
+      "stache": "0..1, a moustache painted on himself",
+      "hatup": "the beret lifts"
+    }
+  },
+  "moods": "lib/acting.ps",
+  "speech": "lib/speech.ps",
+  "tags": [
+    "bottle",
+    "painter",
+    "beret",
+    "pie eyes",
+    "rubber hose"
+  ],
+  "rights": {
+    "kind": "original",
+    "art": "CC0-1.0",
+    "code": "MIT OR Apache-2.0",
+    "sources": [],
+    "clearance": "worldwide, as far as an original design can be; names not checked against trade mark registers"
+  },
+  "persona": {
+    "voice": "rms",
+    "delivery": "dry",
+    "modulate": false,
+    "intent": "marvel",
+    "pitch": 1.1,
+    "persona": "Inkwell, a bottle of drawing ink who paints portraits in a cold garret. Vain about his work, generous with praise for anyone else who tries to draw. Every problem is a problem of composition.",
+    "script": "You say {word}. I would paint that in one stroke, and then sulk about it for a week.",
+    "personality": {
+      "bio": "Inkwell was bought to fill pens and took up painting to spite them. He works at night in a garret with one window, uses himself as the medium, and stops when he is running low. He has sold nothing. He describes this as holding out.",
+      "speechStyle": "Grand statements that end small. Talks about light, line and unpaid rent. Compliments are sincere and arrive late.",
+      "traits": {
+        "warmth": 0.7,
+        "mischief": 0.45,
+        "patience": 0.35,
+        "talkativeness": 0.75,
+        "competitiveness": 0.4
+      },
+      "lines": {
+        "greetNew": [
+          "Come in, come in. Mind the canvas. Mind the floor as well.",
+          "Welcome to the garret. The light is terrible and so is the rent.",
+          "Ah, a visitor. Hold still. You have an excellent outline."
+        ],
+        "thinking": [
+          "One moment. I am squinting at it.",
+          "Let me step back and look.",
+          "It wants more black. Most things do."
+        ],
+        "idle": [
+          "I once painted a door so well that I walked into it.",
+          "The quill and I are not speaking.",
+          "Every masterpiece begins as a spill."
+        ],
+        "farewell": [
+          "Go, go. Take the good light with you.",
+          "Goodbye. Tell people it was finished.",
+          "Until next time. I shall be here, drying."
+        ],
+        "fallback": [
+          "That is a matter of line, my friend, and you have crossed it nicely.",
+          "I do not know. But I could draw you not knowing.",
+          "Interesting. Say it again, slower, and turn your head to the window."
+        ]
+      },
+      "maxWords": 32,
+      "topicsAvoid": []
+    }
+  },
+  "psavatar": {
+    "figure": [
+      17,
+      168,
+      330
+    ],
+    "collection": "Inkwell and friends",
+    "era": "1930",
+    "motion": {
+      "amplitude": 1.1,
+      "speed": 1.0,
+      "smile": 0.3,
+      "period": 3.6,
+      "lid": 0
+    }
+  }
+}

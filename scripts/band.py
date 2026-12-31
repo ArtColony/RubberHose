@@ -145,6 +145,12 @@ def play(lines, seconds, clean):
             fn = globals().get("fx_" + w[2])
             if not fn: raise SystemExit(f"band: no effect {w[2]!r}")
             ev.append((float(w[1]), float(w[3]) * fn([float(x) for x in w[4:]])))
+        elif w[0] == "clip":
+            with wave.open(w[2]) as c:
+                if c.getnchannels() != 1 or c.getsampwidth() != 2: raise SystemExit(f"band: {w[2]} must be 16-bit mono")
+                y = np.frombuffer(c.readframes(c.getnframes()), "<i2") / 32768; n = int(len(y) * SR / c.getframerate())
+            y = np.interp(np.arange(n) / n * len(y), np.arange(len(y)), y)
+            ev.append((float(w[1]), float(w[3]) * y / (np.sqrt((y[np.abs(y) > .02] ** 2).mean()) + 1e-9) * .2))
         else: raise SystemExit(f"band: cannot read {ln!r}")
     if not ev: raise SystemExit("band: an empty score")
     end = seconds or max(t + len(y) / SR for t, y in ev) + .3

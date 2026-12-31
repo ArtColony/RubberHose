@@ -146,7 +146,7 @@
 %   A tall white eye with a pie-cut pupil, at the origin. side is -1 or 1 (viewer's left, right).
 /rh.eye {
   24 dict begin /wt exch def /skin exch def /side exch def /ry exch def /rx exch def
-  /raise brow asym side mul add def
+  /lift_ brow asym side mul add def
   /wide 1 lid 0.16 mul add def
   /shut blink lid 0 lt { lid -0.55 mul add } if dup 1 gt { pop 1 } if def
   /ey ry wide mul def
@@ -180,11 +180,19 @@
   end
 } bind def
 
+% rx ry rh.shut -     a shut eye on a black head: a white lid with the lashes low on it, or arched in a smile
+/rh.shut {
+  6 dict begin /ry exch def /rx exch def
+  1 setgray 0 0 rx 1.4 sub ry 1.4 sub rh.disc rh.ink rh.tone
+  smile 0.55 gt { [ rx -0.86 mul ry -0.2 mul 1 0 ry 0.3 mul 2.4 rx 0.86 mul ry -0.2 mul 1 ] }
+    { [ rx -0.88 mul ry -0.36 mul 1 0 ry -0.62 mul 1.9 rx 0.88 mul ry -0.36 mul 1 ] } ifelse rh.brush end
+} bind def
+
 % width side weight rh.brow -     a floating brow, at the origin
 /rh.brow {
   8 dict begin /wt exch def /side exch def /bw exch def
-  /raise brow asym side mul add def
-  gsave 0 raise bw 0.55 mul mul translate raise side mul -20 mul rotate
+  /lift_ brow asym side mul add def
+  gsave 0 lift_ bw 0.55 mul mul translate lift_ side mul -20 mul rotate
   rh.ink rh.tone [ bw neg bw -0.16 mul wt 0.3 mul 0 bw 0.24 mul wt bw bw -0.16 mul wt 0.3 mul ] rh.brush
   grestore end
 } bind def

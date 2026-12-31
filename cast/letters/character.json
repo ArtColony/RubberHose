@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "letters",
+  "name": "The Letters",
+  "version": "0.1.0",
+  "role": "Chorus line",
+  "description": "Any letter of Ballyhoo with eyes, arms and legs. A line of them spells.",
+  "files": {
+    "model": "model.ps",
+    "preview": "preview.png"
+  },
+  "rest": "letter.rest",
+  "draw": "letter.draw",
+  "needs": [
+    "ink",
+    "parts",
+    "rig",
+    "letter"
+  ],
+  "engines": {
+    "pscat": "0.8.0",
+    "psanim": "0.4.0"
+  },
+  "stands": 270,
+  "channels": {
+    "standard": "lib/parts.ps and lib/rig.ps",
+    "own": {
+      "glyph": "which letter",
+      "face": "[x y size] where its eyes go, or null",
+      "tone": "its own grey"
+    }
+  },
+  "moods": "lib/acting.ps",
+  "speech": "lib/speech.ps",
+  "tags": [
+    "alphabet",
+    "chorus",
+    "titles",
+    "rubber hose"
+  ],
+  "rights": {
+    "kind": "original",
+    "art": "CC0-1.0",
+    "code": "MIT OR Apache-2.0",
+    "sources": [],
+    "clearance": "worldwide, as far as an original design can be; names not checked against trade mark registers"
+  }
+}

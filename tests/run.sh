@@ -9,9 +9,12 @@ frame() { for i in 1 2; do $B/psanim frame - --at 12.85 -o build/detf$i.png < $F
 film()  { $B/psanim check - < gallery/$1-film.ps > build/check-$1.txt && ! grep -E 'error|no glyph' build/check-$1.txt && echo "$1: ok"; }
 filma() { film wet-paint; }
 filmb() { film sure-thing; }
+filmc() { film motion-lab; }
 # a score that stops at an error still prints what came before it, so ask pscat
-score() { for s in wet-paint sure-thing; do $B/pscat --headless score/$s.ps > build/$s.notes || return 1; ! grep -q 'Error' build/$s.notes || return 1; done; echo "scores: ok"; }
+score() { for s in wet-paint sure-thing motion-lab; do $B/pscat --headless score/$s.ps > build/$s.notes || return 1; ! grep -q 'Error' build/$s.notes || return 1; done; echo "scores: ok"; }
 band()  { python3 tests/band.py; }
-pids=(); for t in words still frame filma filmb score band; do $t & pids+=($!); done
+# every character, packed on its own, draws from inside its own folder
+packages() { rm -rf build/packages; python3 scripts/package.py all build/packages >/dev/null && echo "packages: ok"; }
+pids=(); for t in words still frame filma filmb filmc score band packages; do $t & pids+=($!); done
 bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] && echo "all: ok"; exit $bad

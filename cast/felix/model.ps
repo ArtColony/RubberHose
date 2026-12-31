@@ -17,6 +17,7 @@
   /handL [-66 62 170 1 /relax] /handR [66 62 -170 -1 /relax]
   /footL [-25 12 0 -1] /footR [25 12 0 1]
   /armL -0.7 /armR 0.7 /legL 0.2 /legR -0.2 /backL false /backR false
+  /shoulder [17 66 84] /head [66 142 92]
   /tail [ 16 6 8  48 2 8.6  78 18 9.4  84 48 10.4  74 66 10 ]
 >> def
 
@@ -48,10 +49,7 @@
 } bind def
 % lids come down in white, as they did; a scowl is cut by the black of the brow
 /felix.eye { /wt_ exch def pop
-  blink 0.8 gt { pop /ry_ exch def /rx_ exch def   % shut: a white lid, with the lashes' line low on it
-    1 setgray 0 0 rx_ 1.4 sub ry_ 1.4 sub rh.disc rh.ink rh.tone
-    [ rx_ -0.88 mul ry_ -0.36 mul 1 0 ry_ -0.62 mul 1.9 rx_ 0.88 mul ry_ -0.36 mul 1 ] rh.brush
-  } { brow -0.25 lt { rh.ink } { 1 } ifelse wt_ rh.eye } ifelse } bind def
+  blink 0.8 gt { pop rh.shut } { brow -0.25 lt { rh.ink } { 1 } ifelse wt_ rh.eye } ifelse } bind def
 
 /felix.hand { /h exch def
   % a pale edge only where the hand crosses his own black

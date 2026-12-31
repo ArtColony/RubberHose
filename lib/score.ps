@@ -7,6 +7,7 @@
 %   beat /voice gain [ (F5) .5 (-) .5 (F4 A4 C5) 1 (C5>G5) 1 ] rh.tune endbeat
 %        notes and lengths in beats: (-) rests, several names make a chord, > slides
 %   second /effect gain [numbers] rh.hit -
+%   second (file.wav) gain rh.clip -       a recording: speech, 16-bit mono
 % Sharps are # and flats b: (F#4) (Bb3). C4 is the middle one. A rh.tune's end is left
 % on the stack, so phrases can follow one another; pop the last.
 
@@ -24,6 +25,7 @@
   5 dict begin /a exch def /g exch def /v exch def /t exch def
   (hit ) print t rh.num v rh.say g rh.num a { rh.num } forall () = end
 } bind def
+/rh.clip { 3 1 roll exch (clip ) print rh.num print ( ) print = } bind def
 % beat bars [ (root) (fifth) (chord) ] rh.stride -     oom-pah: bass on one and three, banjo between
 /rh.stride {
   6 dict begin aload pop /ch exch def /fi exch def /ro exch def /n exch def /b exch def

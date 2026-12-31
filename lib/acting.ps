@@ -1,0 +1,108 @@
+%!PS
+% RubberHose acting: ready-made performances for any figure with the standard rig, and a
+% director that strings them together and can be interrupted. Needs lib/parts.ps, lib/rig.ps, lib/motion.ps.
+%
+%   pose t /mood rh.mood pose      how this figure looks t seconds into a mood
+%   pose cues t  rh.direct pose    cues are [ [start /mood seconds] ... ]; seconds, optional, is how
+%                                  long he takes to get there. A cue may cut into the one before it:
+%                                  he changes his mind from wherever he had got to, so nothing jumps.
+%
+%   pose t period rh.swing pose    arms that swing with rh.strut's legs, each against its own foot
+%
+% Moods: idle greet listen think speak laugh smile surprise confusion frustration sadness
+% agree disagree celebrate farewell. A figure can have its own version of any of them, or new
+% ones: /moods << /greet { ... } >> in its rest pose. Inside a mood these words work on the pose:
+%   value /channel  S                 set a channel
+%   dx dy           B                 shift the hip
+%   side angle reach twist /glove H   a hand. side -1 or 1; angle from hanging down (0) out to the
+%                                     side (90) and up (180), below 0 across the body; reach 0..1
+%   side /place twist /glove K        a hand put to the /ear, the /chin or the /crown
+%   height          J                 lift both feet
+%   rate            W                 a sine of the time, -1..1, at rate beats a second
+% and t is the time. Hands hang from /shoulder [half-width height arm-length] and keep clear of the face,
+% which is at /head [half-width ear-height chin-height]. Both are in the rest pose, measured from the hip.
+
+/rh.actwords <<
+  /S { P exch 3 -1 roll put }
+  /B { 2 array astore /b_ exch def P /hip [ P /hip get aload pop b_ 1 get add exch b_ 0 get add exch ] put }
+  /W { t mul 360 mul sin }
+  /J { /j_ exch def [ /footL /footR ] { /f_ exch def P f_ [ P f_ get aload pop 4 -1 roll 4 -1 roll j_ add 4 -2 roll ] put } forall }
+  /H { 8 dict begin /gl exch def /tw exch def /rc exch def /an exch def /sd exch def
+    /sh P /shoulder known { P /shoulder get } { [ 20 66 100 ] } ifelse def
+    /hd P /head known { P /head get } { [ 48 140 92 ] } ifelse def
+    /hx sh 0 get sh 2 get rc mul an sin mul add def
+    /hy sh 1 get P /squash get mul sh 2 get rc mul an cos mul sub def
+    an 60 gt hy hd 2 get 30 sub gt and hx hd 0 get 26 add lt and { /hx hd 0 get 26 add def } if   % not over his own face
+    hy P /hip get 1 get add 42 lt { /hy 42 P /hip get 1 get sub def } if                          % nor through the floor
+    P sd 0 lt { /handL } { /handR } ifelse [
+      P /hip get 0 get hx sd mul add P /hip get 1 get hy add
+      sd 0 lt { 180 an sub tw add } { an 180 sub tw sub } ifelse sd neg gl ] put
+    P sd 0 lt { /armL } { /armR } ifelse an cos dup 0 lt { .5 sub } { .5 add } ifelse 1 rh.reach sd mul put end }
+  /K { 8 dict begin /gl exch def /tw exch def /pl exch def /sd exch def
+    /hd P /head known { P /head get } { [ 48 140 92 ] } ifelse def
+    /sh P /shoulder known { P /shoulder get } { [ 20 66 100 ] } ifelse def
+    /wide_ sh 0 get hd 0 get .8 mul gt def                         % his face is on his body, with the arms beside it
+    /hx << /ear 1.02 /chin .42 /crown .82 >> pl get hd 0 get mul wide_ pl /ear eq and { 26 add } if
+      pl /ear eq { P /turn get sd mul dup 0 lt { pop 0 } if 40 mul add } if def      % a head turned that way sticks out further
+    /hy pl /ear eq { hd 1 get 14 sub } { pl /chin eq { hd 2 get 38 sub } { hd 1 get hd 0 get .55 mul add } ifelse } ifelse wide_ pl /chin ne and { 30 add } if P /squash get mul def
+    P sd 0 lt { /handL } { /handR } ifelse [
+      P /hip get 0 get hx sd mul add P /hip get 1 get hy add
+      << /ear -12 /chin 34 /crown 42 >> pl get tw add sd mul sd neg gl ] put
+    P sd 0 lt { /armL } { /armR } ifelse sd hy sh 1 get gt { -.9 } { .9 } ifelse mul put end }
+>> def
+
+/rh.moods <<
+  /idle { 0 .26 W B 1 .26 W .008 mul add P /squash get mul /squash S }
+  /greet { 1 152 2.2 W 15 mul add .92 2.2 W 12 mul /open H  -1 38 .5 0 /fist H
+    1 /smile S .55 /jaw S .55 /brow S .1 /lid S -7 1.1 W 2 mul add /lean S -.3 /tilt S 0 1.1 W abs 4 mul B }
+  /listen { -1 /ear 0 /open K  1 24 .72 0 /relax H
+    .55 /tilt S -7 /lean S .25 /lid S .3 /brow S .35 /asym S .7 /gx S .35 /smile S 0 .62 W dup 0 lt { pop 0 } if -5 mul B }
+  /think { 1 /chin 0 /point K  -1 -34 .66 0 /fist H
+    -.35 /tilt S .45 .16 W .3 mul add /gx S .85 /gy S -.1 /smile S .4 /brow S -.5 /asym S -.1 /lid S 4 /lean S }
+  /speak { /a_ .9 W def /b_ .57 W def
+    1 78 a_ 26 mul add .74 a_ 14 mul /open H  -1 52 b_ 20 mul sub .72 0 a_ 0 gt { /relax } { /open } ifelse H
+    .45 /smile S .3 a_ .25 mul add /brow S b_ .22 mul /tilt S b_ 4 mul /lean S 0 a_ 2 mul B }
+  /laugh { /h_ 4.6 W def  1 -24 .5 0 /relax H  -1 -24 .5 0 /relax H
+    1 /smile S .8 h_ .12 mul add /jaw S 1 /blink S .6 /brow S -12 h_ 1.5 mul add /lean S .3 /tilt S 0 h_ 5 mul 2 sub B 1 h_ .03 mul add /squash S }
+  /smile { 1 44 .52 0 /fist H  -1 44 .52 0 /fist H 1 /smile S .35 /brow S .1 /lid S .2 /tilt S 3 .5 W 2 mul add /lean S 0 .5 W 1.5 mul B }
+  /surprise { /q_ t -7 mul 2.718 exch exp t 2600 mul cos mul def
+    1 118 .92 q_ 8 mul /splay H  -1 118 .92 q_ 8 mul /splay H
+    1 /brow S 1 /lid S 1 /blink S 0 /blink S -.1 /smile S .75 /jaw S .85 /roundness S 1.12 q_ .1 mul add /squash S 0 8 q_ 8 mul add B 14 /hatup S }
+  /confusion { 1 /crown 3 W 8 mul /point K  -1 20 .8 0 /open H
+    .9 /asym S -.55 /tilt S -.25 /smile S .2 /brow S -.15 /lid S .3 .3 W .5 mul add /gx S -.3 /gy S 5 /lean S }
+  /frustration { /h_ 3.3 W def  1 26 .74 h_ 6 mul /fist H  -1 26 .74 h_ 6 mul /fist H
+    -1 /brow S -.4 /lid S -.9 /smile S .5 /press S 0 /jaw S h_ 1.4 mul /lean S 0 h_ abs 7 mul 5 sub B .97 h_ abs .06 mul add /squash S }
+  /sadness { 1 5 .96 0 /relax H  -1 5 .96 0 /relax H
+    -.85 /smile S .55 /brow S -.45 /lid S -.9 /gy S -.45 /tilt S 6 /lean S 0 -8 .3 W 2 mul add B .92 /squash S }
+  /agree { 1 68 .7 0 /open H .7 /smile S .35 /brow S 0 /lid S .15 /jaw S /n_ 1.7 W dup 0 lt { pop 0 } if def
+    n_ -.7 mul /gy S n_ -4 mul 3 sub /lean S 0 n_ -7 mul B }
+  /disagree { 1 84 2 W 18 mul add .72 0 /open H  -1 40 .5 0 /fist H
+    2 W .6 mul /turn S -.35 /brow S -.45 /smile S -.35 /lid S 3 2 W 3 mul add /lean S }
+  /celebrate { /u_ t 1.45 mul dup floor sub def /h_ u_ .34 lt { 0 } { u_ .34 sub .66 div dup 1 exch sub mul 4 mul } ifelse def
+    1 158 h_ 14 mul add .96 0 /splay H  -1 158 h_ 14 mul add .96 0 /splay H
+    1 /smile S .8 /jaw S .8 /brow S .2 /lid S  0 h_ 58 mul u_ .34 lt { u_ .34 div 180 mul sin -18 mul add } if B
+    1 h_ .1 mul add u_ .34 lt { u_ .34 div 180 mul sin .16 mul sub } if /squash S h_ 50 mul J h_ 12 mul /hatup S }
+  /farewell { 1 140 1.2 W 13 mul add .94 1.2 W 14 mul /relax H  -1 14 .9 0 /relax H
+    .6 /smile S .4 /brow S -.15 /lid S .35 /tilt S 6 /lean S .45 /gx S }
+>> def
+
+/rh.mood { % a mood's own names never reach the caller; the pose it is given is not touched
+  rh.actwords 40 dict copy begin /m_ exch def /t exch def /P exch 60 dict copy def
+  P /moods known { P /moods get m_ known } { false } ifelse { P /moods get } { rh.moods } ifelse m_ get exec P end
+} bind def
+
+/rh.direct {
+  12 dict begin /now_ exch def /cues exch def /base exch def
+  /cur base now_ /idle rh.mood def
+  cues { /c_ exch def /a_ now_ c_ 0 get sub def a_ 0 gt {
+    /d_ c_ length 2 gt { c_ 2 get } { .32 } ifelse def
+    /goal base a_ c_ 1 get rh.mood def
+    a_ d_ ge { /cur goal def } { /cur cur goal a_ d_ div rh.eases /over get exec rh.mix def } ifelse } if } forall
+  cur end
+} bind def
+
+/rh.swing { % pose t period
+  rh.actwords 20 dict copy begin /pd_ exch def /t exch def /P exch 60 dict copy def
+  /s_ t pd_ div 360 mul 20 add cos def
+  -1 s_ 40 mul .82 0 P /handL get 4 get H   1 s_ 40 mul .82 0 P /handR get 4 get H  P end
+} bind def

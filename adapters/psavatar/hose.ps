@@ -1,0 +1,85 @@
+%!PS
+% RubberHose figures as psavatar actors. scripts/package.py puts lib/ink, parts, rig, motion and
+% acting in front of this file and installs the whole as psavatar's lib/styles/hose.ps.
+%
+% psavatar sends fourteen numbers a frame and knows nothing of arms and legs. Each of its
+% states and expressions leaves its own mark on those numbers, so hose.act reads the mark,
+% finds the RubberHose mood that goes with it, and blends the whole body toward that. There
+% is no memory: a blend of numbers is a blend of poses, which is what makes interruption smooth.
+%
+%   /id rest {draw} [eyeSpread eyeY topY] hose.actor -     put a figure in psavatar's cast
+%       half the distance between the eyes, their height from the ground, and the height of the hat
+
+% value low high hose.up w       0 at low, 1 at high, smooth between
+/hose.up { 1 index sub 3 1 roll sub exch div dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if dup dup mul exch 2 mul 3 exch sub mul } bind def
+/hose.min { 2 copy gt { exch } if pop } bind def
+
+% rest controls hose.act pose
+/hose.act {
+  20 dict begin /c exch def /rest exch def
+  /g { c exch get } def
+  /t 1.1 /breath g .25 mul add def
+  /p rest t /idle rh.mood def
+  [ % a mood, and how strongly the numbers say so
+    [ /listen   /tilt g .12 .32 hose.up /lift g .1 .28 hose.up hose.min /brow g .15 .38 hose.up hose.min ]
+    [ /think    /gy g .3 .6 hose.up /asym g .25 .48 hose.up hose.min /gx g .15 .5 hose.up hose.min ]
+    [ /smile    /smile g .5 .8 hose.up ]
+    [ /disagree /asym g .55 .9 hose.up /lid g neg .2 .5 hose.up hose.min ]
+    [ /sadness  /smile g neg .4 .8 hose.up /brow g 0 .3 hose.up hose.min /lid g neg 0 .4 hose.up hose.min ]
+    [ /frustration /brow g neg .4 .85 hose.up /smile g neg .2 .6 hose.up hose.min ]
+    [ /surprise /brow g .5 .85 hose.up /lid g .3 .65 hose.up hose.min ]
+    [ /greet    /smile g .75 .95 hose.up /brow g .3 .5 hose.up hose.min /lift g .12 .22 hose.up hose.min ]
+  ] { aload pop /w exch def /m exch def w .02 gt { /p p rest t m rh.mood w rh.mix def } if } forall
+  % the face is psavatar's to move, and so is the mouth
+  p /press 0 put p /lick 0 put
+  [ /smile /brow /asym /lid /gx /gy /tilt /jaw /roundness /blink ] { p exch dup g put } forall
+  p /turn /view g .5 gt { .78 /turn g .22 mul add } { rest /turn get .4 mul /turn g .7 mul add } ifelse put
+  % talking hands: each open vowel throws them out a little and lifts the body
+  % and the hand on the side he is looking to does most of it. A hand near his face goes outwards, not up
+  /j /jaw g def
+  [ [ /handL -1 ] [ /handR 1 ] ] { aload pop /s_ exch def /h_ exch def
+    /k_ j .35 /gx g s_ mul -.25 .3 hose.up .65 mul add mul def /a_ p h_ get def /near_ a_ 0 get s_ mul 70 lt def
+    p h_ [ a_ aload pop 5 -2 roll exch k_ near_ { 64 } { 30 } ifelse mul s_ mul add exch k_ near_ { 6 } { 62 } ifelse mul add 5 2 roll
+      3 -1 roll k_ s_ mul 26 mul add 3 1 roll ] put } forall
+  /up /lift g 9 mul /breath g 1.4 mul add j 3 mul add def
+  p /hip [ p /hip get aload pop up add ] put
+  p /squash p /squash get 1 up .0035 mul add mul put
+  p /lean p /lean get /tilt g -4 mul add put
+  p end
+} bind def
+
+% ---- a small stage: curtain, boards and a pool of light. y 0 is the middle of the window
+/hose.stage {
+  .2 rh.tone -480 -200 960 400 rectfill
+  0 1 15 { /q_ exch def /x_ q_ 58 mul 464 sub def
+    .25 rh.tone newpath x_ -116 moveto x_ 14 add 200 lineto x_ 34 add 200 lineto x_ 30 add -116 lineto closepath fill
+    .15 rh.tone newpath x_ 44 add -116 moveto x_ 47 add 200 lineto x_ 53 add 200 lineto x_ 56 add -116 lineto closepath fill } for
+  .33 rh.tone -480 -200 960 88 rectfill
+  .22 rh.tone 0 1 8 { /q_ exch def newpath q_ 4 sub 60 mul -112 moveto q_ 4 sub 60 mul 1.3 add -112 lineto q_ 4 sub 118 mul 2 add -200 lineto q_ 4 sub 118 mul -200 lineto closepath fill } for
+  gsave newpath 0 18 176 0 360 arc clip newpath .58 rh.tone -200 -112 400 400 rectfill
+    0 1 6 { /x_ exch 58 mul 174 sub def .52 rh.tone newpath x_ -112 moveto x_ 14 add 200 lineto x_ 34 add 200 lineto x_ 30 add -112 lineto closepath fill } for grestore
+  .66 rh.tone 0 -146 178 30 rh.disc
+  rh.ink rh.tone -480 -113.5 960 3 rectfill
+} bind def
+
+/hose.actor {
+  Avatar begin 6 dict begin /e_ exch def /d_ exch def /r_ exch def /id_ exch def
+  actors id_ <<
+    /rest r_ /figure /d_ load /place e_
+    /bg 0 /halo 0 /trim 0 /sep 1 /prop [0 -60]
+    /eyeY e_ 1 get .86 mul 146 sub /mouthY 0
+    /compatible << /hose true /hose_close true >> /preferred /hose
+    /stage { hose.stage } /bodyFrame { } /headFrame { } /faceFrame { } /torso { } /eye { }
+    /eyeX { place 0 get .86 mul mul }
+    /head {
+      gsave
+      zoom { 0 -20 translate 1.62 dup scale 0 place 1 get neg translate }
+        { 0 -146 translate .86 295 place 2 get div 1 hose.min mul dup scale } ifelse
+      0 -3 62 rh.bar
+      rest controls hose.act figure grestore }
+  >> put end end
+} bind def
+
+Avatar begin
+styles /hose << /zoom false /elastic 0 /eyeRatio 1 /hatch false >> put
+end

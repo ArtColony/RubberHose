@@ -1,0 +1,28 @@
+%!PS
+% RubberHose speech: mouths that say particular words. Needs lib/parts.ps.
+%
+%   pose cues t rh.lips pose     cues are [ [start /shape] ... ] in order; the last should be /rest
+%
+% Shapes: rest MBP AA EE O OO FV L mid. The mouth starts toward each shape a little before its sound
+% and passes through it, so quick syllables blur together as they do in speech; but lips
+% always close for M, B and P. What the face was feeling shows through: a smile stays a smile.
+% scripts/cues.py makes cues from a psavatar performance.
+
+/rh.shapes << % jaw roundness width press bite lick;  width is added to the smile
+  /rest [0 0 0 0 0 0]  /MBP [0 0 -.05 1 0 0]  /AA [.8 0 .1 0 0 0]  /EE [.32 0 .5 0 0 0]
+  /O [.6 .9 -.2 0 0 0]  /OO [.28 1 -.25 0 0 0]  /FV [.05 0 .05 0 1 0]  /L [.42 0 .15 0 0 .7]  /mid [.36 .15 .1 0 0 0] >> def
+
+/rh.lips {
+  14 dict begin /t exch def /cues exch def /ps exch 60 dict copy def
+  /i -1 def cues { 0 get t le { /i i 1 add def } { exit } ifelse } forall
+  /sh { dup 0 lt { pop /rest } { cues exch get 1 get } ifelse rh.shapes exch get } def
+  /a i sh def /v a def
+  i 1 add cues length lt {
+    /nx i 1 add def /tn cues nx get 0 get def /ld cues nx get 1 get /MBP eq { .055 } { .085 } ifelse def
+    t tn ld sub ge { /u t tn ld sub sub ld div def /u u dup mul 3 2 u mul sub mul def /b nx sh def
+      /v [ 0 1 5 { /k exch def a k get b k get a k get sub u mul add } for ] def } if } if
+  /jw v 0 get def
+  ps /jaw jw put ps /roundness v 1 get put ps /press v 3 get put ps /bite v 4 get put ps /lick v 5 get put
+  ps /smile ps /smile get v 2 get add dup 1 gt { pop 1 } if dup -1 lt { pop -1 } if put
+  ps end
+} bind def
