@@ -9,7 +9,7 @@ for f in wet-paint inkwell-sheet ballyhoo classics; do $B/pscat --png build/$f.p
 (echo '/filmprint false def'; cat $F) | $B/psanim frame - --at 12.85 -o build/take-clean.png & pids+=($!)
 $B/psanim frame - --at 12.85 -o build/take-film.png < $F & pids+=($!)
 for p in "${pids[@]}"; do wait "$p"; done
-$B/psanim sheet - --from 0.2 --to 19.6 --count 60 --cols 6 --thumb 320 -o build/film-sheet.png < $F & a=$!
+$B/psanim sheet - --from 0.2 --to 21.5 --count 66 --cols 6 --thumb 320 -o build/film-sheet.png < $F & a=$!
 $B/psanim sheet - --from 11.6 --to 14.1 --count 30 --cols 6 --thumb 320 -o build/take-twos.png < $F & b=$!
 wait $a; wait $b
 $B/psanim render - -o build/wet-paint.mp4 < $F

@@ -1,6 +1,9 @@
 %!PS
 % The easel and the masterpiece. Origin at the foot of the front leg; needs cast/inkwell/model.ps.
 /easel.canvas [ /c -92 0 /c -98 222 /c 98 230 /c 94 -6 ] true rh.form def
+% the painted bottle's outline, added to the path: what an emerging hand comes out from behind
+/easel.silhouette { matrix currentmatrix 0 126 translate -1.5 rotate 2 -22 translate 0.92 dup scale 0 44 translate 0.98 1.02 scale
+  inkwell.bottle rh.path setmatrix } bind def
 % posePortrait easel.draw -
 % The painted figure's nearer shoulder is at easel.shoulder, for an arm that leaves the canvas.
 /easel.shoulder [ -66 196 ] def
