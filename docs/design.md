@@ -16,6 +16,7 @@ and these files are PostScript that runs in either.
 | `lib/brushes.ps` | ink, pencil, rough and hatching brushes in PaintKit's calling style | ink, scene |
 | `lib/fx.ps` | dust, cracks, sweat, bursts, speed lines, music notes | ink, scene |
 | `lib/letter.ps` | the Ballyhoo face and font functors | ink |
+| `lib/bijou.ps` | the Bijou cinema face, and light bulbs for any rubber font | letter, brushes |
 | `lib/film.ps` | vignette, grain, wear, gate, iris | ink, scene |
 | `lib/score.ps` | music and effects as a list on the film's clock | |
 | `cast/*/model.ps` | one character each: a rest pose and a draw word | ink, parts, rig |
@@ -34,8 +35,8 @@ performance can drive either library.
 **Limbs are strokes, not skeletons.** A hose has a length, two ends and a side to bow to. There
 are no joints because the originals had none.
 
-**Our own ink, PaintKit's paint.** PaintKit's `pkribbon` was the first thing tried for outlines.
-A cartoon outline needs three things it does not do: weight that depends on which way the
+**Our own ink, PaintKit's paint.** PaintKit's `pkribbon` strokes a path with a chosen pressure.
+A cartoon outline needs three more things: weight that depends on which way the
 edge faces the light, a closed line that runs dry where the brush was set down, and several
 strokes merging into one outlined shape. So `rh.contour` and `rh.fuse` are ours. Everything
 else goes the other way: `rhink`, `rhpencil`, `rhrough` and `rhhatch` take `<< options >>` and the current

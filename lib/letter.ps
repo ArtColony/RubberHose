@@ -2,7 +2,9 @@
 % RubberHose lettering: Ballyhoo, an original title face, and font functors. Needs lib/ink.ps.
 %
 % A rubber font is an ordinary Type 3 font (show, stringwidth and kshow all work) that also
-% carries its glyphs as paths, so a functor can take one rubber font and return another:
+% carries its glyphs as paths, so a functor can take one rubber font and return another.
+% A font may also have /Spine {name -> path}, the middle of its strokes, and /Over {name font},
+% run on top of the finished glyph:
 %     /Ballyhoo rh.font                          the base face
 %     /Times-Bold rh.adapt                       any outline font, made rubber
 %     font n            rh.inflate   font'       fatter by n units all round
@@ -22,19 +24,22 @@
   /fd << /FontType 3 /FontMatrix [0.001 0 0 0.001 0 0] /FontBBox [-60 -110 900 760]
      /Encoding StandardEncoding
      /P src /P get /W src /W get /Fills src /Fills get
+     src /Spine known { /Spine src /Spine get } if  src /Over known { /Over src /Over get } if
      /BuildGlyph { 10 dict begin /nm exch def /ft exch def
         nm ft /W get exec 0 setcharwidth
         ft /Fills get { gsave aload pop /tn exch def /gr exch def translate newpath
           nm ft /P get exec
           tn null ne { /tn load rh.tone } if
-          gr 0 gt { gsave gr 2 mul setlinewidth 1 setlinejoin 1 setlinecap stroke grestore } if fill grestore } forall end } bind
+          gr 0 gt { gsave gr 2 mul setlinewidth 1 setlinejoin 1 setlinecap stroke grestore } if fill grestore } forall
+        ft /Over known { nm ft ft /Over get exec } if end } bind
      /BuildChar { 1 index /Encoding get exch get 1 index /BuildGlyph get exec } bind >> def
   /RubberHose fd end definefont
 } bind def
 
 /rh.derive { % font <<changes>> -> font'
   4 dict begin /ch exch def /ft exch def
-  << /P ft /P get /W ft /W get /Fills ft /Fills get ch { } forall >> end rh.mkfont
+  << /P ft /P get /W ft /W get /Fills ft /Fills get
+    [ /Spine /Over ] { ft 1 index known { ft 1 index get } { pop } ifelse } forall ch { } forall >> end rh.mkfont
 } bind def
 
 /rh.inflate { 3 dict begin /n exch def /ft exch def
@@ -158,7 +163,9 @@ rh.ballyhoo { exch 40 string cvs 0 exch { exch 31 mul add 9973 mod } forall /rh.
   /P { rh.ballyhoo exch 2 copy known not { pop pop 60 60 moveto 340 0 rlineto 0 600 rlineto -340 0 rlineto closepath 100 100 moveto 0 520 rlineto 260 0 rlineto 0 -520 rlineto closepath }
        { get 1 get { 0 rh.mark } forall } ifelse }
   /W { rh.ballyhoo exch 2 copy known { get 0 get } { pop pop 460 } ifelse }
+  /Spine { rh.ballyhoo exch 2 copy known { get 1 get { rh.spineof } forall } { pop pop } ifelse }
   /Fills [ [ 0 0 0 null ] ] >> rh.mkfont } bind def
+/rh.spineof { dup length 3 eq { aload pop pop 2 copy moveto 1 add lineto } { [ exch 0 exch { exch dup 2 eq { pop pop 0 } { 1 add } ifelse } forall pop ] false rh.form rh.path } ifelse } bind def
 
 % str x y rh.cshow -     centred, returns nothing
 /rh.cshow { moveto dup stringwidth pop -2 div 0 rmoveto show } bind def

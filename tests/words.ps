@@ -1,12 +1,12 @@
 %!PS
 % Every public word leaves the operand, dictionary and graphics stacks as documented.
 << /PageSize [400 400] >> setpagedevice
-(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (cast/lucky/model.ps) run (gallery/garret.ps) run
+(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/bijou.ps) run (cast/letters/model.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (cast/lucky/model.ps) run (gallery/garret.ps) run
 /fails 0 def
 /expect { % name results proc
   /pr exch def /rs exch def /nm exch def
-  countdictstack /d0 exch def /m0 [ matrix currentmatrix aload pop ] def count /c0 exch def
-  { pr } stopped { clear (FAIL ) print nm print ( raised ) print $error /errorname get = /fails fails 1 add def }
+  countdictstack userdict /d0 3 -1 roll put /m0 [ matrix currentmatrix aload pop ] def count /c0 exch def
+  { pr } stopped { clear { countdictstack d0 gt { end } { exit } ifelse } loop (FAIL ) print nm print ( raised ) print $error /errorname get = /fails fails 1 add def }
   { count c0 sub /got exch def
     got rs ne countdictstack d0 ne or { (FAIL ) print nm print ( left ) print got =only ( expected ) print rs = /fails fails 1 add def } if
     count c0 sub { pop } repeat
@@ -47,7 +47,7 @@ rh.stocks { pop /st exch def (stock) 0 { st rh.stock .5 setgray S 1 4 rh.cel } e
 rh.eases { pop /e exch def (ease) 2 { 0 rh.eases e get exec 1 rh.eases e get exec } expect
   0 rh.eases e get exec abs .001 gt e /cut ne and 1 rh.eases e get exec 1 sub abs .001 gt or { (FAIL ease ends ) print e = /fails fails 1 add def } if } forall
 % every figure in the cast: add yours here
-/Cast [ [inkwell.rest {inkwell.draw}] [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] [lucky.rest {lucky.draw}] ] def
+/Cast [ [inkwell.rest {inkwell.draw}] [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] [lucky.rest {lucky.draw}] [letter.rest {letter.draw}] ] def
 Cast { aload pop /dr exch def /Q exch def
   /T [ [0 0 Q /cut] [1 2 << /hip [40 90] >> Q rh.pose /over .2] ] def
   (acts and draws) 0 { T 1.5 rh.play 1.5 .5 6 rh.bounce [1.5] 1.5 rh.blinks dr } expect } forall
@@ -61,13 +61,16 @@ Cast { aload pop /dr exch def /Q exch def
     ch 20 string cvs 0 { << ch v >> Q rh.pose dr } expect } forall } forall } forall
 [ 2 -2 ] { /v exch def (inkwell in profile) 0 { << /turn v >> R rh.pose inkwell.draw } expect } forall
 [ 0 45 90 135 180 270 ] { /v exch def (lucky rolls) 0 { << /tumble v /spin v /grin 1 >> lucky.rest rh.pose lucky.draw } expect } forall
+letter.seats { pop /g exch def (a letter) 0 { << /glyph g >> letter.rest rh.pose letter.draw } expect } forall
 (moon) 0 { 0 garret.moon 1 garret.moon } expect
 (felix without his tail) 0 { << /tail null >> felix.rest rh.pose felix.draw } expect
 (bimbo with cloth and tray) 0 { << /cloth true /holdL {bimbo.tray} >> bimbo.rest rh.pose bimbo.draw } expect
 % lettering: coverage and advances
 /B /Ballyhoo rh.font def
 (ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,'"-!?&:) { StandardEncoding exch get rh.ballyhoo exch known not { (FAIL missing glyph) = /fails fails 1 add def } if } forall
-[ B B 9 rh.inflate B 9 0 rh.outline B 9 -9 0 rh.block B 9 1 rh.wobble B 1 rh.lilt /Times-Roman rh.adapt 9 1 rh.wobble ] { 50 scalefont setfont
+/J /Bijou rh.bijou def
+(ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,'-!?:) { StandardEncoding exch get rh.bjname not { (FAIL Bijou lacks a glyph) = /fails fails 1 add def } if pop pop } forall
+[ J J 40 12 1 rh.bulbs J 8 rh.inflate 9 0 rh.outline B 60 20 0 rh.bulbs 9 0 rh.outline B B 9 rh.inflate B 9 0 rh.outline B 9 -9 0 rh.block B 9 1 rh.wobble B 1 rh.lilt /Times-Roman rh.adapt 9 1 rh.wobble ] { 50 scalefont setfont
   (show) 0 { 9 9 moveto (Gag? ~) show } expect } forall
 B 50 scalefont setfont (GAG) stringwidth pop /w exch def B 40 rh.inflate 9 0 rh.outline 50 scalefont setfont (GAG) stringwidth pop w sub abs .01 gt { (FAIL functor changed advances) = /fails fails 1 add def } if
 fails 0 eq { (words: ok) = } { (words: ) print fails =only ( failures) = } ifelse

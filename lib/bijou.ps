@@ -1,0 +1,91 @@
+%!PS
+% RubberHose lettering: Bijou, an original thick-and-thin face for cinema fronts and title
+% cards, and light bulbs. Needs lib/letter.ps and lib/brushes.ps.
+%     /Bijou rh.bijou                      the face; every functor in lib/letter.ps takes it
+%     font pitch radius phase rh.bulbs     font'   bulbs along the middle of each stroke;
+%         one in three is out, and adding 1 to phase moves the gap along, so a sign can chase
+% Works on Ballyhoo too. Coverage: A-Z (a-z small capitals), 0-9, . , ' - ! ? : and space.
+
+% strokes, all wound one way so they join; with rh.sp true they give their middle line instead
+/bj.b { 6 dict begin   % x y w h: an upright or level bar
+  /h exch def /w exch def /y exch def /x exch def
+  rh.sp { h w gt { x w 2 div add dup y w .3 mul 20 add add moveto y h add w .3 mul 20 add sub lineto } { x 8 add y h 2 div add moveto x w add 8 sub y h 2 div add lineto } ifelse }
+  { x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath } ifelse end } bind def
+/bj.l { 6 dict begin /w exch 2 div def /y1 exch def /x1 exch def /y0 exch def /x0 exch def   % a slant, cut level at both ends
+  y1 y0 lt { x0 y0 x1 y1 /y0 exch def /x0 exch def /y1 exch def /x1 exch def } if
+  rh.sp { x0 x1 x0 sub .08 mul add y0 y1 y0 sub .08 mul add moveto x0 x1 x0 sub .92 mul add y0 y1 y0 sub .92 mul add lineto }
+  { x0 w sub y0 moveto x0 w add y0 lineto x1 w add y1 lineto x1 w sub y1 lineto closepath } ifelse end } bind def
+/bj.r { 10 dict begin /a1 exch def /a0 exch def /wy exch def /wx exch def /ry exch def /rx exch def /cy exch def /cx exch def   % part of a ring
+  rh.sp { matrix currentmatrix cx cy translate rx wx 2 div sub ry wy 2 div sub scale a0 cos a0 sin moveto 0 0 1 a0 a1 arc setmatrix }
+  { matrix currentmatrix cx cy translate rx ry scale a0 cos a0 sin moveto 0 0 1 a0 a1 arc
+    1 rx div 1 ry div scale rx wx sub ry wy sub scale 0 0 1 a1 a0 arcn closepath setmatrix } ifelse end } bind def
+
+/rh.bijous <<
+ /A [640 { 62 0 318 700 36 bj.l  330 700 520 0 150 bj.l  150 176 260 36 bj.b }]
+ /B [570 { 60 0 150 700 bj.b  300 534 166 166 36 36 -90 90 bj.r  300 184 214 184 36 36 -90 90 bj.r  210 664 92 36 bj.b 210 350 92 36 bj.b 210 0 92 36 bj.b }]
+ /C [600 { 340 350 290 350 150 36 90 270 bj.r  340 350 220 350 36 36 38 90 bj.r  340 350 220 350 36 36 270 322 bj.r }]
+ /D [640 { 60 0 150 700 bj.b  210 350 380 350 36 36 -90 90 bj.r }]
+ /E [510 { 60 0 150 700 bj.b  210 664 250 36 bj.b  210 392 190 36 bj.b  210 0 250 36 bj.b }]
+ /F [480 { 60 0 150 700 bj.b  210 664 240 36 bj.b  210 392 180 36 bj.b }]
+ /G [650 { 340 350 290 350 150 36 90 270 bj.r  340 350 226 350 36 36 38 90 bj.r  340 270 226 270 36 36 270 360 bj.r  530 262 36 60 bj.b  400 300 206 36 bj.b }]
+ /H [630 { 60 0 150 700 bj.b  532 0 36 700 bj.b  210 392 322 36 bj.b }]
+ /I [270 { 60 0 150 700 bj.b }]
+ /J [470 { 258 190 150 510 bj.b  224 190 184 190 150 36 270 360 bj.r  224 190 184 190 36 36 180 270 bj.r }]
+ /K [610 { 60 0 150 700 bj.b  214 330 520 700 36 bj.l  310 446 490 0 150 bj.l }]
+ /L [480 { 60 0 150 700 bj.b  210 0 240 36 bj.b }]
+ /M [780 { 54 0 36 700 bj.b  130 700 318 0 150 bj.l  334 0 558 700 36 bj.l  570 0 150 700 bj.b }]
+ /N [660 { 60 0 36 700 bj.b  136 700 520 0 150 bj.l  564 0 36 700 bj.b }]
+ /O [700 { 350 350 300 350 150 36 90 270 bj.r  350 350 300 350 36 36 -90 90 bj.r }]
+ /P [550 { 60 0 150 700 bj.b  300 498 206 202 36 36 -90 90 bj.r  210 664 92 36 bj.b  210 296 92 36 bj.b }]
+ /Q [700 { 350 350 300 350 150 36 90 270 bj.r  350 350 300 350 36 36 -90 90 bj.r  400 190 620 -70 70 bj.l }]
+ /R [600 { 60 0 150 700 bj.b  300 498 206 202 36 36 -90 90 bj.r  210 664 92 36 bj.b  210 296 92 36 bj.b  320 310 490 0 150 bj.l }]
+ /S [540 { 262 520 200 180 36 36 25 90 bj.r  262 520 200 180 130 36 90 180 bj.r  262 520 200 180 130 36 180 270 bj.r  272 188 212 188 130 36 -90 90 bj.r  272 188 212 188 36 36 200 270 bj.r }]
+ /T [580 { 40 664 500 36 bj.b  215 0 150 700 bj.b }]
+ /U [630 { 60 230 150 470 bj.b  314 230 254 230 150 36 180 270 bj.r  314 230 254 230 36 36 270 360 bj.r  532 230 36 470 bj.b }]
+ /V [620 { 132 700 318 0 150 bj.l  334 0 562 700 36 bj.l }]
+ /W [870 { 130 700 262 0 150 bj.l  278 0 440 700 36 bj.l  480 700 604 0 150 bj.l  620 0 806 700 36 bj.l }]
+ /X [610 { 138 700 470 0 150 bj.l  70 0 530 700 36 bj.l }]
+ /Y [590 { 130 700 290 310 150 bj.l  300 330 530 700 36 bj.l  215 0 150 340 bj.b }]
+ /Z [570 { 50 664 470 36 bj.b  130 20 440 680 150 bj.l  50 0 470 36 bj.b }]
+ /zero [560 { 280 350 230 350 150 36 90 270 bj.r  280 350 230 350 36 36 -90 90 bj.r }]
+ /one [330 { 120 0 150 700 bj.b  52 590 140 700 36 bj.l }]
+ /two [540 { 260 500 200 200 36 36 40 180 bj.r  260 500 200 200 130 36 -40 40 bj.r  112 20 388 440 118 bj.l  50 0 440 36 bj.b }]
+ /three [530 { 236 530 176 170 36 36 -90 165 bj.r  236 190 236 190 140 36 -90 90 bj.r  236 190 190 190 36 36 195 270 bj.r }]
+ /four [590 { 60 200 330 700 36 bj.l  60 180 480 36 bj.b  300 0 150 700 bj.b }]
+ /five [540 { 96 360 36 340 bj.b  96 664 350 36 bj.b  240 204 240 204 140 36 -90 90 bj.r  240 204 190 204 36 36 195 270 bj.r  96 372 146 36 bj.b }]
+ /six [560 { 290 214 230 214 140 36 90 270 bj.r  290 214 230 214 36 36 -90 90 bj.r  440 214 380 486 140 36 90 180 bj.r }]
+ /seven [530 { 40 664 450 36 bj.b  190 0 410 680 140 bj.l }]
+ /eight [560 { 280 530 176 170 36 36 0 360 bj.r  280 190 226 190 140 36 90 270 bj.r  280 190 226 190 36 36 -90 90 bj.r }]
+ /nine [560 { 270 486 230 214 140 36 -90 90 bj.r  270 486 230 214 36 36 90 270 bj.r  120 486 380 486 140 36 -90 0 bj.r }]
+ /period [240 { 50 0 140 140 bj.b }]
+ /comma [240 { 50 0 140 140 bj.b  90 -90 130 10 60 bj.l }]
+ /quoteright [220 { 50 580 120 120 bj.b  80 500 110 590 50 bj.l }]
+ /quotesingle [220 { 60 520 80 180 bj.b }]
+ /hyphen [340 { 50 320 240 60 bj.b }]
+ /exclam [270 { 60 210 150 490 bj.b  60 0 150 140 bj.b }]
+ /question [510 { 240 500 200 200 36 36 40 180 bj.r  240 500 200 200 130 36 -90 40 bj.r  166 210 150 126 bj.b  166 0 150 140 bj.b }]
+ /colon [240 { 50 0 140 140 bj.b  50 380 140 140 bj.b }]
+ /space [280 { }]
+>> def
+/rh.bjname { % name -> scale name' true, or name false
+  dup rh.bijous exch known { 1 exch true } { dup 40 string cvs dup length 1 eq { 0 get dup 97 ge 1 index 122 le and
+    { 32 sub 1 string dup 0 4 -1 roll put cvn exch pop .78 exch true } { pop false } ifelse } { pop false } ifelse } ifelse } bind def
+/rh.bjdraw { % name sp
+  6 dict begin /rh.sp exch def rh.bjname { rh.bijous exch get 1 get matrix currentmatrix 3 1 roll exch dup scale exec setmatrix }
+    { pop 60 60 moveto 340 0 rlineto 0 600 rlineto -340 0 rlineto closepath 100 100 moveto 0 520 rlineto 260 0 rlineto 0 -520 rlineto closepath } ifelse end } bind def
+/rh.bijou { pop <<
+  /P { false rh.bjdraw } /Spine { true rh.bjdraw }
+  /W { rh.bjname { rh.bijous exch get 0 get mul 40 add } { pop 460 } ifelse }
+  /Fills [ [ 0 0 0 null ] ] >> rh.mkfont } bind def
+
+/rh.bulbs { 5 dict begin /ph exch def /ra exch def /pt exch def /ft exch def
+  ft << /Over [ pt ra ph /rh.lightup cvx ] cvx >> end rh.derive } bind def
+/rh.lightup { % name font pitch radius phase
+  12 dict begin /ph exch def /ra exch def /pt exch def /ft exch def /nm exch def
+  ft /Spine known { gsave newpath nm ft /Spine get exec /i 0 def
+    pt rh.walk newpath
+    { /s exch def 0 6 s length 6 sub { /o exch def
+        /on i ph add 3 mod 0 ne def
+        on { .30 setgray } { .5 setgray } ifelse s o get s o 1 add get ra 1.45 mul 0 360 arc fill
+        on { 1 setgray } { .26 setgray } ifelse s o get s o 1 add get ra 0 360 arc fill /i i 1 add def } for } forall grestore } if end
+} bind def

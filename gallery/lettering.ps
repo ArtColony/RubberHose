@@ -1,0 +1,66 @@
+%!PS
+% THE TYPE FOUNDRY: two original faces and what the functors do to them. 1600 x 2140.
+<< /PageSize [1600 2140] >> setpagedevice
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/letter.ps) run (lib/bijou.ps) run (cast/letters/model.ps) run
+0.93 setgray 0 0 1600 2140 rectfill
+/B /Ballyhoo rh.font def /J /Bijou rh.bijou def
+/set { scalefont setfont } def   /ink { rh.ink rh.tone } def
+/cap { gsave .35 setgray B 19 set moveto show grestore } def
+/rule { gsave ink newpath 80 exch moveto 1440 0 rlineto << /Width 3 >> rhink grestore } def
+B 6 rh.inflate 24 .06 rh.outline 42 -50 .06 rh.block 1 rh.lilt 92 set 1 setgray (THE TYPE FOUNDRY) 800 2024 rh.cshow
+
+% ---- the faces
+ink B 76 set 80 1908 moveto (Ballyhoo) show B 40 set 80 1846 moveto (ABCDEFGHIJKLM) show 80 1794 moveto (NOPQRSTUVWXYZ) show 80 1742 moveto (0123456789 &!?.,:'"-) show
+B 25 set 80 1694 moveto (Pack my box with five dozen jugs) show 80 1660 moveto (of liquid soap, sold on the corner.) show B 16 set 80 1630 moveto (And small enough to read a contract by, if you must.) show
+ink J 76 set 830 1908 moveto (Bijou) show J 40 set 830 1846 moveto (ABCDEFGHIJKLMNO) show 830 1794 moveto (PQRSTUVWXYZ) show 830 1742 moveto (0123456789 !?.,:'-) show
+J 25 set 830 1694 moveto (Pack my box with five dozen jugs) show 830 1660 moveto (of liquid soap, sold on the corner.) show J 16 set 830 1630 moveto (And small enough to read a contract by, if you must.) show
+
+% ---- functors: font in, font out
+1600 rule
+/k 0 def
+/try { /nm exch def /fn exch def /xx 80 k 6 mod 244 mul add def /yy 1492 k 6 idiv 148 mul sub def
+  1 setgray fn 88 set xx yy moveto (Gag) show nm xx yy 42 sub cap /k k 1 add def } def
+gsave ink B 88 set 80 1492 moveto (Gag) show grestore (as drawn) 80 1450 cap /k 1 def
+gsave ink B 20 rh.inflate 88 set 324 1492 moveto (Gag) show grestore (inflate) 324 1450 cap /k 2 def
+B 22 .06 rh.outline (outline) try
+B 22 .06 rh.outline 60 -70 .06 rh.block (outline, block) try
+B 20 .06 rh.outline 2 rh.lilt (lilt) try
+B 20 .06 rh.outline 14 5 rh.wobble (wobble) try
+gsave ink J 88 set 80 1344 moveto (Gag) show grestore (as drawn) 80 1302 cap /k 7 def
+J 18 rh.inflate 20 .06 rh.outline (inflate, outline) try
+J 14 .06 rh.outline { exch 1 index 700 div dup mul 260 mul add exch } rh.warp (warp: lean) try
+J 14 .06 rh.outline { dup 350 sub 350 div dup mul .55 mul .72 add 3 -1 roll 280 sub mul 280 add exch } rh.warp (warp: squeeze) try
+J 14 .06 rh.outline { 1 index 90 div 57.3 mul sin 34 mul add } rh.warp (warp: wave) try
+/Times-Bold rh.adapt 14 .06 rh.outline 40 -46 .06 rh.block (any outline font) try
+
+% ---- the front of a picture house
+gsave 80 596 translate newpath 0 0 1440 612 rectclip
+  [ /c -10 -10 /c -10 640 /c 1450 640 /c 1450 -10 ] .20 81 rh.wash
+  % fluted front
+  0 1 15 { /i exch def [ /c i 96 mul 8 add 200 /c i 96 mul 8 add 620 /c i 96 mul 74 add 620 /c i 96 mul 74 add 200 ] .30 i 7 mul 82 add rh.wash } for
+  720 330 60 720 330 520 1 .5 rh.glow
+  % the sign
+  [ /c 250 330 /c 250 566 420 612 720 620 1020 612 /c 1190 566 /c 1190 330 ] true rh.form .12 6 rh.cel
+  gsave newpath 268 344 moveto 268 552 lineto 300 590 560 604 720 604 curveto 880 604 1140 590 1172 552 curveto 1172 344 lineto closepath
+    26 rh.walk 0 get /s exch def 0 6 s length 6 sub { /o exch def o 6 idiv 3 mod 0 eq { .3 } { 1 } ifelse setgray newpath s o get s o 1 add get 7 0 360 arc fill } for grestore
+  J 40 12 2 rh.bulbs 210 set .42 setgray (BIJOU) 720 396 rh.cshow
+  % the canopy with this week's bill
+  [ /c 110 128 /c 96 316 /c 1344 316 /c 1330 128 ] true rh.form .97 7 rh.cel
+  ink B 88 set (WET PAINT) 720 228 rh.cshow J 46 set (and  A SURE THING) 720 158 rh.cshow
+  0 1 39 { /i exch def /x 118 i 31 mul add def i 3 mod 1 eq { .3 } { 1 } ifelse setgray newpath x 108 9 0 360 arc fill } for
+  [ /c 180 -10 /c 180 96 /c 1260 96 /c 1260 -10 ] .62 99 rh.wash
+grestore
+gsave ink newpath 80 596 moveto 1440 0 rlineto 0 612 rlineto -1440 0 rlineto closepath << /Width 7 /StartTaper 0 /EndTaper 0 >> rhink grestore
+
+% ---- letters on their feet
+.80 setgray 80 60 1440 490 rectfill
+gsave .62 setgray 80 60 1440 104 rectfill grestore
+/L { letter.rest rh.pose } def
+/go { /ps exch def /xx exch def gsave xx 112 translate 1.1 dup scale 0 -2 58 rh.bar ps letter.draw grestore } def
+210 << /glyph /H /lean 8 /smile .9 /jaw .4 /handL [-100 168 24 1 /open] /armL 1 /handR [82 66 -176 -1 /relax] /footL [-60 40 -30 -1] /turn .5 /gx .5 >> L go
+452 << /glyph /O /lean -6 /smile .3 /jaw .7 /roundness .9 /lid .5 /gx .8 /handL [-62 100 -60 1 /relax] /handR [70 60 -170 -1 /relax] /hip [0 78] >> L go
+668 << /glyph /T /squash .9 /hip [0 64] /blink 1 /smile .9 /handL [-84 128 40 1 /splay] /handR [84 128 -40 -1 /splay] /armL 1 /armR -1 >> L go
+944 << /glyph /D /turn -.6 /gx -.7 /lid -.4 /smile .5 /asym .7 /lean 4 /handR [84 70 -176 -1 /relax] /handL [-62 150 20 1 /point] /footR [30 20 0 -1] >> L go
+1160 << /glyph /O /brow -.8 /lid -.5 /smile -.6 /lean -4 /handL [-52 96 -80 1 /fist] /handR [52 96 80 -1 /fist] >> L go
+1396 << /glyph /G /lean -10 /smile 1 /jaw .6 /brow .6 /footR [58 48 34 1] /legR .8 /handR [92 170 -20 -1 /open] /armR -1 /handL [-80 120 40 1 /relax] /armL 1 >> L go
+showpage

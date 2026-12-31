@@ -1,0 +1,35 @@
+%!PS
+% The Letters: any glyph of Ballyhoo with eyes, a mouth, arms and legs. A chorus line that
+% spells. Needs lib/ink, parts, rig and letter. Ground is y = 0; capitals stand about 270 tall.
+% Channels over /letter.rest, besides those of lib/rig.ps:
+%   /glyph /A       which letter           /face [x y size]   where its eyes go, in thousandths
+%   /tone grey      its own colour         null takes the usual place for that letter
+
+/letter.rest << rh.stand { } forall /glyph /A /face null /tone 1 /hip [0 72]
+  /handL [-108 96 188 1 /relax] /handR [108 96 -188 -1 /relax] /footL [-26 20 0 -1] /footR [26 20 0 1] /legL .3 /legR -.3 >> def
+% eyes want a broad place to sit: the crown of an A, the bowl of a P
+/letter.seats << /A [340 470 .8] /B [250 510 .8] /D [330 420 1] /E [230 560 .8] /F [230 560 .8] /G [330 560 .8] /H [330 400 .85] /I [130 480 .8]
+  /L [150 480 .8] /M [400 420 .8] /N [330 440 .85] /O [340 420 1] /P [320 500 .85] /R [320 500 .85] /S [310 520 .8] /T [300 560 .85] /U [330 300 .9] /W [440 340 .8] /Y [300 430 .8]
+  /exclam [140 480 .8] /question [280 520 .85] >> def
+% a round letter's hole is filled in behind, so its face has something to sit on: [x y rx ry]
+/letter.plugs << /O [340 350 190 270] /D [330 350 190 260] /Q [340 350 190 270] /P [320 500 130 120] /R [320 500 120 120] >> def
+/letter.k .29 def
+/letter.wide { rh.ballyhoo glyph get 0 get } bind def
+/letter.inked { gsave newpath letter.k dup scale letter.wide -2 div 0 translate
+  letter.plugs glyph known { letter.plugs glyph get aload pop 0.86 setgray rh.disc } if
+  rh.ballyhoo glyph get 1 get tone 17 rh.fuse grestore } bind def
+/letter.draw { {
+  footL legL -16 { 2 index 4 1 roll 66 7.4 6.8 rh.leg gsave rh.place .8 dup scale .3 .2 4.8 rh.shoe grestore } exec
+  footR legR 16 { 2 index 4 1 roll 66 7.4 6.8 rh.leg gsave rh.place .8 dup scale .3 .2 4.8 rh.shoe grestore } exec
+  /side letter.wide letter.k mul 2 div 16 sub def
+  handL armL side neg 92 100 7 6.4 rh.arm handR armR side 92 100 7 6.4 rh.arm
+  gsave rh.body tilt 5 mul rotate letter.inked
+    /seat face null ne { face } { letter.seats glyph known { letter.seats glyph get } { [ letter.wide 2 div 440 .8 ] } ifelse } ifelse def
+    seat 0 get letter.wide 2 div sub letter.k mul seat 1 get letter.k mul translate seat 2 get dup scale
+    [ -1 1 ] { /sd exch def gsave turn 6 mul sd 15 mul add 10 translate 15 25 sd 1 4.6 rh.eye grestore
+      gsave turn 6 mul sd 18 mul add 44 translate 11 sd 4.4 rh.brow grestore } forall
+    gsave turn 8 mul -28 translate 22 4.4 rh.mouth grestore
+    rh.ink rh.tone turn 12 mul -12 8 6.5 rh.disc
+  grestore
+  handL /holdL load /overL load { 4.6 rh.glove } rh.grip handR /holdR load /overR load { 4.6 rh.glove } rh.grip
+} rh.perform } bind def

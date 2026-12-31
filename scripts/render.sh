@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 B=.tools/bin; F=gallery/wet-paint-film.ps; mkdir -p build
 pids=()
-for f in wet-paint inkwell-sheet lucky-sheet ballyhoo classics brushes film-lab; do $B/pscat --png build/$f.png --dpi 96 gallery/$f.ps & pids+=($!); done
+for f in wet-paint inkwell-sheet lucky-sheet ballyhoo classics brushes film-lab lettering; do $B/pscat --png build/$f.png --dpi 96 gallery/$f.ps & pids+=($!); done
 (echo '/filmprint false def'; cat $F) | $B/psanim frame - --at 12.85 -o build/take-clean.png & pids+=($!)
 $B/psanim frame - --at 12.85 -o build/take-film.png < $F & pids+=($!)
 ($B/pscat --headless score/wet-paint.ps | python3 scripts/band.py - build/wet-paint.wav --seconds 22) & pids+=($!)
