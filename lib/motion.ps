@@ -1,0 +1,70 @@
+%!PS
+% RubberHose motion: acting from key poses. Needs lib/parts.ps. Pure: a pose is a function of time.
+%
+% A track is a list of moves. Each says when it starts, when it lands, what pose it lands in
+% and how; between moves the pose holds, as an animator would hold it.
+%     [ [0 0 poseA /cut]  [0.8 1.0 poseB /snap]  [2.0 2.6 poseC /ease 0.2] ]
+% The optional last number bows the hands' and feet's paths, as a part of the distance.
+%
+%   track t        rh.act    pose
+%   track t        rh.play   pose     rh.act, plus overlap: hat, tie and squash follow the body
+%   t rate         rh.on     t'       hold each drawing: 12 is "on twos" at 24 frames a second
+%   pose times t   rh.blinks pose     blinks at the given times
+
+/rh.on { exch 1 index mul 0.001 add floor exch div } bind def
+
+% eases: u -> u. All start at 0 and end at 1; some go outside on the way.
+/rh.eases <<
+  /cut   { pop 1 }
+  /line  { }
+  /ease  { dup dup mul exch 2 mul 3 exch sub mul }                      % slow out, slow in
+  /snap  { 1 exch sub dup dup mul mul 1 exch sub }                      % leaves at once, settles
+  /over  { 1 sub dup dup mul 2.7 mul exch dup dup mul mul 3.7 mul add 1 add }   % past the pose, then back
+  /drop  { dup mul }                                                    % gathers speed, lands hard
+  /wind  { dup 0.42 lt { 0.42 div 180 mul sin -0.16 mul } { 0.42 sub 0.58 div dup dup mul exch 2 mul 3 exch sub mul } ifelse } % backs up first
+>> def
+
+/rh.act {
+  20 dict begin /t exch def /tr exch def
+  /i 0 def
+  tr { 0 get t le { /i i 1 add def } { exit } ifelse } forall
+  /i i 1 sub dup 0 lt { pop 0 } if def
+  /mv tr i get def /to mv 2 get def
+  i 0 eq { to } {
+    /from tr i 1 sub get 2 get def
+    mv 1 get t le { to } {
+      /u t mv 0 get sub mv 1 get mv 0 get sub div def
+      /e u rh.eases mv 3 get get exec def
+      /ps from to e rh.mix def
+      mv length 4 gt { /bw u 180 mul sin mv 4 get mul def
+        [ /handL /handR /footL /footR ] { /k exch def
+          /a from k get def /b to k get def /c ps k get def
+          c 0 c 0 get b 1 get a 1 get sub bw mul sub put
+          c 1 c 1 get b 0 get a 0 get sub bw mul add put } forall } if
+      ps } ifelse } ifelse
+  end
+} bind def
+
+% v limit rh.reach v'     clamp to +-limit
+/rh.reach { 2 copy gt { exch } if pop dup -34 lt { pop -34 } if } bind def
+
+% how far a trailing part swings: the body's recent past against its present, ringing down
+/rh.play {
+  16 dict begin /t exch def /tr exch def
+  /ps tr t rh.act 40 dict copy def
+  /b1 tr t 0.07 sub rh.act def /b2 tr t 0.16 sub rh.act def /b3 tr t 0.30 sub rh.act def
+  /kx { /hip get 0 get } def /ky { /hip get 1 get } def /kl { /lean get } def
+  /sw ps kx b1 kx sub 0.5 mul ps kx b2 kx sub 0.35 mul add b2 kx b3 kx sub 0.30 mul sub
+      b1 kl ps kl sub 0.5 mul add b2 kl ps kl sub 0.35 mul add b3 kl b2 kl sub 0.30 mul sub def
+  ps /drag ps /drag get sw 34 rh.reach add put
+  % rise stretches him, landing squashes
+  /vy ps ky b1 ky sub def /vz b1 ky b3 ky sub def
+  ps /squash ps /squash get vy 0.0035 mul add vz vy 0 eq { 0.0016 mul } { pop 0 } ifelse add dup 0.72 lt { pop 0.72 } if dup 1.3 gt { pop 1.3 } if put
+  % hats leave late and land late
+  ps /hatup ps /hatup get b1 ky ps ky sub dup 0 lt { pop 0 } if 0.55 mul add put
+  ps end
+} bind def
+/rh.blinks {
+  6 dict begin /t exch def /ts exch def /ps exch 40 dict copy def
+  ts { t exch sub dup 0 ge exch 0.17 lt and { ps /blink 1 put } if } forall ps end
+} bind def

@@ -13,17 +13,22 @@
 /rh.pose { dup length 40 add dict copy exch { 2 index 3 1 roll put } forall } bind def
 
 % poseA poseB u rh.mix pose        numbers blend, anything else switches half way
+/rh.isnum { type dup /realtype eq exch /integertype eq or } bind def
 /rh.mix {
-  8 dict begin /u exch def /B exch def /A exch def
+  14 dict begin /u exch def /B exch def /A exch def
   /R A dup length 40 add dict copy def
+  /late u 0.5 ge def
+  % values may be procedures, so they are always loaded, never run
   B { /v exch def /k exch def
-    A k known not { R k v put } {
+    A k known not { R k /v load put } {
       /a A k get def
-      v type dup /realtype eq exch /integertype eq or { R k a v a sub u mul add put }
-      { v type /arraytype eq a type /arraytype eq and { v length a length eq } { false } ifelse
-        v type /arraytype eq { v xcheck not and } if
-        { R k [ 0 1 v length 1 sub { /i exch def a i get v i get a i get sub u mul add } for ] put }
-        { u 0.5 ge { R k v put } if } ifelse } ifelse } ifelse } forall
+      /v load rh.isnum /a load rh.isnum and { R k a v a sub u mul add put } {
+        /v load type /arraytype eq /v load xcheck not and /a load type /arraytype eq and /a load xcheck not and
+        { R k [ 0 1 v length 1 sub { /i exch def /p a i get def /q v i get def
+            /p load rh.isnum /q load rh.isnum and
+            { p q add 0 eq p abs 1 eq and { late { q } { p } ifelse } { p q p sub u mul add } ifelse }  % a flip of -1 to 1 switches
+            { late { /q load } { /p load } ifelse } ifelse } for ] put }
+        { late { R k /v load put } if } ifelse } ifelse } ifelse } forall
   R end
 } bind def
 
@@ -100,7 +105,8 @@
 } bind def
 
 % ---- eyes ------------------------------------------------------------------------
-/rh.oval { matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix } bind def
+/rh.oval { newpath rh.addoval } bind def
+/rh.addoval { matrix currentmatrix 5 1 roll 4 2 roll translate scale 1 0 moveto 0 0 1 0 360 arc closepath setmatrix } bind def
 /rh.disc { rh.oval fill } bind def   % x y rx ry, current colour
 
 % rx ry side skinTone weight rh.eye -
@@ -121,7 +127,7 @@
         1 setgray newpath rx 0.05 mul ey 0.04 mul moveto rx 0.34 mul ey 0.9 mul lineto rx 1.1 mul ey 0.62 mul lineto closepath fill
       grestore
       shut 0.03 gt {
-        /ly ey 1 shut 2 mul sub mul def /sl brow side mul -0.12 mul ry mul asym ry mul 0.1 mul add def
+        /ly ey 1 shut 2 mul sub mul def /sl brow side mul brow 0 lt { 0.42 } { 0.2 } ifelse mul ry mul def
         skin rh.tone newpath rx -1.2 mul ly sl side mul sub moveto
           rx -0.5 mul ly ey 0.14 mul add rx 0.5 mul ly ey 0.14 mul add rx 1.2 mul ly sl side mul add curveto
           rx 1.2 mul ey 1.3 mul lineto rx -1.2 mul ey 1.3 mul lineto closepath fill

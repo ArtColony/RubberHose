@@ -12,6 +12,8 @@
 %   /armL /armR /legL /legR                which way each hose bows, -1..1
 %   /holdL /holdR {proc}  drawn in the glove's own frame, under the fingers
 %   /overL /overR {proc}  the same, but over the fingers
+%   /hatup h       daylight between beret and cork
+%   /stache 0..1    a painted moustache, as far as it has been drawn
 %   /drag deg       how far the quill and beret trail behind
 
 /inkwell.rest <<
@@ -20,7 +22,7 @@
   /handL [-112 92 196 1 /relax] /handR [112 92 -196 -1 /relax]
   /footL [-34 22 0 -1] /footR [34 22 0 1]
   /armL -1 /armR 1 /legL 0.5 /legR -0.5
-  /holdL null /holdR null /overL null /overR null
+  /holdL null /holdR null /overL null /overR null /hatup 0 /stache 0
 >> def
 
 % square-shouldered drawing-ink bottle: broad base, short neck, fat glass lip
@@ -47,20 +49,28 @@
   [ -1 1 ] { /sd exch def
     gsave yw 0.8 mul sd 27 mul add 113 translate 1 setgray 12 sd 3.4 inkwell.palebrow grestore } forall grestore
   gsave yw 1.2 mul 38 translate 30 4.6 rh.mouth grestore
+  stache 0 gt { inkwell.stache } if
   % the nose, over everything
   rh.ink rh.tone yw 1.75 mul 52 11 8 rh.disc 1 setgray yw 1.75 mul 4 sub 55 3.4 2 rh.disc
 } bind def
 /inkwell.palebrow { % brows are scratched out of the black glass
   8 dict begin /wt exch def /side exch def /bw exch def
   /raise brow asym side mul add def
-  gsave 0 raise 5 mul translate raise side mul -16 mul side -8 mul add rotate
+  gsave 0 raise 5 mul translate raise side mul -24 mul side -8 mul add rotate
   [ bw neg -2 0.9 0 3 wt bw -2 0.9 ] rh.brush grestore end
+} bind def
+
+/inkwell.stache { % wet paint, brushed out from under the nose
+  gsave yw 1.5 mul 44 translate
+  [ -1 1 ] { /sd exch def stache 2 mul sd 0 gt { 1 sub } if dup 0 gt { dup 1 gt { pop 1 } if /q exch def
+    gsave sd q mul q scale rh.ink rh.tone [ 3 1 1.6 18 -7 5 38 4 3.2 43 16 .8 ] rh.brush grestore } { pop } ifelse } forall
+  grestore
 } bind def
 
 /inkwell.hat {
   inkwell.cork 0.7 4.4 rh.cel
   inkwell.lip 0.86 4.6 { 1 setgray [ -22 146 1 -8 148 2.6 8 148 1 ] rh.brush } rh.celwith
-  gsave 0 158 translate drag rotate 0 -158 translate
+  gsave turn 6 mul 158 hatup add translate drag rotate 1 turn abs 0.06 mul sub 1 scale 0 -158 translate
   % the quill goes in behind the beret and trails further than it does
   gsave 44 176 translate -34 drag 0.8 mul add rotate
     rh.ink rh.tone [ 0 -14 3.4 -2 14 3.2 0 40 2.6 ] rh.brush
@@ -74,7 +84,7 @@
 } bind def
 
 /inkwell.bow {
-  gsave 0 -5 translate drag -0.4 mul rotate
+  gsave turn 15 mul -5 translate 1 turn abs 0.12 mul sub 1 scale drag -0.4 mul rotate
   [ [ -1 1 ] { /sd exch def gsave sd 1 scale
       [ /c 4 5 18 17 38 17 46 4 38 -14 20 -12 /c 4 -5 ] 1 4.6
         { rh.ink rh.tone [ [6 2 .6 18 7 2 30 8 .5] [6 -2 .6 18 -4 2 28 -6 .5] ] rh.marks } rh.celwith
@@ -114,7 +124,6 @@
 
   footL legL -24 inkwell.leg
   footR legR 24 inkwell.leg
-  /back where { pop back } if
   gsave inkwell.frame inkwell.hat inkwell.glass gsave tilt 6 mul rotate inkwell.face grestore inkwell.bow grestore
   handL armL -68 58 inkwell.at /holdL load /overL load inkwell.arm
   handR armR  68 58 inkwell.at /holdR load /overR load inkwell.arm

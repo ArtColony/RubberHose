@@ -17,8 +17,8 @@
       0 1 8 { /i exch def /q sd 17 mul i add def
         /bx q rh.hash w mul x0 add def /by q 31 add rh.hash h mul y0 add def
         /br q 57 add rh.hash 0.28 mul 0.16 add m mul def
-        i 2 mod 0 eq { 1 setgray } { 0.12 setgray } ifelse 0.016 setalpha
-        1 -0.17 0.15 { br mul dup 0.7 mul bx by 4 2 roll newpath rh.oval fill } for } for
+        i 2 mod 0 eq { 1 setgray } { 0.12 setgray } ifelse 0.006 setalpha
+        1 -0.05 0.12 { br mul dup 0.7 mul bx by 4 2 roll newpath rh.oval fill } for } for
       % granulation: pigment caught in the tooth of the paper
       0.15 setgray 0.10 setalpha newpath
       0 1 w h mul 260 div cvi dup 900 gt { pop 900 } if { /i exch def /q sd 7 mul i 3 mul add def

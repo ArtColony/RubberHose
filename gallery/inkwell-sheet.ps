@@ -1,0 +1,36 @@
+%!PS
+% Inkwell's model sheet: turns, attitudes, mouths and gloves. 1200 x 1500.
+<< /PageSize [1200 1500] >> setpagedevice
+(lib/ink.ps) run (lib/parts.ps) run (lib/scene.ps) run (lib/letter.ps) run (cast/inkwell/model.ps) run
+[ /c -10 -10 /c -10 1510 /c 1210 1510 /c 1210 -10 ] 0.90 21 rh.wash
+/B /Ballyhoo rh.font def
+/cap { gsave B 17 scalefont setfont 0.25 setgray rh.cshow grestore } def
+B 6 rh.inflate 24 0.06 rh.outline 40 -48 0.06 rh.block 1 rh.lilt 84 scalefont setfont 1 setgray (INKWELL) 600 1398 rh.cshow
+B 20 scalefont setfont .3 setgray (Model sheet no. 1) 600 1348 rh.cshow
+% x y scale pose fig
+/fig { 4 dict begin /p exch def /s exch def gsave translate s dup scale p inkwell.draw grestore end } def
+/P { rh.pose } def /R inkwell.rest def
+% ---- turns
+0.55 setgray 1.4 setlinewidth newpath 60 960 moveto 1140 960 lineto stroke
+190 960 0.98 << /turn -1 /gx -.4 /footL [-26 24 0 -1] /footR [34 20 0 -1] /handR [104 88 -200 -1 /relax] /handL [-92 98 196 1 /relax] >> R P fig (Three-quarter left) 190 928 cap
+600 960 0.98 R fig (Front) 600 928 cap
+1010 960 0.98 << /turn 1 /gx .4 /footL [-34 20 0 1] /footR [26 24 0 1] /handR [92 98 -196 -1 /relax] /handL [-104 88 200 1 /relax] >> R P fig (Three-quarter right) 1010 928 cap
+% ---- attitudes
+/row { /yy exch def /k 0 def { aload pop /nm exch def /ps exch def /xx 130 k 235 mul add def
+  xx yy 0.66 ps fig nm xx yy 30 sub cap /k k 1 add def } forall } def
+[ [ << /smile 1 /jaw .7 /brow .7 /lean -6 /squash 1.06 /handR [104 196 -30 1 /splay] /armR -1 /handL [-104 196 30 -1 /splay] /armL 1 /hip [0 92] /drag 8 >> R P (Joy) ]
+  [ << /smile -.9 /brow .7 /asym 0 /gy -.7 /lid -.8 /lean 5 /squash .93 /hip [0 76] /handL [-84 58 184 1 /relax] /handR [84 58 -184 -1 /relax] /drag -10 >> R P (Gloom) ]
+  [ << /smile -.7 /brow -1 /lid -.75 /jaw .1 /squash 1.02 /handR [70 96 78 -1 /fist] /handL [-84 96 -78 1 /fist] /lean -3 >> R P (Temper) ]
+  [ << /turn .5 /gx .7 /gy .6 /smile .1 /asym .9 /brow .3 /lid -.2 /handR [62 62 14 1 /point] /armR 1 >> R P (Inspiration) ]
+  [ << /lid 1 /brow 1 /smile -.1 /jaw .9 /roundness .85 /hatup 26 /squash 1.12 /hip [0 100] /handR [112 176 -40 1 /splay] /armR -1 /handL [-112 176 40 -1 /splay] /armL 1 /footL [-34 34 20 -1] /footR [34 34 -20 1] >> R P (The take) ] ] 610 row
+% ---- mouths and eyes: the bottle alone
+/face { 4 dict begin /p exch def gsave translate .74 dup scale p begin 60 dict begin gsave inkwell.glass inkwell.face inkwell.bow grestore end end grestore end } def
+/k 0 def
+[ [ << /jaw 0 /smile .1 >> (Rest) ] [ << /jaw 0 /smile -.1 /roundness .35 >> (M B P) ] [ << /jaw .75 /smile .3 >> (AH) ] [ << /jaw .3 /smile .9 >> (EE) ]
+  [ << /jaw .6 /roundness .9 /smile 0 >> (OH) ] [ << /jaw .28 /roundness 1 /smile 0 >> (OO) ] [ << /jaw .14 /smile .2 >> (F V) ] [ << /blink 1 /smile .8 >> (Glee) ] ]
+{ aload pop /nm exch def /ps exch def /xx 92 k 145 mul add def xx 372 ps R P face nm xx 318 cap /k k 1 add def } forall
+% ---- gloves
+/k 0 def
+[ /relax /open /splay /point /fist /hold ] { /g exch def /xx 130 k 188 mul add def
+  gsave xx 178 translate 1.35 dup scale g 4.4 rh.glove grestore g 20 string cvs xx 136 cap /k k 1 add def } forall
+showpage

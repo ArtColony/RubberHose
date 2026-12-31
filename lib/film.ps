@@ -7,9 +7,9 @@
 /rh.vignette {
   10 dict begin /st exch def /h exch def /w exch def /y exch def /x exch def
   gsave 0 setgray st 0.05 mul setalpha
-  0 1 15 { /i exch def newpath x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath
-    gsave x w 2 div add y h 2 div add translate w h div 0.94 mul 1 scale
-      /r h 0.86 i 0.0145 mul sub mul def r 0 moveto 0 0 r 0 360 arc closepath grestore eofill } for
+  0 1 15 { /i exch def /r h 0.86 i 0.0145 mul sub mul def
+    newpath x w 2 div add y h 2 div add r w h div mul 0.94 mul r rh.oval
+    x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath eofill } for
   grestore end
 } bind def
 
@@ -28,7 +28,7 @@
 /rh.wear {
   14 dict begin /fr exch def /st exch def /h exch def /w exch def /y exch def /x exch def
   gsave 1 setgray st 0.5 mul setalpha
-  0 1 1 { /i exch def /q fr 5 idiv 13 mul i add 700 add def
+  0 1 1 { /i exch def /q fr 5 div floor 13 mul i add 700 add def
     q rh.hash 0.55 gt { /sx q 9 add rh.hash w mul x add def
       [ sx y 0.25 sx 0.8 add y h 0.45 mul add 0.7 sx 0.3 sub y h add 0.25 ] rh.brush } if } for
   0 1 4 { /i exch def /q fr 11 mul i add 40 add def

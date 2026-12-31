@@ -1,0 +1,127 @@
+%!PS
+% WET PAINT, the picture. 960 x 720, 24 frames a second, drawn on twos.
+%   psanim render - -o wet-paint.mp4 < gallery/wet-paint-film.ps
+/filmprint where { pop } { /filmprint true def } ifelse      % false for the clean cels
+<< /Size [960 720] /Duration 16 /FPS 24 /Background [0.03 0.03 0.03] >> animation
+/wetpaint true def /wetpaint.show true def
+(gallery/wet-paint.ps) run
+(lib/motion.ps) run
+
+% ---- his poses, each built on another ------------------------------------------------
+/P { rh.pose } bind def
+/dab0 atwork def
+/dab1 << /handR [164 180 -4 1 /hold] /lean -14 /hip [6 90] /squash 1.03 /jaw .12 >> atwork P def
+/dab2 << /handR [140 172 -14 1 /hold] /lean -10 /hip [-2 92] /jaw .12 >> atwork P def
+/back << /turn .8 /gx .7 /gy .2 /smile 1 /jaw 0 /blink 1 /brow .8 /lean 9 /hip [-22 94] /squash 1.1
+  /handR [104 214 40 1 /hold] /footL [-74 22 0 1] /legL .5 /footR [38 30 18 1] >> atwork P def
+/present << /turn -.15 /gx 0 /gy 0 /smile .95 /jaw .45 /brow .5 /asym 0 /lid .2 /lean -2 /hip [-14 92] /squash 1.04
+  /handR [132 172 -24 1 /hold] /footL [-58 22 0 -1] /legL .6 /footR [36 22 0 1] /legR -.6
+  /handL [-104 120 30 -1 /relax] >> atwork P def
+/present2 << /asym .8 /brow .8 /lean -5 /handR [142 184 -10 1 /hold] /jaw .2 >> present P def
+/suspect << /turn 0 /gx 1 /gy 0 /smile -.15 /jaw 0 /brow -.2 /asym .7 /lid -.35 /lean 1 /hip [-14 86] /squash .97
+  /handR [116 108 -60 1 /hold] /armR 1 >> present P def
+/peek << /turn .9 /gx .9 /gy .1 /lid .3 /brow .3 /asym 0 /roundness .3 /lean -9 /hip [2 88] >> suspect P def
+/shrug << /turn -.2 /gx -.1 /gy .1 /smile .3 /brow .9 /lid -.3 /lean 0 /hip [-14 78] /squash .93
+  /handR [122 150 30 1 /hold] /armR -1 /handL [-124 128 34 -1 /relax] >> suspect P def
+/anti << /turn .5 /gx .3 /gy -.4 /blink 1 /smile -.5 /brow -1 /jaw 0 /lean 0 /hip [-10 58] /squash .76
+  /handR [80 66 -100 1 /hold] /armR 1 /handL [-104 82 10 -1 /relax] >> shrug P def
+/take << /turn .9 /gx .9 /gy .15 /blink 0 /lid 1 /brow 1 /smile -.1 /jaw .95 /roundness .85 /lean 12 /hip [-26 168] /squash 1.2 /hatup 46
+  /handR [92 246 -18 1 /splay] /holdR null /armR -1 /handL [-136 224 64 -1 /splay] /armL 1 /overL null
+  /footL [-66 78 -34 1] /legL -.9 /footR [28 84 -26 1] /legR .9 >> anti P def
+/land << /hip [-34 66] /squash .84 /hatup 0 /lean 8 /handR [84 170 -30 1 /splay] /handL [-132 150 60 -1 /splay]
+  /footL [-78 22 0 1] /legL .6 /footR [20 22 0 1] /legR -.6 /jaw .6 >> take P def
+/frozen << /hip [-30 88] /squash 1.05 /lean 6 /jaw .3 /roundness .7 /lid .8 /handR [118 206 -30 1 /open] /handL [-126 126 60 -1 /open] >> land P def
+/tickled << /smile .5 /jaw 0 /roundness 0 /lid -.1 /gx .5 /gy -.8 /brow .4 /asym .5 /turn .7 >> frozen P def
+/alike << /turn -.1 /gx 0 /gy 0 /smile .75 /lid -.55 /brow .4 /asym .5 /lean -4 /hip [-22 90] /stache 1
+  /handR [70 96 78 -1 /fist] /armR 1 /handL [-84 96 -78 1 /fist] /armL -1 >> tickled P def
+
+/hero [
+  [0 0 dab0 /cut] [.35 .5 dab1 /snap] [.6 .78 dab2 /ease .3] [.9 1.05 dab1 /snap .3] [1.15 1.33 dab2 /ease .3] [1.45 1.6 dab1 /snap .3]
+  [2.0 2.35 back /over .2]
+  [3.3 3.65 present /wind .3] [4.0 4.2 present2 /over]
+  [5.1 5.25 suspect /snap .2] [5.7 5.95 peek /ease]
+  [6.6 6.85 shrug /over .2]
+  [7.7 7.86 anti /snap .2] [8.0 8.14 take /snap .15] [8.7 8.86 land /drop] [8.86 9.1 frozen /over]
+  [9.8 9.95 tickled /ease] [11.3 11.6 alike /over .2]
+] def
+
+% ---- the portrait's -------------------------------------------------------------------
+/noble proud def
+/scoff << /gx -1 /gy .3 /lid -.4 /asym -.6 /smile -.6 /brow .2 >> noble P def
+/roll << /gx .2 /gy 1 /lid .1 /smile -.7 /brow .8 >> scoff P def
+/cheek << /turn 0 /gx -.6 /gy 0 /lid .3 /smile 1 /jaw .75 /brow .8 /asym 0 >> noble P def
+/busy << /turn -.6 /gx -1 /gy -.1 /lid .1 /smile .8 /jaw .1 /brow .3 >> noble P def
+/done << /turn 0 /gx 0 /gy 0 /smile .75 /lid -.55 /brow .4 /asym .5 >> noble P def
+/sitter [
+  [0 0 noble /cut] [4.25 4.45 scoff /snap] [4.7 4.9 roll /ease] [5.3 5.38 noble /snap]
+  [7.1 7.3 cheek /over] [9.1 9.25 busy /snap] [11.3 11.6 done /over]
+] def
+
+% ---- the stolen brush ------------------------------------------------------------------
+% the hand that comes out of the canvas, in page space; its brush reaches 170 ahead of the wrist
+/thief { % t -> x y turn reach
+  6 dict begin /t exch def
+  /r 8.75 9.15 /cubic-out tween 11.0 11.35 /cubic-in tween sub def
+  /in 9.3 9.6 /cubic-inout tween 10.9 11.1 /cubic-out tween sub def
+  /w t 9.6 sub dup 0 lt { pop 0 } if dup 1.25 gt { pop 1.25 } if def
+  % left whisker, then right
+  /sx w .62 lt { w .62 div -52 mul } { w .62 sub .63 div 56 mul } ifelse def
+  /sy sx abs 52 div dup 0.45 lt { -14 mul } { 0.45 sub 34 mul -6 add } ifelse def
+  /fx 560 def /fy 330 def   % waiting place
+  760 fx 760 sub r mul add  462 sx add fx sub in mul add
+  262 fy 262 sub r mul add  238 sy add fy sub in mul add
+  90 12 1 in sub mul sub r end
+} bind def
+
+/picture { % runs on its own clock
+  /tt now 12 rh.on def
+  /set { garret.set } cachedlayer
+  700 66 130 garret.shade
+  /him hero tt rh.play [ 1.75 4.6 6.2 10.3 12.1 ] tt rh.blinks def
+  /it sitter tt rh.act [ 1.2 3.0 12.6 ] tt rh.blinks def
+  % a moving hold: even a held pose breathes
+  him /squash him /squash get tt 150 mul sin .008 mul add put
+  tt 9.6 ge { him /stache tt 9.6 sub 1.25 div dup 1 gt { pop 1 } if put } if
+  /lift him /hip get 1 get 92 sub dup 0 lt { pop 0 } if def
+  330 60 150 lift .5 mul sub garret.shade
+  gsave 700 74 translate 1.22 dup scale it easel.draw grestore
+  gsave 318 56 translate 1.34 dup scale him inkwell.draw grestore
+  % the take: marks of surprise
+  tt 8.06 ge tt 8.62 lt and { gsave 338 418 translate rh.ink rh.tone
+    /k tt 8.06 sub .16 div dup 1 gt { pop 1 } if def
+    -70 28 70 { gsave rotate 0 150 k 26 mul add translate [ 0 0 1.4 2 16 5.4 0 40 1 ] rh.brush grestore } for grestore } if
+  % the brush in flight, then the arm out of the canvas
+  tt 8.07 ge tt 9.17 lt and {
+    /u tt 8.07 sub 1.1 div def
+    gsave 440 u 76 mul add 386 u 560 mul add u dup mul 612 mul sub translate u -560 mul rotate 1.3 dup scale 0 -27 translate inkwell.brush grestore } if
+  tt 8.75 ge { tt thief /rr exch def /ta exch def /ty exch def /tx exch def
+    rr .02 gt { gsave
+      760 262 tx ty 200 1 9.6 8.6 rh.hose
+      gsave tx ty translate 1.3 dup scale 90 rotate -1 1 scale tt 9.17 ge { gsave 0 27 translate 90 rotate 0 -27 translate inkwell.brush grestore } if /hold 4.6 rh.glove grestore grestore } if } if
+} bind def
+
+/titlecard {
+  gsave
+  /card { gsave [ /c -20 -20 /c -20 740 /c 980 740 /c 980 -20 ] 0.34 40 rh.wash 480 400 120 480 400 520 1 .3 rh.glow grestore } cachedlayer
+  /B /Ballyhoo rh.font def
+  B 8 rh.inflate 30 0.05 rh.outline 62 -74 0.05 rh.block 1.0 rh.lilt 172 scalefont setfont
+  1 setgray
+  /str (WET PAINT) def /sx str stringwidth pop -2 div 480 add def
+  0 1 str length 1 sub { /i exch def /g str i 1 getinterval def
+    /at .15 i .06 mul add def
+    /u at at .32 add /back-out tween def
+    u 0 gt { gsave sx 330 1 u sub 260 mul add moveto g show grestore } if /sx sx g stringwidth pop add def } for
+  B 40 scalefont setfont .9 setgray (Inkwell) 480 560 rh.cshow
+  B 26 scalefont setfont .8 setgray (in) 480 516 rh.cshow
+  B 24 scalefont setfont .78 setgray (A RubberHose Picture) 480 180 rh.cshow
+  grestore
+} bind def
+
+/scene {
+  0 2.6 { titlecard now 2.2 ge { 0 0 960 720 480 400 2.2 2.6 /cubic-in tween 1 exch sub 640 mul rh.iris } if } during
+  2.6 16 { picture
+    now .5 lt { 0 0 960 720 700 340 0 .5 /cubic-out tween 760 mul rh.iris } if
+    now 12.4 ge { 0 0 960 720 560 290 12.4 13.0 /cubic-inout tween 1 exch sub 640 mul rh.iris } if } during
+  filmprint { /fr now 12 mul floor def
+    0 0 960 720 .55 rh.vignette 0 0 960 720 .5 fr rh.grain 0 0 960 720 .6 fr rh.wear 0 0 960 720 rh.gate } if
+} def
