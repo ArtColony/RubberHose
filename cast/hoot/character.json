@@ -112,5 +112,15 @@
       "period": 5.2,
       "lid": -0.22
     }
+  },
+  "gamingden": {
+    "talk": "gamingden.ps",
+    "rate": 0.88,
+    "roles": [
+      "opponent",
+      "coach",
+      "spectator",
+      "commentator"
+    ]
   }
 }

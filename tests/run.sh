@@ -11,7 +11,7 @@ filma() { film wet-paint; }
 filmb() { film sure-thing; }
 filmc() { film motion-lab; }
 # a score that stops at an error still prints what came before it, so ask pscat
-score() { for s in wet-paint sure-thing motion-lab; do $B/pscat --headless score/$s.ps > build/$s.notes || return 1; ! grep -q 'Error' build/$s.notes || return 1; done; echo "scores: ok"; }
+score() { for s in wet-paint sure-thing motion-lab den; do $B/pscat --headless score/$s.ps > build/$s.notes || return 1; ! grep -q 'Error' build/$s.notes || return 1; done; echo "scores: ok"; }
 band()  { python3 tests/band.py; }
 # every character, packed on its own, draws from inside its own folder
 packages() { rm -rf build/packages; python3 scripts/package.py all build/packages >/dev/null && echo "packages: ok"; }
@@ -19,7 +19,10 @@ packages() { rm -rf build/packages; python3 scripts/package.py all build/package
 page() { local out; out=$($B/pscat --headless gallery/$1.ps 2>&1) && ! grep Error <<<"$out"; }
 pages() { local p=() f; for f in $(grep -L '>> animation' gallery/*.ps | xargs grep -l setpagedevice | xargs -n1 basename | sed 's/\.ps$//'); do page $f & p+=($!); done
   for f in "${p[@]}"; do wait $f || return 1; done; echo "pages: ok (${#p[@]})"; }
+# our two in GamingDen's room; only where scripts/den.py setup has fetched it, for that needs the network
+den() { [ -d build/gamingden ] || { echo "den: SKIPPED (run: python3 scripts/den.py setup)"; return; }
+  python3 scripts/den.py check >/dev/null && (cd build/gamingden && sed 's/(orbit)/(orbit) (lucky) (hoot)/' tests/personas/check.ps | "$OLDPWD/$B/pscat" --read-root . --headless - | grep "personas: 8 passed, 0 failed" >/dev/null) && echo "den: ok"; }
 guides() { python3 scripts/check_guides.py; }
-pids=(); for t in words still frame filma filmb filmc score band packages pages guides; do $t & pids+=($!); done
+pids=(); for t in words still frame filma filmb filmc score band packages pages guides den; do $t & pids+=($!); done
 bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] && echo "all: ok"; exit $bad

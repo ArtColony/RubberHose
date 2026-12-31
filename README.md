@@ -8,8 +8,9 @@ lettering and key-pose acting. It runs on [PSCat](https://github.com/PSCatLabs/p
 **Work in progress.** Three original characters: Inkwell, a bottle of drawing ink who paints; Lucky, a die
 who runs the game on the corner; and Professor Hoot, an owl who has read about it. Two classic ones, drawn
 new from public domain films: Felix the Cat (1928) and Bimbo (1930). Two shorts with their own music:
-*Wet Paint* (22 s) and *A Sure Thing* (54 s), and a fifty-second reel of walks, takes, fifteen moods
-and two characters talking.
+*Wet Paint* (22 s) and *A Sure Thing* (54 s), a fifty-second reel of walks, takes, fifteen moods
+and two characters talking, and *A Night at the Den*, in which Lucky and Hoot play backgammon in
+[GamingDen](https://github.com/ArtColony/GamingDen).
 
 ![Inkwell paints a modest likeness](reviews/candidates/04/wet-paint.png)
 
@@ -29,7 +30,7 @@ Run from the project root; programs load `lib/` by relative path, and psanim rea
 | `gallery/` | Model sheets, the films, and pages for the brushes, print stocks, lettering and motion |
 | `score/` | The music and effects for the films, played by `scripts/band.py` |
 | [`skills/`](skills/README.md) | Six guides for an agent or a person: characters, acting, painting, lettering, packaging, review. [docs/tutorial.md](docs/tutorial.md) uses them all once |
-| `adapters/psavatar` | Lets psavatar's live performances drive our figures |
+| `adapters/psavatar` | Lets psavatar's live performances drive our figures, there and in GamingDen |
 
 Each file's header documents its words. [INIT.md](INIT.md) is the brief; [reviews/](reviews/) holds the
 rubric, candidates and findings.

@@ -4,9 +4,10 @@
     python3 scripts/package.py all DIR               one folder per character: model, the library it needs,
                                                      preview, manifest, licences and an example that runs
     python3 scripts/package.py psavatar CHECKOUT     install the talking characters in a psavatar checkout
+    python3 scripts/package.py gamingden CHECKOUT    install those with table talk in a GamingDen checkout
 
-The second changes only new files and cast/approved.json there. Classic characters are never installed:
-psavatar takes original characters only.
+The last two add files, and an entry each in psavatar's cast/approved.json. Classic characters are never
+installed: psavatar takes original characters only.
 """
 import json, re, shutil, subprocess, sys
 from pathlib import Path
@@ -75,15 +76,16 @@ SIGNED = ["smile", "brow", "asym", "lid", "gx", "gy", "tilt", "turn", "breath", 
 UNIT = ["jaw", "roundness", "blink", "view"]
 
 
-def psavatar(home):
-    if not (home / "cast/approved.json").is_file():
-        raise SystemExit(f"{home} is not a psavatar checkout")
+DEPS = ["core", "expressions", "features/face", "styles/hose", "styles/hose_close"]
+
+
+def actors(home):
+    """The adapter and every talking original, in the character format psavatar and GamingDen share."""
     strip = lambda p: (ROOT / p).read_text()
     (home / "lib/styles/hose.ps").write_text("% Built by RubberHose scripts/package.py. Edit it there.\n" + "".join(
         strip(f"lib/{l}.ps") for l in ["ink", "parts", "rig", "motion", "acting"]) + strip("adapters/psavatar/hose.ps"))
     shutil.copy(ROOT / "adapters/psavatar/hose_close.ps", home / "lib/styles/hose_close.ps")
-    approved = json.loads((home / "cast/approved.json").read_text())
-    deps = ["core", "expressions", "features/face", "styles/hose", "styles/hose_close"]
+    deps = DEPS
     for id, d in cast().items():
         a = d.get("psavatar")
         if not a or d["rights"]["kind"] != "original":
@@ -95,23 +97,51 @@ def psavatar(home):
         (to / "load.ps").write_text("".join(f"(lib/{x}.ps) run\n" for x in deps) + f"(cast/{id}/model.ps) run\n")
         ey = round(eye * .86 - 146, 6)
         ex = round(spread * .86, 6)
-        (to / "profile.json").write_text(json.dumps(d["persona"], indent=2) + "\n")
         (to / "avatar.json").write_text(json.dumps({
             "schema": 1, "id": id, "name": d["name"], "asset": 1, "core": 1, "tags": d["tags"], "collection": a["collection"], "era": a["era"],
             "preview": "preview.png", "provenance": "RubberHose original", "dependencies": deps, "preferred": "hose", "styles": ["hose", "hose_close"],
             "views": [0, 1], "bounds": [-160, -160, 160, 160],
             "anchors": {"leftEye": [-ex, ey], "rightEye": [ex, ey], "neck": [0, -72], "prop": [0, -60], "gaze": [0, ey]},
             "controls": {**{k: [-1, 1] for k in SIGNED}, **{k: [0, 1] for k in UNIT}},
-            "role": d["role"], "description": d["description"], "motion": a["motion"], "profile": "profile.json"}, indent=2, ensure_ascii=False) + "\n")
+            "role": d["role"], "description": d["description"], "motion": a["motion"]}, indent=2, ensure_ascii=False) + "\n")
         pscat(f"<< /PageSize [192 192] >> setpagedevice (cast/{id}/load.ps) run Avatar begin 0 0 192 192 /{id} /auto "
               "<< /view 1 /smile .52 /asym .32 /gx -.5 >> draw end showpage", to / "preview.png", home)
+        yield id, d, to
+
+
+def psavatar(home):
+    if not (home / "cast/approved.json").is_file():
+        raise SystemExit(f"{home} is not a psavatar checkout")
+    approved = json.loads((home / "cast/approved.json").read_text())
+    for id, d, to in actors(home):
+        (to / "profile.json").write_text(json.dumps(d["persona"], indent=2) + "\n")
+        avatar = json.loads((to / "avatar.json").read_text()) | {"profile": "profile.json"}
+        (to / "avatar.json").write_text(json.dumps(avatar, indent=2, ensure_ascii=False) + "\n")
         if id not in approved:
             approved.append(id)
         print("installed", id)
     (home / "cast/approved.json").write_text(json.dumps(approved, indent=2) + "\n")
 
 
+def gamingden(home):
+    if not (home / "sdk/actor.ps").is_file():
+        raise SystemExit(f"{home} is not a GamingDen checkout")
+    for id, d, to in actors(home):
+        talk = ROOT / f"cast/{id}/gamingden.ps"
+        if not talk.is_file():
+            continue
+        p = home / "personas" / id
+        p.mkdir(exist_ok=True)
+        shutil.copy(talk, p / "persona.ps")
+        g = d["gamingden"]
+        (p / "manifest.toml").write_text(
+            f'[package]\nid = "{id}"\nkind = "persona"\nversion = "{d["version"]}"\nname = {json.dumps(d["name"])}\nsummary = {json.dumps(d["description"])}\n'
+            f'tags = {json.dumps(d["tags"])}\nlicense = "CC0-1.0"\nentry = "persona.ps"\n\n[requires]\ncontract = 1\npscat = ">=0.8.0"\nextensions = []\npackages = {{ }}\nservices = []\n\n'
+            f'[state]\nschema = 1\n\n[persona]\navatar = "{id}"\nstyle = "auto"\nvoice = {{ engine = "flite", name = "{d["persona"]["voice"]}", rate = {g["rate"]} }}\nroles = {json.dumps(g["roles"])}\n')
+        print("installed", id)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3 or sys.argv[1] not in ("all", "psavatar"):
+    if len(sys.argv) != 3 or sys.argv[1] not in ("all", "psavatar", "gamingden"):
         raise SystemExit(__doc__)
-    (portable if sys.argv[1] == "all" else psavatar)(Path(sys.argv[2]).resolve())
+    {"all": portable, "psavatar": psavatar, "gamingden": gamingden}[sys.argv[1]](Path(sys.argv[2]).resolve())

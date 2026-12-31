@@ -61,7 +61,7 @@
   Lines { aload pop /w_ exch def /tx exch def /cu exch def /st exch def t2 st ge t2 st cu dup length 1 sub get 0 get add .45 add lt and {
     /J_ /Bijou rh.bijou def J_ 34 scalefont setfont 0 setgray tx 482 666 rh.cshow 1 setgray tx 480 668 rh.cshow
     /sh /rest def cu { aload pop exch t2 st sub le { /sh exch def } { pop } ifelse } forall
-    J_ 40 scalefont setfont 1 setgray sh /rest ne { sh 8 string cvs w_ /lucky eq { 262 440 } { 690 452 } ifelse rh.cshow } if } if } forall } bind def
+    J_ 40 scalefont setfont 1 setgray sh /rest ne { << /MBP (M B P) /AA (AH) /EE (EE) /O (OH) /OO (OO) /FV (F V) /L (L) /mid (EH) >> sh get w_ /lucky eq { 262 440 } { 690 452 } ifelse rh.cshow } if } if } forall } bind def
 /scene {
   /t2 now 12 rh.on def /rh.boil now 12 mul floor cvi 2 idiv 3 mod def
   0 2.7 { titles } during

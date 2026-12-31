@@ -8,6 +8,6 @@
     [ [ 12 74 1 16 40 4 40 16 4 74 12 1 ] [ 40 40 3 54 52 4.4 44 62 3 34 54 1 ] ] rh.marks grestore } forall
 } bind def
 /card.ground { [ /c -20 -20 /c -20 740 /c 980 740 /c 980 -20 ] 0.27 40 rh.wash card.border } bind def
-% (line) (line) ... n card.lines -     white Bijou, centred in the lower two thirds
-/card.lines { array astore /cl exch def /Bijou rh.bijou 5 rh.inflate 50 scalefont setfont 1 setgray
-  0 1 cl length 1 sub { /ci exch def cl ci get 480 330 cl length 1 sub 36 mul add ci 72 mul sub rh.cshow } for } bind def
+% (line) (line) ... n card.lines -     white Ballyhoo, large, centred in the lower half
+/card.lines { array astore /cl exch def /Ballyhoo rh.font 4 rh.inflate 34 -40 .05 rh.block 82 scalefont setfont 1 setgray
+  0 1 cl length 1 sub { /ci exch def cl ci get 480 236 cl length 1 sub 50 mul add ci 100 mul sub rh.cshow } for } bind def

@@ -1,0 +1,21 @@
+%!PS
+% Sound for A NIGHT AT THE DEN: the two voices, the dice and the checkers where the match has them, and a plucked
+% bass that minds its own business. Original, CC0; the voices are Flite's. The clock is the film's.
+(lib/score.ps) run
+/rh.beat .6 def /rh.bar0 .6 def
+[ 10.5 13.8 17.1 20.4 23.7 27.23 30.77 34.07 37.37 40.9 44.43 47.73 ] { dup /rattle .3 [ ] rh.hit .28 add /tok .3 [ ] rh.hit } forall
+[ 11.88 12.65 15.18 15.95 18.48 19.25 21.78 22.55 26.08 29.62 32.15 32.92 35.45 36.22 39.75 42.28 45.82 46.58 49.12 ] { /tok .35 [ ] rh.hit } forall
+[ 25.08 28.62 38.75 43.05 ] { dup /tok .6 [ ] rh.hit .05 add /thud .35 [ ] rh.hit } forall
+0.600 (fixtures/den/00.wav) 1 rh.clip
+4.533 (fixtures/den/01.wav) 1 rh.clip
+10.867 (fixtures/den/02.wav) 1 rh.clip
+13.600 (fixtures/den/03.wav) 1 rh.clip
+17.400 (fixtures/den/04.wav) 1 rh.clip
+21.200 (fixtures/den/05.wav) 1 rh.clip
+25.467 (fixtures/den/06.wav) 1 rh.clip
+29.400 (fixtures/den/07.wav) 1 rh.clip
+33.933 (fixtures/den/08.wav) 1 rh.clip
+38.800 (fixtures/den/09.wav) 1 rh.clip
+40.600 (fixtures/den/10.wav) 1 rh.clip
+43.733 (fixtures/den/11.wav) 1 rh.clip
+0 /pizz .16 [ 5 { (F2) 1 (C3) 1 (A2) 1 (C3) 1 (D2) 1 (A2) 1 (F2) 1 (A2) 1 (G2) 1 (D3) 1 (Bb2) 1 (D3) 1 (C3) 1 (G2) 1 (E2) 1 (C3) 1 } repeat (F2) 2 ] rh.tune pop

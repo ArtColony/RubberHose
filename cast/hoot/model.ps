@@ -18,6 +18,7 @@
   /footL [-26 20 0 -1] /footR [26 20 0 1] /legL .15 /legR -.15
   /shoulder [45 70 96] /head [80 140 88] /underlid .97 /swivel 0 /crane 0 /tufts 0 /specs 0 /ruffle 0 >> def
 /hoot.grey 0.46 def
+/hoot.hood null def                        % a grey for his head, or null for ink: three plain shapes, white, black and grey
 
 % ---- feathers for fingers: wrist at 0 0, fingers up, thumb to +x
 /hoot.hands <<
@@ -49,15 +50,12 @@
   /dx hx wx sub def /dy hy wy sub def /dd dx dup mul dy dup mul add sqrt 1 add def
   /fx dx dd div -.3 mul ws .3 mul add def /fy dy dd div -.3 mul .9 sub def
   /fe [ [ wx wy 9 mx my 9 hx hy 8 ]
-    [[.1 40 -16] [.26 50 -10] [.42 57 -4] [.58 58 2] [.74 52 8] [.9 40 14]] { aload pop ws mul /fa exch def /fl exch def q /py exch def /px exch def
+    [[.16 44 -14] [.4 58 -5] [.64 58 4] [.88 42 13]] { aload pop ws mul /fa exch def /fl exch def q /py exch def /px exch def
       /gx1 fx fa cos mul fy fa sin mul sub def /gy1 fx fa sin mul fy fa cos mul add def
-      [ px py 11 px gx1 fl .55 mul mul add py gy1 fl .55 mul mul add 12.5 px gx1 fl mul add py gy1 fl mul add 2.5 ] } forall ] def
+      [ px py 15 px gx1 fl .55 mul mul add py gy1 fl .55 mul mul add 15 px gx1 fl mul add py gy1 fl mul add 2.5 ] } forall ] def
   /web { newpath wx wy moveto [ .2 .35 .5 .65 .8 1 ] { q lineto } forall closepath } def   % no daylight inside a bent elbow
   gsave matrix currentmatrix rh.body newpath hoot.gown rh.path clip setmatrix newpath 0.93 rh.tone fe 0 get 2.6 rh.mark fill web 5 setlinewidth 1 setlinejoin stroke grestore
   rh.ink rh.tone fe rh.marks web fill
-  0.74 rh.tone [ 2 1 5 { fe exch get /k5 exch def   % the vanes of the long feathers
-    /ux { k5 0 get 1 index 1 exch sub mul exch k5 6 get mul add } def /uy { k5 1 get 1 index 1 exch sub mul exch k5 7 get mul add } def
-    [ .5 ux .5 uy .3 .68 ux .68 uy 1.2 .86 ux .86 uy .3 ] } for ] rh.marks
   end } bind def
 
 % ---- body, in its own space
@@ -68,8 +66,8 @@
 /hoot.body {
   hoot.neck hoot.bristle hoot.gown rh.ink 5 rh.cel
   gsave hoot.gown rh.path clip newpath turn 14 mul 0 translate hoot.belly 0.76 3 rh.cel
-    rh.ink rh.tone [ [-16 44] [0 40] [16 44] [-23 22] [-8 18] [8 18] [23 22] [-14 -1] [0 -4] [14 -1] ] { aload pop
-      gsave translate [ -5 4 .6 0 -3 2.4 5 4 .6 ] rh.brush grestore } forall
+    rh.ink rh.tone [ [-12 42] [12 42] [0 22] [-13 2] [13 2] ] { aload pop
+      gsave translate [ -7 5 .6 0 -4 2.8 7 5 .6 ] rh.brush grestore } forall
   grestore
   gsave turn 12 mul 92 translate [ [-6 0 7 -9 -20 8 -8 -34 4] [6 0 7 9 -20 8 8 -34 4] ] .97 3.4 rh.fuse grestore
 } bind def
@@ -98,14 +96,14 @@
   /bk aim 180 add def bk 180 gt { /bk bk 360 sub def } if
   [ -1 1 ] { 21 mul bk add /eb exch def eb cos .1 gt {
     gsave eb sin 80 mul 6 translate eb cos 1 scale .97 rh.tone 0 0 17 23 rh.disc rh.ink rh.tone 0 -2 11 16 rh.disc grestore } if } forall
-  rh.ink rh.tone [ [-46 24] [46 24] [-50 -8] [50 -8] [0 -26] [-26 -32] [26 -32] [0 38] ] { aload pop /yb exch def bk add /eb exch def eb abs 84 lt {
+  .8 rh.tone [ [-46 24] [46 24] [-50 -8] [50 -8] [0 -26] [-26 -32] [26 -32] [0 38] ] { aload pop /yb exch def bk add /eb exch def eb abs 84 lt {
     gsave eb sin 80 mul yb translate eb cos 1 scale [ -8 5 .5 0 -4 2.6 8 5 .5 ] rh.brush grestore } if } forall } bind def
 /hoot.crest { % feathers on end
   ruffle .04 gt { [ 0 1 13 { /ic exch def /ac ic 6 le { ic 14 mul 30 sub } { ic 7 sub 14 mul 126 add } ifelse def   % none between the tufts: it made a crown
       /lc ic 2 mod 0 eq { 46 } { 30 } ifelse ruffle mul def
       [ ac cos 60 mul ac sin 40 mul 17 ac cos 76 mul ac sin 50 mul 13 ac cos 82 lc add mul ac sin 58 lc add mul .5 ] } for ]
     dup rh.ink rh.tone rh.marks
-    hoot.grey rh.tone { /cq exch def [ cq 0 get cq 1 get 12 cq 3 get cq 4 get 8 cq 3 get .35 mul cq 6 get .65 mul add cq 4 get .35 mul cq 7 get .65 mul add .4 ] rh.brush } forall } if } bind def
+    hoot.hood null eq { pop } { hoot.hood rh.tone { /cq exch def [ cq 0 get cq 1 get 12 cq 3 get cq 4 get 8 cq 3 get .35 mul cq 6 get .65 mul add cq 4 get .35 mul cq 7 get .65 mul add .4 ] rh.brush } forall } ifelse } if } bind def
 /hoot.lenses { % his spectacles: 0 pushed up and forgotten, 1 on the beak
   /sr specs 6 mul 15 add def /sy 60 specs 66 mul sub hatup add def
   gsave specs 1 sub 7 mul rotate
@@ -130,7 +128,7 @@
   /jx jaw 0 lt { 0 } { jaw 13 mul } ifelse def   % the chin gives when the bill drops
   /aim turn 34 mul swivel add def { aim 180 gt { /aim aim 360 sub def } { aim -180 le { /aim aim 360 add def } { exit } ifelse } ifelse } loop
   -1 false hoot.tuft 1 false hoot.tuft
-  hoot.crest hoot.skull hoot.grey 5 {
+  hoot.crest hoot.skull hoot.hood null eq { rh.ink } { hoot.hood } ifelse 5 {
     
     aim abs 145 lt {
       [ 0 34 hoot.on 20 45 hoot.on 46 40 hoot.on 64 10 hoot.on 54 -30 hoot.on 22 -52 jx sub hoot.on -22 -52 jx sub hoot.on -54 -30 hoot.on -64 10 hoot.on -46 40 hoot.on -20 45 hoot.on ] true rh.form .97 3.4 { aim abs 100 lt { hoot.gape } if } rh.celwith } if

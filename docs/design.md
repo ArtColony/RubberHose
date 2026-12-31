@@ -61,6 +61,10 @@ interruption cannot jump and any frame can still be drawn alone. A mood places h
 fourteen face numbers and picks the matching mood for the whole body. psavatar is fetched at a pinned
 revision by `scripts/studio.sh`; none of its code is here.
 
+**GamingDen is used, not imitated.** Its characters come in psavatar's format, so the same adapter serves.
+`scripts/den.py` fetches it at a pinned revision, adds our two and films its own room, board, rules and
+actors. The table talk is in `cast/<id>/gamingden.ps`.
+
 **A new character needs no change to the library.** Professor Hoot was built by an agent that had only
 the guide in `skills/rubberhose-character/`. What it could not find there is in `docs/authoring-gaps.md`.
 

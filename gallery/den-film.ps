@@ -1,0 +1,48 @@
+% A NIGHT AT THE DEN: Lucky and Professor Hoot play backgammon in GamingDen. 1280 x 800, 30 frames a second.
+%   python3 scripts/den.py render -o build/den.mp4
+% Runs inside a GamingDen checkout. The room, the board, the dice, the rules, the two players' strategies, the
+% actors, their name plates and the conversation panel are all GamingDen's, unchanged. Ours are the two characters
+% and what they say; only the moment each line is spoken is scripted. fixtures/den/lines.ps goes in front.
+(films/common.ps) run
+/FmDen (den) FmTable def
+FmDen [ (Lucky) (Professor Hoot) ] FmSeatBoard
+FmDen FmShowTranscript
+20261231 1 FmMatchNew
+FmSync
+/DnL (lucky) FmPersona def /DnH (hoot) FmPersona def
+/DnSeats FmDen /room get /layout get /seats get def
+/FmA FmDen DnL DnSeats 0 get 11 FmActor def /FmB FmDen DnH DnSeats 1 get 12 FmActor def
+/DnOf { /lucky eq { FmA DnL FmB } { FmB DnH FmA } ifelse } def          % who -- his actor, his persona, the other's actor
+/DnAt << DenLines { dup 0 get exch } forall >> def
+% how each line is played, and how the other takes it
+/DnPlay << /greet-new /greet /own-good-roll /boast /thinking /ponder /idle /chuckle /hit /triumph /got-hit /wince >> def
+/DnBack << /greet-new /greet /hit /wince /got-hit /chuckle >> def
+/DnSay { % line
+  8 dict begin aload pop /mouth exch def pop /ms exch def /ix exch def /what exch def /who exch def pop
+  who DnOf /other exch def /pers exch def /act exch def
+  /text pers what ix FmLine def
+  << /name pers /name get /text text /color who /lucky eq { [.98 .94 .82] } { [.72 .8 .92] } ifelse >> /say FmDen /transcript get send
+  /state /listening 1 10 /cue other send  /state /speaking 1 6 /cue act send
+  pers /performances get what /thinking eq { /ponder } { DnPlay what get } ifelse known { DnPlay what get /perform act send } if
+  DnBack what known { DnBack what get /perform other send } if
+  << /text text /duration ms /visemes mouth >> /speak act send
+  /DnQuiet << DnQuiet { } forall  DnN /n get ms 1000 div 30 mul cvi add 8 add [ act other ] >> store
+  end } def
+/DnQuiet << >> def
+/DnN << /n 0 >> def
+<< /Size [1280 800] /Duration 50.5 /FPS 30 /StepRate 30 /Background [.07 .05 .05] /TypeFloor 7 >> animation
+/DnQuiet << >> def /DnN << /n 0 >> def
+/step {
+  DnN /n DnN /n get 1 add put  /DnT DnN /n get def
+  /advance FmDen /screen get send
+  1 /tick FmA send 1 /tick FmB send
+  DnT 290 gt { FmPump } if                                               % they greet each other first
+  DnAt DnT known { DnAt DnT get DnSay } if
+  DnQuiet DnT known { DnQuiet DnT get { /state /idle 1 12 /cue 6 -1 roll send } forall } if
+} def
+/scene {
+  /denroom { gsave FmDen /room get /draw get exec grestore } cachedlayer      % painted once, as GamingDen does
+  /paint FmDen /screen get send
+  now .5 lt { 0 setgray 1 now .5 div sub setalpha 0 0 1280 800 rectfill } if
+  now 49.7 ge { 0 setgray now 49.7 sub .7 div dup 1 gt { pop 1 } if setalpha 0 0 1280 800 rectfill } if
+} def

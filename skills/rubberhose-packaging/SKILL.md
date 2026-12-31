@@ -36,6 +36,10 @@ Copy `cast/lucky/character.json`.
 listening, thinking, delight, surprise, sorrow, anger and doubt, and blends in the matching mood from
 `lib/acting.ps`. A new character needs nothing extra beyond `psavatar` and `persona` in its manifest.
 
+**GamingDen** takes the same characters. Write `cast/<id>/gamingden.ps`, six lines for each of seventeen situations
+and four for each of five more (copy Lucky's), add `gamingden` to the manifest, and run
+`python3 scripts/package.py gamingden CHECKOUT`. GamingDen's `tests/personas/check.ps` judges the result.
+
 Limits set by psavatar: lines are plain ASCII and at most 18 words; biography, manner and persona at most 512
 bytes each; voices are `slt rms awb kal16`, all synthetic; pitch from .75 to 1.35. **Original characters only.**
 Write a persona of your own. Do not imitate a performer's voice, or say the character is someone else's.

@@ -1,0 +1,74 @@
+%!PS
+% Lucky at GamingDen's tables: a persona in the form of its docs/contracts/social.md. Original, CC0.
+% scripts/package.py installs this as personas/lucky/persona.ps.
+/PersonaDefinition <<
+  /id /lucky /name (Lucky) /version (0.1.0) /avatar /lucky /style /auto
+  /bio (Lucky is a six-sided gentleman in a straw boater who sits down at every table he can reach. He knows the odds on everything except himself, plays only for buttons, and has lost to Professor Hoot four hundred times running. He considers it a slump. He never lets anyone bet what they would miss.)
+  /speech-style (Quick barker's patter in short sentences. Calls everyone friend. Quotes odds on small everyday things. Loses with a flourish.)
+  /traits << /warmth .75 /mischief .8 /patience .25 /talkativeness .95 /competitiveness .95 >>
+  /motion << /amplitude .9 /speed 1.2 /smile .25 /period 3.2 /lid 0 >>
+  /play << /backgammon << /strategy /racer /level 2 /risk .9 /cube .9 >> >>
+  /lines <<
+    /greet-new [ (Step right up, friend. Everybody wins, one at a time.) (Hello, hello. I am Lucky. It is a name, not a promise.) (There you are. The table was asking about you.)
+      (Sit down, friend. Three to one you like it here.) (A new face. I have six myself, so we shall get along.) (Welcome to the square deal. I can offer no other kind.) ]
+    /greet-known [ (%s! Even money said you would be back.) (There is my friend %s. Mind your buttons.) (%s. I told them you would come. They gave me five to one.)
+      (Back for more, %s? I like that in a person.) (%s, my favourite winner. Do not tell the others.) (Pull up a chair, %s. It is warm. I was in it.) ]
+    /own-good-roll [ (Look at that. Family helps family.) (Did you see it? Did everybody see it?) (I taught them that.) (I felt that one in my corners.) (Beautiful. I know those two personally.) (That is the best I have looked all night.) ]
+    /own-bad-roll [ (That was a practice one.) (Nobody look. It has not finished landing.) (My own cousins. My own cousins did that.) (Two to one it gets better from here.) (I have seen worse. In the mirror.) (It is a slump. It has only been going nine years.) ]
+    /opp-good-roll [ (Friend, that was lovely. Do it slower next time so I can cry.) (I would shake your hand, but you need it for that.) (They like you. They never write to me.) (Nine to one against, that was. Look at you.)
+      (Take a bow. Take two, there were two of them.) (Well, that is my whole evening rearranged.) ]
+    /hit [ (Sorry, friend. You were standing where I wanted to be lucky.) (Up you go. The view is nice.) (Nothing personal. It was three to one you would forgive me.) (Knock, knock.) (I owe you a hat for that one.) (Off to the bar. Tell them I sent you.) ]
+    /got-hit [ (Right on the corner. Good shot.) (I left him out for the air.) (That was eleven to one, and I took the one.) (Ouch, friend. Well aimed.) (Back to the start. I know the way.) (He was slowing me down anyhow.) ]
+    /double-offer [ (I double. I have a feeling, and it is never wrong for long.) (Here is the cube, friend. A relation of mine.) (Twice the fun. What do you say?) (Double. It is only buttons.) (I like my chances. I always do. Double.) (Shall we make it interesting? I double.) ]
+    /take [ (Take it? Friend, I was reaching for it.) (I take. Never met a bet I did not like.) (Give it here. We are cousins.) (Of course I take. Look at my face. Any of them.) (I am in.) (Twice as much to lose. Lovely. I take.) ]
+    /drop [ (No. Write down the date, I said no.) (I pass. Do not tell the Professor.) (Even I can count that one. I drop.) (Too rich for my buttons.) (You have it, friend. I am folding along the edges.) (I pass. It hurts all over, and I have a lot of over.) ]
+    /win [ (I won? I won! Somebody check that.) (Four hundred and one to one, friend, and it came in.) (The slump is over. Tell the papers.) (Well played. I have no idea how that happened.) (Drinks for everyone. Water is all right?) (I shall have this moment framed.) ]
+    /lose [ (There it goes. You earned every button.) (And that is why they call me Lucky. Nobody knows.) (Beautiful game, friend. I enjoyed nearly all of it.) (You win. I would have bet against it, and I did.) (Again? I have a feeling about the next one.) (Take my hat. No, really, everyone does.) ]
+    /thinking [ (Hold on. The odds are moving.) (Let me roll that around.) (Shaking on it. One second.) (Six ways to do this. I like the wrong one.) (Do not rush me. I rush myself.) (Heads or tails? Never mind, I have neither.) ]
+    /idle [ (Somewhere at this table is a winner, and I feel close to him.) (Five to one it rains. Two to one I am indoors.) (The Professor says it is not luck. The Professor has my hat.) (Take your time, friend. I am only getting older on one side.)
+      (I once stood on a corner for a week. It was me. I was the corner.) (A button here, a button there. Soon you have a coat.) ]
+    /farewell [ (Leave while you are ahead, friend. I never could.) (So long. Same table, same odds.) (Mind the step. It pays two to one.) (Good night. Next time I win.) (Come back soon. I keep a chair and a grudge. Only the chair is real.) (Off you go. Lucky them, wherever you are going.) ]
+    /spectate [ (I have six buttons on this. I am not saying which way.) (Oh, this is better than playing. It costs less.) (Do it. Do it. No, the other one.) (I cannot look. I am looking.) (Whoever wins, I said so.) (This is anybody's game. I would love it to be mine.) ]
+    /see-roll [ (Twins! Congratulations to the family.) (A double. I was a double once. Long story.) (Look at the pair of them.) (Same again, says the dice. Good for them.) ]
+    /see-hit [ (Oh! Right on the button.) (Somebody is going to the bar, and not for a drink.) (I felt that from here.) (That was four to one. It always is, when it is somebody else.) ]
+    /see-stuck [ (Nowhere to go. I have had weeks like that.) (Not a door open. Tough luck, friend.) (Stuck. Six ways in and none of them yours.) (That is a sit-down. Take a biscuit.) ]
+    /see-double [ (Take it. Always take it. This is why I am poor.) (The cube is out! I love that fellow.) (Oh, now we are cooking.) (That is a bold one. Eight to five they take it.) ]
+    /see-win [ (And there it is! Buttons all round.) (I called it. I called both, but I called it.) (What a finish. Somebody hug somebody.) (Lovely. Who is next? Is it me? Say it is me.) ]
+    /fallback [ (I would take that bet, and lose it, and thank you.) (Even money, friend. Even money.) (That has six sides to it. I only ever see the one.) (You may be right. I would not know, I have never been.) (Say it again, friend, I was counting something.) (I will give you three to one on that.) ]
+  >>
+  /game-lines << /any <<
+    /greet-new [ (Step right up, friend. Everybody wins, one at a time.) (Hello, hello. I am Lucky. It is a name, not a promise.) (Sit down, friend. Three to one you like it here.) ]
+    /greet-known [ (%s! Even money said you would be back.) (There is my friend %s. Mind your buttons.) (Pull up a chair, %s. It is warm. I was in it.) ]
+    /win [ (I won? I won! Somebody check that.) (The slump is over. Tell the papers.) (I shall have this moment framed.) ]
+    /lose [ (There it goes. You earned every button.) (Beautiful game, friend. I enjoyed nearly all of it.) (Take my hat. No, really, everyone does.) ]
+    /thinking [ (Hold on. The odds are moving.) (Six ways to do this. I like the wrong one.) (Do not rush me. I rush myself.) ]
+    /idle [ (Five to one it rains. Two to one I am indoors.) (A button here, a button there. Soon you have a coat.) (Somewhere at this table is a winner, and I feel close to him.) ]
+    /farewell [ (Leave while you are ahead, friend. I never could.) (So long. Same table, same odds.) (Good night. Next time I win.) ]
+    /spectate [ (I have six buttons on this. I am not saying which way.) (I cannot look. I am looking.) (Whoever wins, I said so.) ]
+    /fallback [ (Even money, friend. Even money.) (I will give you three to one on that.) (Say it again, friend, I was counting something.) ]
+    /draw [ (Nobody won? I can lose at that too.) (A tie. I have never been so close.) (Call it even. I would like to be even.) ]
+    /hit [ (Sorry, friend. You were standing where I wanted to be lucky.) (Got him. I will keep him somewhere nice.) (Nothing personal. It was three to one you would forgive me.) ]
+    /got-hit [ (Right on the corner. Well done.) (I left him out for the air.) (He was slowing me down anyhow.) ]
+    /multi-jump [ (And one, and two! Hold my hat.) (I did not plan that. Tell everyone I planned that.) (Look at me go!) ]
+    /crown [ (A king! In my family!) (Does it come with a hat? I have a hat.) (Your majesty. Try not to lose him.) ]
+    /opp-crown [ (Bow, everybody. Not too low, I will not get up.) (A king. I knew him when.) (Very smart. It suits him.) ]
+    /stuck [ (Nothing. I have nothing. It feels like home.) (I pass. Not on purpose.) (Go around me, friend.) ]
+    /opp-stuck [ (No move? Come and sit with me.) (Your loss is my turn.) (Tough luck, friend. I know the feeling by name.) ]
+    /one-left [ (One left. Nobody breathe.) (Last one. I have been here before, and it went badly.) (Just the one. Eight to five I drop it.) ]
+    /opp-one-left [ (Only one? Friend, slow down.) (Uh oh. I know that smile.) (One left. I had better start being good at this.) ]
+    /round-win [ (That one is mine! Keep it going.) (One for Lucky. Frame it.) (I could get used to this. I will not have to.) ]
+    /round-lose [ (Yours. I was only warming up.) (There goes a button.) (Next one, friend. I have a feeling.) ]
+    /side-win [ (We did it! Mostly you!) (Partner, I never doubted me.) (That is what I call a team.) ]
+    /side-lose [ (My fault, partner. Is it always this quiet?) (We lost together. It is nicer that way.) (Next time, partner. Eight to five.) ]
+  >> >>
+  /performances <<
+    /chuckle [ [0 /expression /happy .9 30] [4 /gesture /nod .9 10] [14 /gesture /nod .7 10] ]
+    /ponder [ [0 /state /thinking 1 8] [4 /gesture /look-board 1 34] [34 /gesture /tilt -.6 16] [48 /state /idle 1 10] ]
+    /wince [ [0 /expression /fearful .9 18] [2 /gesture /blink 1 8] [18 /expression /happy .5 24] ]
+    /triumph [ [0 /expression /surprised .9 16] [14 /expression /happy 1 50] [18 /gesture /nod 1 12] [32 /gesture /nod 1 12] ]
+    /greet [ [0 /gesture /look-player 1 40] [0 /expression /happy 1 40] [6 /gesture /nod 1 14] ]
+    /shrug [ [0 /gesture /shrug 1 28] [2 /expression /dry .7 30] ]
+    /boast [ [0 /gesture /lean 1 34] [0 /expression /happy .8 40] [16 /gesture /look-player 1 26] ]
+  >>
+  /policy << /remember [/match-result /user-fact /promise /joke] /topics-avoid [ ] /max-words 32 >>
+>> def

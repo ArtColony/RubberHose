@@ -1,6 +1,6 @@
 %!PS
 % The music and effects of A SURE THING: "Heads You Lose", an original tune for this film. CC0.
-% The picture's tt is 3.4 seconds later here; a beat is half a second. s, across the street, is tt - 31.
+% The picture's tt is 3.4 seconds later here; a beat is half a second. s, after he goes round, is tt - 31.
 (lib/score.ps) run
 /at { 3.4 add } def
 /rh.bar0 3.4 def
@@ -70,10 +70,11 @@
 25.75 [ (F5) (F5) (D5) (F5) (F5) (D5) ] talk
 26.8 /trumpet .7 [ (Bb4) .33 (D5) .67 (F5) .67 (G5) .33 (F5) .67 (D5) .33 (Bb4) 1 ] go
 26.8 /tuba .7 [ (Bb2) .7 (-) .3 (F2) .7 (-) .3 (Bb2) .7 (-) .3 (F2) .5 ] go 26.8 /banjo .45 [ (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 ] go
-28.6 6 .46 walk
+28.1 8 .46 walk
 
-% ---- it depends where you stand
-31.2 5 .41 walk
+% ---- it depends where you stand: round he goes, and stops
+32.15 at /tok .5 [ ] rh.hit 32.45 at /slide .5 [ 500 1500 .3 ] rh.hit 32.75 at /slide .4 [ 1500 420 .7 ] rh.hit
+[ 32.5 32.6 32.71 32.83 32.97 33.13 33.3 ] { at /tok .3 [ ] rh.hit } forall
 33.4 at /slide .25 [ 500 900 .3 ] rh.hit
 33.85 at /bell .9 [ 1175 ] rh.hit
 34.75 at /hoot .8 [ 310 .4 ] rh.hit
@@ -86,7 +87,8 @@
 40.95 [ (Bb4) (D5) (C5) (F5) ] talk
 43.5 44.2 uphegoes 44.2 lands 44.7 lands 44.8 at /bell .8 [ 1175 ] rh.hit
 45.4 /tuba .8 [ (F2) .4 (-) .4 (Bb1) .8 ] go
+46.25 at /pop .5 [ 520 ] rh.hit 45.75 at /slide .25 [ 420 700 .4 ] rh.hit 46.92 at /bell .8 [ 1175 ] rh.hit 47.15 at /slide .25 [ 700 380 .4 ] rh.hit
 % the band goes home
-47.6 /trumpet .7 [ (F5) .33 (D5) .33 (Bb4) .34 (C5) .33 (A4) .34 (Bb4) 1.4 ] go
-47.6 /clarinet .5 [ (D5) .33 (Bb4) .33 (F4) .34 (Eb4) .33 (Eb4) .34 (D4) 1.4 ] go
-47.6 /tuba .8 [ (Bb2) .7 (-) .3 (F2) .5 (-) .17 (Bb2) 1.2 ] go 47.6 /banjo .5 [ (-) .5 (D4 F4 Bb4) .5 (Eb4 F4 A4) .5 (-) .17 (D4 F4 Bb4) 1 ] go 48.45 at /cymbal .4 [ 1.2 ] rh.hit
+48.85 /trumpet .7 [ (F5) .33 (D5) .33 (Bb4) .34 (C5) .33 (A4) .34 (Bb4) 1.4 ] go
+48.85 /clarinet .5 [ (D5) .33 (Bb4) .33 (F4) .34 (Eb4) .33 (Eb4) .34 (D4) 1.4 ] go
+48.85 /tuba .8 [ (Bb2) .7 (-) .3 (F2) .5 (-) .17 (Bb2) 1.2 ] go 48.85 /banjo .5 [ (-) .5 (D4 F4 Bb4) .5 (Eb4 F4 A4) .5 (-) .17 (D4 F4 Bb4) 1 ] go 49.7 at /cymbal .4 [ 1.2 ] rh.hit

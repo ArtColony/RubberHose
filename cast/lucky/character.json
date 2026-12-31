@@ -3,7 +3,7 @@
   "id": "lucky",
   "name": "Lucky",
   "version": "0.1.0",
-  "role": "Host of the game on the corner",
+  "role": "Barker of the game on the corner",
   "description": "A die who talks fast, tips his boater and runs the game. His nose is his one pip, so he always comes up one, and has not noticed.",
   "files": {
     "model": "model.ps",
@@ -36,8 +36,7 @@
   "speech": "lib/speech.ps",
   "tags": [
     "die",
-    "host",
-    "boater",
+        "boater",
     "games",
     "pie eyes",
     "rubber hose"
@@ -55,10 +54,10 @@
     "modulate": false,
     "intent": "challenge",
     "pitch": 1.12,
-    "persona": "Lucky, a six-sided gentleman who hosts the game on the corner. Fast, friendly and always about to win. Plays only for buttons, and never lets anyone bet what they would miss.",
+    "persona": "Lucky, a six-sided gentleman who runs the game on the corner. Fast, friendly and always about to win. Plays only for buttons, and never lets anyone bet what they would miss.",
     "script": "Did somebody say {word}? I will give you six to one on that, friend, and I am good for five.",
     "personality": {
-      "bio": "Lucky has been rolling since he was cut. He hosts every table he can reach, knows the odds on everything but himself, and has lost to Professor Hoot four hundred times running. He plays for buttons. He considers it a slump.",
+      "bio": "Lucky has been rolling since he was cut. He sits down at every table he can reach, knows the odds on everything but himself, and has lost to Professor Hoot four hundred times running. He plays for buttons. He considers it a slump.",
       "speechStyle": "Quick barker's patter in short sentences. Calls everyone friend. Quotes odds on small everyday things. Loses with a flourish.",
       "traits": {
         "warmth": 0.75,
@@ -113,5 +112,14 @@
       "period": 2.9,
       "lid": 0.05
     }
+  },
+  "gamingden": {
+    "talk": "gamingden.ps",
+    "rate": 1.1,
+    "roles": [
+      "opponent",
+            "spectator",
+      "commentator"
+    ]
   }
 }

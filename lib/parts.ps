@@ -225,8 +225,9 @@
   lick 0.05 gt { /lx hw 0.16 mul def /ly sag drop 0.62 mul sub def
     [ [ lx ly 9 lx 2 add ly lick 14 mul sub 11 lx 5 add ly lick 25 mul sub 10 ] ] 0.8 wt 0.8 mul rh.fuse
     rh.ink rh.tone [ lx 0.5 add ly 2 sub 0.4 lx 3 add ly lick 20 mul sub 1.3 ] rh.brush } if
-  % corners caught by the cheeks: short ticks across the ends, never curls
-  roundness 0.4 lt smile 0.1 gt and { rh.ink rh.tone
+  % corners caught by the cheeks: short ticks across the ends, on a shut mouth only. Under a nose an open one with
+  % ticks is a moustache
+  jaw 0.04 le roundness 0.4 lt and smile 0.1 gt and { rh.ink rh.tone
     [ [ hw neg 3 sub cl 2.6 sub 0.5 hw neg 1 sub cl 1 add wt 0.36 mul hw neg 3 add cl 4 add 0.5 ]
       [ hw 3 add cr 2.6 sub 0.5 hw 1 add cr 1 add wt 0.36 mul hw 3 sub cr 4 add 0.5 ] ] rh.marks } if
   end

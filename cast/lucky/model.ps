@@ -1,5 +1,5 @@
 %!PS
-% Lucky: a die who talks fast and hosts the game. His face is the side with one pip, and the
+% Lucky: a die who talks fast and runs the game on the corner. His face is the side with one pip, and the
 % pip is his nose. Straw boater, spats, a bamboo cane, and a grin with every tooth showing.
 % Needs lib/ink.ps, lib/parts.ps and lib/rig.ps. Ground is y = 0; he stands about 330 to the hat.
 %
@@ -92,9 +92,9 @@
 /lucky.face {   % in the plane of the front side, +-56
   [ -1 1 ] { /sd exch def gsave sd 19.5 mul turn 3 mul add 13 translate 19 31 sd 1 4.6 rh.eye grestore } forall
   [ -1 1 ] { /sd exch def gsave sd 25 mul turn 3 mul add 48 translate 15 sd 5 rh.brow grestore } forall
-  gsave turn 4 mul -27 translate grin 0.3 gt { lucky.teeth } { 36 4.6 rh.mouth } ifelse grestore
+  gsave turn 4 mul -31 translate grin 0.3 gt { lucky.teeth } { 36 4.6 rh.mouth } ifelse grestore
   % the one pip
-  rh.ink rh.tone turn 9 mul -12 12.5 11 rh.disc 1 setgray turn 9 mul 4.5 sub -8 3.8 2.4 rh.disc
+  rh.ink rh.tone turn 9 mul -9 12.5 11 rh.disc 1 setgray turn 9 mul 4.5 sub -5 3.8 2.4 rh.disc
 } bind def
 /lucky.teeth {
   /gw 30 grin 14 mul add def
