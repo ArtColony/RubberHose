@@ -79,6 +79,10 @@ Cast { 0 get /Q exch def rh.moods { pop /m exch def /was Q .3 m rh.mood def
 (long into short) << /tail [1 2 3 4 5 6] >> << /tail [1 2 3] >> 0 rh.mix /tail get length 6 eq say
 (hip from -1 to 1) << /hip [-1 86] >> << /hip [1 86] >> .5 rh.mix /hip get 0 get 0 eq say
 (a hand facing over) << /handL [0 0 0 -1 /open] >> << /handL [0 0 0 1 /open] >> .4 rh.mix /handL get 3 get -1 eq say
+% a change of mood is a move and not a jump: no drawing covers more than two fifths of the way
+/far_ 0 def /pv_ null def 0 1 9 { 24 div 1 add /tq_ exch def /hy_ inkwell.rest [ [0 /sadness] [1 /celebrate .32] ] tq_ rh.direct /handR get 1 get def
+  pv_ null ne { hy_ pv_ sub abs dup far_ gt { /far_ exch def } { pop } ifelse } { /y0_ hy_ def } ifelse /pv_ hy_ def } for
+(a change of mood jumps) far_ hy_ y0_ sub abs .4 mul lt say
 % a mood that changes a hand in place leaves the rest pose as it was, and so does writing on a held pose
 /Q << inkwell.rest { } forall /moods << /nudge { P /handL get dup 0 get 10 add 0 exch put } >> >> def /x0 Q /handL get 0 get def
 Q 1 /nudge rh.mood pop (a mood wrote on the rest pose) Q 1 /nudge rh.mood /handL get 0 get x0 10 add eq say

@@ -21,6 +21,7 @@
   /ease  { dup dup mul exch 2 mul 3 exch sub mul }                      % slow out, slow in
   /snap  { 1 exch sub dup dup mul mul 1 exch sub }                      % leaves at once, settles
   /over  { 1 sub dup dup mul 2.7 mul exch dup dup mul mul 3.7 mul add 1 add }   % past the pose, then back
+  /swing { dup dup mul 1 index 1 exch sub mul 1.4 mul exch dup dup mul exch 2 mul 3 exch sub mul add }   % eases away, goes a little past, settles
   /drop  { dup mul }                                                    % gathers speed, lands hard
   /wind  { dup 0.42 lt { 0.42 div 180 mul sin -0.16 mul } { 0.42 sub 0.58 div dup dup mul exch 2 mul 3 exch sub mul } ifelse } % backs up first
 >> def

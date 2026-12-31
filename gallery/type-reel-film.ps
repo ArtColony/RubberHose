@@ -56,19 +56,19 @@
   gsave 1 setgray .1 setalpha 480 118 420 26 rh.disc 480 118 300 17 rh.disc grestore } bind def
 
 % ---- 5. letters on their feet
-/chorus { pale
+/chorus { pale                 % set wide enough that every letter has room for its elbows
   0 1 6 { /i exch def (SO LONG) i get dup 32 eq { pop } { /c_ exch def
     /u t2 i .1 mul sub def u 0 gt {
-    gsave i 130 mul 90 add i 1 gt { 34 sub } if u .5 lt { 1 u .5 div sub dup mul 500 mul add } if 132 translate .72 dup scale 0 -4 54 rh.bar
+    gsave i 136 mul 78 add i 1 gt { 60 sub } if u .5 lt { 1 u .5 div sub dup mul 500 mul add } if 132 translate .58 dup scale 0 -4 54 rh.bar
       << /glyph 1 string dup 0 c_ put cvn /gx i 3 sub -.2 mul >> letter.rest rh.pose
       [ [0 /idle] [.6 i .08 mul add /celebrate .25] [3.4 i .12 mul add /farewell .3] ] u rh.direct [ 1.2 i .37 mul add 4.6 ] u rh.blinks letter.draw grestore } if } ifelse } for
   B 60 scalefont setfont .2 setgray (Help yourself) 480 600 rh.cshow } bind def
 
 /scene {
-  /dr now 12 mul floor cvi def /rh.boil dr 2 idiv 3 mod def /t2 now 12 rh.on def
-  0 4.8 { /t2 now 12 rh.on def falling } during
-  4.8 11.2 { /t2 now 12 rh.on def dressing } during
-  11.2 17.2 { /t2 now 12 rh.on def bending } during
-  17.2 22.4 { /t2 now 12 rh.on def lights } during
-  22.4 30 { /t2 now 12 rh.on def chorus now 6.7 ge { 0 0 960 720 480 270 6.7 7.4 /cubic-in tween 1 exch sub 740 mul rh.iris } if } during
+  /dr now 12 mul floor cvi def /rh.boil dr 2 idiv 3 mod def /t2 now 24 rh.on def
+  0 4.8 { /t2 now 24 rh.on def falling } during
+  4.8 11.2 { /t2 now 24 rh.on def dressing } during
+  11.2 17.2 { /t2 now 24 rh.on def bending } during
+  17.2 22.4 { /t2 now 24 rh.on def lights } during
+  22.4 30 { /t2 now 24 rh.on def chorus now 6.7 ge { 0 0 960 720 480 270 6.7 7.4 /cubic-in tween 1 exch sub 740 mul rh.iris } if } during
 } def

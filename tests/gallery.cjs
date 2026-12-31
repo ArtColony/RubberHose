@@ -36,6 +36,11 @@ const serve = root => new Promise(ready => {
         await page.waitForFunction(p => p.currentTime > .15 && p.videoWidth >= 960, await v.elementHandle(), {timeout: 15000});
         await v.evaluate(p => { p.pause(); p.load(); });
       }
+      for (const a of await page.locator('audio').all()) {
+        await a.evaluate(p => { p.muted = true; return p.play(); });
+        await page.waitForFunction(p => p.duration > .5 && p.currentTime > .1, await a.elementHandle(), {timeout: 8000});
+        await a.evaluate(p => { p.pause(); p.load(); });
+      }
       await page.evaluate(() => scrollTo(0, 0));
       await page.screenshot({path: `build/gallery-${width}.png`, fullPage: true});
       assert.deepEqual(bad, []);

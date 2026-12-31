@@ -8,7 +8,8 @@ description: Get RubberHose cartoon artwork judged by independent reviewers from
 The person or agent who drew it does not get to approve it. Two others do, one after the other.
 
 1. **Render a candidate** into `reviews/candidates/NN/`: full-size stills, a contact sheet of each film, every
-   drawing of one quick action, and model sheets. Name the commit. Never change a candidate once it is sent.
+   drawing of one quick action, and model sheets (`scripts/candidate.sh NN`). First run `scripts/pops.py` on each
+   film: a sheet that shows every tenth frame hides a jump. Name the commit. Never change a candidate once it is sent.
 2. **First reviewer: the family that built it** (here Anthropic). A separate session. Give it the pictures
    and [the rubric](../../reviews/rubric.md), and **not** what you think is wrong.
 3. Answer every finding in `reviews/`: fixed, disputed with evidence, or left and why. Render again.

@@ -1,5 +1,5 @@
 %!PS
-% WET PAINT, the picture. 960 x 720, 24 frames a second, drawn on twos.
+% WET PAINT, the picture. 960 x 720, 24 frames a second, drawn on ones where it moves.
 %   psanim render - -o wet-paint.mp4 < gallery/wet-paint-film.ps
 % Define /filmprint false first for the clean cels.
 /filmprint where { pop } { /filmprint true def } ifelse
@@ -87,8 +87,7 @@
 /B1 /Ballyhoo rh.font def
 
 /picture { % runs on its own clock
-  % on twos, but the fast business goes on ones
-  /tt now dup 9.0 ge 1 index 11.35 lt and { 24 } { 12 } ifelse rh.on def /dr now 12 mul floor cvi def          % dr counts drawings
+  /tt now 24 rh.on def /dr now 12 mul floor cvi def          % dr counts drawings
   /rh.boil dr 2 idiv 3 mod def
   /set { garret.set } cachedlayer
   % the moon wakes for the rude part, and stays up for the rest
@@ -168,7 +167,7 @@
   B1 40 scalefont setfont .92 setgray (A RubberHose) 640 200 rh.cshow (Picture) 640 146 rh.cshow
   % he leans up over the bottom rule
   gsave newpath 64 60 moveto 834 0 rlineto 0 500 rlineto -834 0 rlineto closepath clip newpath
-    /t2 now 12 rh.on def
+    /t2 now 24 rh.on def
     /up t2 .75 sub .35 div dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if rh.eases /over get exec def
     270 -210 up 206 mul add translate 1.02 dup scale
     << /turn .5 /gx .5 /gy .8 /smile .9 /jaw .3 /brow .6 /lean -4 /handR [96 176 -20 1 /open] /armR -1 /drag 1 up sub 20 mul >> inkwell.rest P t2 .5 5 rh.bounce [1.7] t2 rh.blinks inkwell.draw grestore

@@ -43,7 +43,7 @@
   newpath m_ 636 moveto m_ 6 sub 648 lineto m_ 6 add 648 lineto closepath fill } bind def
 /holding { ground
   B 46 scalefont setfont .2 setgray (Contact) 260 664 rh.cshow (Reach) 720 664 rh.cshow
-  gsave 158 98 translate corner.lamp grestore
+  gsave 158 98 translate still_ corner.lamp end grestore
   t2 leanpost { bimbo.draw } 254 1.0 fig
   /p_ t2 reach def
   /sx t2 4.4 lt { star } { [ p_ /handR get 0 get p_ /handR get 1 get 40 add ] } ifelse def
@@ -56,7 +56,7 @@
   hoot.rest cuesfor t2 rh.direct [ .7 4.1 12.6 ] t2 rh.blinks { hoot.draw } 794 1.0 fig
   (Lucky is interrupted every time) 480 42 small } bind def
 /talking { /cornerstill { still_ corner.set end } cachedlayer
-  gsave 92 100 translate corner.lamp grestore gsave 486 92 translate corner.crate -8 106 translate 6 corner.coins grestore
+  gsave 92 100 translate still_ corner.lamp end grestore gsave 486 92 translate still_ corner.crate end -8 106 translate 6 corner.coins grestore
   gsave 262 86 translate 0 -4 64 rh.bar t2 luckytalk lucky.draw grestore
   gsave 690 86 translate 0 -4 58 rh.bar t2 hoottalk hoot.draw grestore
   Lines { aload pop /w_ exch def /tx exch def /cu exch def /st exch def t2 st ge t2 st cu dup length 1 sub get 0 get add .45 add lt and {
@@ -64,12 +64,12 @@
     /sh /rest def cu { aload pop exch t2 st sub le { /sh exch def } { pop } ifelse } forall
     J_ 40 scalefont setfont 1 setgray sh /rest ne { << /MBP (M B P) /AA (AH) /EE (EE) /O (OH) /OO (OO) /FV (F V) /L (L) /mid (EH) >> sh get w_ /lucky eq { 262 440 } { 690 452 } ifelse rh.cshow } if } if } forall } bind def
 /scene {
-  /t2 now 12 rh.on def /rh.boil now 12 mul floor cvi 2 idiv 3 mod def
+  /t2 now 24 rh.on def /rh.boil now 12 mul floor cvi 2 idiv 3 mod def
   0 2.7 { titles } during
-  2.7 9.3 { /t2 t2 2.7 sub 12 rh.on def walking } during
-  9.3 14.6 { /t2 t2 9.3 sub 12 rh.on def taking } during
-  14.6 21.4 { /t2 t2 14.6 sub 12 rh.on def holding } during
-  21.4 36.0 { /t2 t2 21.4 sub 12 rh.on def acting } during
-  36.0 48 { /t2 t2 36 sub 12 rh.on def talking now 11.2 ge { 0 0 960 720 262 250 11.2 11.8 /cubic-in tween 1 exch sub 820 mul rh.iris } if } during
+  2.7 9.3 { /t2 t2 2.7 sub 24 rh.on def walking } during
+  9.3 14.6 { /t2 t2 9.3 sub 24 rh.on def taking } during
+  14.6 21.4 { /t2 t2 14.6 sub 24 rh.on def holding } during
+  21.4 36.0 { /t2 t2 21.4 sub 24 rh.on def acting } during
+  36.0 48 { /t2 t2 36 sub 24 rh.on def talking now 11.2 ge { 0 0 960 720 262 250 11.2 11.8 /cubic-in tween 1 exch sub 820 mul rh.iris } if } during
   48 50 { 0 setgray 0 0 960 720 rectfill /Bijou rh.bijou 8 rh.inflate 120 scalefont setfont .9 setgray (One.) 480 320 rh.cshow } during
 } def

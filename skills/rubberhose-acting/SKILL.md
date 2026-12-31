@@ -16,7 +16,7 @@ frame can be drawn alone and comes out the same. Nothing remembers anything.
 (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/motion.ps) run (lib/acting.ps) run (lib/speech.ps) run
 (cast/lucky/model.ps) run
 /scene {
-  /t now 12 rh.on def                                    % hold each drawing for two frames
+  /t now 24 rh.on def                                    % on ones, as sound cartoons mostly were; 12 holds each drawing for two
   gsave 480 90 translate 0 -4 64 rh.bar
     lucky.rest [ [.3 /greet] [1.6 /surprise .2] ] t rh.direct
     [ .2 1.3 ] t rh.blinks  lucky.draw grestore
@@ -53,7 +53,7 @@ celebrate farewell. They need `/shoulder` and `/head` in the rest pose. Give a f
 new one, with `/moods << /greet { 1 /smile S  1 150 .9 0 /open H } >>` in its rest pose; the short words
 (`S B H K J W`) are explained at the top of `lib/acting.ps`.
 
-**Eases:** `/cut /line /ease /snap /over /drop /wind`. `/snap` for reactions, `/over` for arriving,
+**Eases:** `/cut /line /ease /snap /over /drop /wind /swing`. `/snap` for reactions, `/over` for arriving,
 `/wind` to back up first, `/drop` for falling, `/ease` for thought.
 
 **Mouth shapes:** `rest MBP AA EE O OO FV L mid`. Drive the mood with `rh.direct` first, then lay `rh.lips`

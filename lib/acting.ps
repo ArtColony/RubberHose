@@ -97,7 +97,7 @@
   cues { /c_ exch def /a_ now_ c_ 0 get sub def a_ 0 gt {
     /d_ c_ length 2 gt { c_ 2 get } { .32 } ifelse def
     /goal base a_ c_ 1 get rh.mood def
-    a_ d_ ge { /cur goal def } { /cur cur goal a_ d_ div rh.eases /over get exec rh.mix def } ifelse } if } forall
+    a_ d_ ge { /cur goal def } { /cur cur goal a_ d_ div rh.eases /swing get exec rh.mix def } ifelse } if } forall
   cur end
 } bind def
 
