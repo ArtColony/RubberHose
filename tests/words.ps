@@ -1,7 +1,7 @@
 %!PS
 % Every public word leaves the operand, dictionary and graphics stacks as documented.
 << /PageSize [400 400] >> setpagedevice
-(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (gallery/garret.ps) run
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (cast/lucky/model.ps) run (gallery/garret.ps) run
 /fails 0 def
 /expect { % name results proc
   /pr exch def /rs exch def /nm exch def
@@ -40,7 +40,9 @@ rh.mittens { pop /g exch def (mitten) 0 { g 2 rh.mitten } expect } forall
 [ -1 0 1.4 9 ] { /t exch def (act) 1 { T t rh.act } expect (play) 1 { T t rh.play } expect } forall
 rh.eases { pop /e exch def (ease) 2 { 0 rh.eases e get exec 1 rh.eases e get exec } expect
   0 rh.eases e get exec abs .001 gt e /cut ne and 1 rh.eases e get exec 1 sub abs .001 gt or { (FAIL ease ends ) print e = /fails fails 1 add def } if } forall
-[ [inkwell.rest {inkwell.draw}] [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] ] { aload pop /dr exch def /Q exch def
+% every figure in the cast: add yours here
+/Cast [ [inkwell.rest {inkwell.draw}] [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] [lucky.rest {lucky.draw}] ] def
+Cast { aload pop /dr exch def /Q exch def
   /T [ [0 0 Q /cut] [1 2 << /hip [40 90] >> Q rh.pose /over .2] ] def
   (acts and draws) 0 { T 1.5 rh.play 1.5 .5 6 rh.bounce [1.5] 1.5 rh.blinks dr } expect } forall
 (a figure with no limbs) 1 { [ [0 0 << /hip [0 0] /squash 1 >> /cut] [1 2 << /hip [9 9] /squash 1 >> /over .2] ] 1.5 rh.play 1 .5 5 rh.bounce } expect
@@ -48,10 +50,11 @@ rh.eases { pop /e exch def (ease) 2 { 0 rh.eases e get exec 1 rh.eases e get exe
 % extremes of every face channel, alone
 [ /smile /brow /asym /lid /gx /gy /tilt /turn /jaw /roundness /blink /stache ] { /ch exch def [ -1 0 1 ] { /v exch def
   ch 20 string cvs 0 { << ch v >> R rh.pose inkwell.draw } expect } forall } forall
-[ [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] ] { aload pop /dr exch def /Q exch def
-  [ /smile /brow /asym /lid /gx /gy /tilt /turn /jaw /roundness /blink /ears /lean ] { /ch exch def [ -1 0 1 ] { /v exch def
+Cast { aload pop /dr exch def /Q exch def
+  [ /smile /brow /asym /lid /gx /gy /tilt /turn /jaw /roundness /blink /ears /lean /drag ] { /ch exch def [ -1 0 1 ] { /v exch def
     ch 20 string cvs 0 { << ch v >> Q rh.pose dr } expect } forall } forall } forall
 [ 2 -2 ] { /v exch def (inkwell in profile) 0 { << /turn v >> R rh.pose inkwell.draw } expect } forall
+[ 0 45 90 135 180 270 ] { /v exch def (lucky rolls) 0 { << /tumble v /spin v /grin 1 >> lucky.rest rh.pose lucky.draw } expect } forall
 (moon) 0 { 0 garret.moon 1 garret.moon } expect
 (felix without his tail) 0 { << /tail null >> felix.rest rh.pose felix.draw } expect
 (bimbo with cloth and tray) 0 { << /cloth true /holdL {bimbo.tray} >> bimbo.rest rh.pose bimbo.draw } expect

@@ -1,0 +1,29 @@
+%!PS
+% Lucky's model sheet. 1700 x 1560. Render from the repository root.
+<< /PageSize [1700 1560] >> setpagedevice
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (cast/lucky/model.ps) run
+[ /c -10 -10 /c -10 1570 /c 1710 1570 /c 1710 -10 ] 0.86 27 rh.wash
+/B /Ballyhoo rh.font def
+/cap { gsave B 20 scalefont setfont 0.25 setgray rh.cshow grestore } def
+B 6 rh.inflate 24 0.06 rh.outline 40 -48 0.06 rh.block 1 rh.lilt 96 scalefont setfont 1 setgray (LUCKY) 850 1442 rh.cshow
+B 22 scalefont setfont .3 setgray (Your host for the evening) 850 1394 rh.cshow
+/fig { 6 dict begin /nm exch def /p exch def /s exch def /y exch def /x exch def
+  gsave x y translate s dup scale 0 -2 62 rh.bar p lucky.draw grestore nm x y 40 sub cap end } def
+/P { lucky.rest rh.pose } def
+185 982 1.02 << /turn -1 /gx -.5 /lean -3 /footR [32 21 0 -1] >> P (Three-quarter left) fig
+515 982 1.02 << /turn 0 /gx 0 >> P (Front) fig
+850 982 1.02 << /turn 1 /gx .5 /footL [-34 21 0 1] /lean -8 >> P (Three-quarter right) fig
+1180 982 1.02 << /tumble 58 /turn .6 /hat false /handL [-120 176 40 1 /open] /handR [120 180 -40 -1 /open] /armL 1 /armR -1 /lean 8 >> P (On a roll) fig
+1510 982 1.02 << /turn .5 /gx .7 /grin 1 /brow .6 /lid .1 /footL [8 24 -8 -1] /legL -.2 /legR .3 /footR [18 21 0 1] /lean -13 /hip [2 106]
+  /holdR { lucky.cane } /handR [96 98 -90 1 /hold] /handL [-104 176 30 -1 /relax] /armL 1 >> P (Sure thing) fig
+185 492 1.02 << /turn .4 /gx .6 /grin 1 /brow .8 /lean 10 /handR [124 176 -76 1 /point] /armR -.8 /handL [-56 92 -80 1 /fist] /armL -1 /footL [-54 30 -16 -1] >> P (Step right up) fig
+515 492 1.02 << /lid -.5 /brow -.2 /asym 1 /smile .4 /turn -.4 /gx -.9 /gy .1 /handL [-78 112 14 1 /open] /armL -1 /backL false >> P (Between you and me) fig
+850 492 1.02 << /jaw .85 /roundness .8 /lid 1 /brow 1 /hatup 34 /squash 1.12 /hip [0 118] /lean 0 /handL [-120 204 36 1 /splay] /handR [120 204 -36 -1 /splay] /armL .8 /armR -.8 /footL [-34 32 20 -1] /footR [34 32 -20 1] >> P (Snake eyes!) fig
+1180 492 1.02 << /smile -.9 /brow .8 /asym 0 /lid -.7 /gy -.8 /squash .9 /hip [0 88] /lean 4 /tilt -.6 /handL [-84 62 184 1 /relax] /handR [84 62 -184 -1 /relax] /drag 8 >> P (House wins) fig
+1500 492 1.02 << /smile 1 /jaw .8 /blink 1 /brow .6 /lean 12 /squash 1.05 /handL [-52 96 -84 1 /fist] /armL -1 /handR [96 116 -150 -1 /open] /turn .3 /tilt .5 /footR [60 44 30 1] >> P (Ha!) fig
+/k 0 def
+[ [ << /jaw 0 /smile .1 >> (Rest) ] [ << /jaw 0 /smile -.05 /press 1 >> (M B P) ] [ << /jaw .85 /smile .3 >> (AH) ] [ << /jaw .34 /smile 1 >> (EE) ]
+  [ << /jaw .6 /roundness .9 /smile 0 >> (OH) ] [ << /jaw .28 /roundness 1 /smile 0 >> (OO) ] [ << /jaw 0 /smile .1 /bite 1 >> (F V) ] [ << /grin 1 /blink 1 >> (Cheese) ] ]
+{ aload pop /nm exch def /ps exch def /xx 130 k 206 mul add def
+  gsave xx 210 translate ps P { lucky.cube } rh.perform grestore nm xx 92 cap /k k 1 add def } forall
+showpage

@@ -1,0 +1,135 @@
+%!PS
+% Lucky: a die who talks fast and hosts the game. His face is the side with one pip, and the
+% pip is his nose. Straw boater, spats, a bamboo cane, and a grin with every tooth showing.
+% Needs lib/ink.ps, lib/parts.ps and lib/rig.ps. Ground is y = 0; he stands about 330 to the hat.
+%
+% Channels over /lucky.rest, besides those of lib/rig.ps:
+%   /turn -1..1     yaw of the cube (its true sides come into view)
+%   /tumble deg     the cube alone rolls forward this far: 90 is a quarter roll, 360 a whole one
+%   /spin deg       the cube alone spins on its upright axis, beyond /turn
+%   /grin 0..1      teeth clenched in a wide smile; takes over from the mouth above 0.3
+%   /hatup h  /hat false     the boater lifts, or has gone (it is /lucky.boater, to draw elsewhere)
+
+/lucky.rest << rh.stand { } forall
+  /turn 0.4 /gx 0.2 /smile 0.7 /brow 0.15 /asym 0.35 /grin 0 /tumble 0 /spin 0 /hat true
+  /hip [0 104] /lean -5
+  /handL [-112 112 188 1 /relax] /handR [116 118 -170 -1 /relax]
+  /footL [-34 21 0 -1] /footR [32 21 0 1] /legL 0.5 /legR -0.5 >> def
+
+/lucky.r 56 def                    % half the cube's edge, before its corners are rounded
+% x y z lucky.pt X Y D     a corner of the cube on the page, and its nearness
+/lucky.pt {
+  6 dict begin /z exch def /y exch def /x exch def
+  /y2 y ct mul z st mul sub def /z2 y st mul z ct mul add def        % tumble, about the side axis
+  /x3 x cw mul z2 sw mul add def /z3 z2 cw mul x sw mul sub def      % yaw
+  x3 y2 cp mul z3 sp mul sub y2 sp mul z3 cp mul add end
+} bind def
+/lucky.view { % set the angles from the pose
+  /yw_ turn 33 mul spin add def
+  /ct tumble cos def /st tumble sin def /cw yw_ cos def /sw yw_ sin def /cp 15 cos def /sp 15 sin def
+} bind def
+
+% the outline of a rounded cube: six corners of its shadow, each turned by two points
+/lucky.outline {
+  20 dict begin /r lucky.r def
+  /c [ -1 2 1 { /a exch def -1 2 1 { /b exch def -1 2 1 { /d exch def [ a r mul b r mul d r mul lucky.pt ] } for } for } for ] def
+  /lo 0 def /hi 0 def 1 1 7 { /i exch def c i get 2 get dup c lo get 2 get lt { /lo i def } if c hi get 2 get gt { /hi i def } if } for
+  /q [ 0 1 7 { dup lo eq 1 index hi eq or { pop } { c exch get } ifelse } for ] def
+  % in order round the middle
+  /k [ q { aload pop pop exch atan } forall ] def
+  1 1 5 { /i exch def i -1 1 { /j exch def k j get k j 1 sub get lt {
+    k j get k j k j 1 sub get put k exch j 1 sub exch put q j get q j q j 1 sub get put q exch j 1 sub exch put } { exit } ifelse } for } for
+  [ 0 1 5 { /i exch def /p q i get def /a q i 5 add 6 mod get def /b q i 1 add 6 mod get def
+      /px p 0 get def /py p 1 get def
+      % two points along each edge hold it straight; the turn between them rounds the corner
+      [ [ a 25 ] [ a 9 ] [ b 9 ] [ b 25 ] ] { aload pop /f exch def /o exch def
+        /dx o 0 get px sub def /dy o 1 get py sub def /d dx dup mul dy dup mul add sqrt 1e-3 add def
+        d 58 gt f 9 eq or { /f f d 0.4 mul 2 copy gt { exch } if pop d div def
+          px dx f mul add 1.11 mul py dy f mul add 1.11 mul } if } forall } for ] true rh.form end
+} bind def
+% the edges that come toward us: from the nearest corner out along its three arms
+/lucky.edges {
+  10 dict begin /r lucky.r def /best -1e9 def
+  -1 2 1 { /a exch def -1 2 1 { /b exch def -1 2 1 { /d exch def a r mul b r mul d r mul lucky.pt dup best gt { /best exch def pop pop /v [ a b d ] def } { pop pop pop } ifelse } for } for } for
+  /to { r 1.05 mul mul exch r 1.05 mul mul 3 -1 roll r 1.05 mul mul 3 1 roll exch lucky.pt pop } def
+  rh.ink rh.tone
+  0 1 2 { /i exch def v aload pop to /y0 exch def /x0 exch def
+    /w v 3 array copy def w i w i get neg put w aload pop to /y1 exch def /x1 exch def
+    [ x0 y0 1.5 x0 x1 x0 sub 0.5 mul add y0 y1 y0 sub 0.5 mul add 2.3 x0 x1 x0 sub 0.93 mul add y0 y1 y0 sub 0.93 mul add 0.5 ] rh.brush } for end
+} bind def
+
+% nx ny nz  ux uy uz  {marks} lucky.side -
+%   paints one side if it faces us: marks run in that side's own plane, -1..1 each way
+/lucky.side {
+  12 dict begin /mk exch def /uz exch def /uy exch def /ux exch def /nz exch def /ny exch def /nx exch def
+  /vis nx ny nz lucky.pt 3 1 roll pop pop def
+  vis 0.03 gt {
+    % right-hand direction = up x normal
+    /rx uy nz mul uz ny mul sub def /ry uz nx mul ux nz mul sub def /rz ux ny mul uy nx mul sub def
+    gsave [ rx ry rz lucky.pt pop lucky.r mul exch lucky.r mul exch
+            ux uy uz lucky.pt pop lucky.r mul exch lucky.r mul exch
+            nx ny nz lucky.pt pop lucky.r mul exch lucky.r mul exch ] concat
+      /mk load end exec grestore } { end } ifelse
+} bind def
+/lucky.pips { { aload pop 0.2 0.2 rh.disc } forall } bind def
+/lucky.tile { newpath -1.03 -1.03 moveto 2.06 0 rlineto 0 2.06 rlineto -2.06 0 rlineto closepath } bind def
+
+/lucky.cube {
+  lucky.view
+  lucky.outline 1 5 {
+    % sides away from the lamp are grey; the rounded edges between stay white
+    [ [ 1 0 0  0 1 0   0.60 [[-.45 -.45] [.45 .45]] ]
+      [ 0 1 0  0 0 -1  0.9 [[-.5 -.5] [0 0] [.5 .5]] ]
+      [ -1 0 0 0 1 0   0.80 [[-.5 -.5] [.5 -.5] [0 0] [-.5 .5] [.5 .5]] ]
+      [ 0 -1 0 0 0 1   0.45 [[-.5 -.5] [.5 -.5] [-.5 .5] [.5 .5]] ]
+      [ 0 0 -1 0 1 0   0.72 [[-.5 -.55] [.5 -.55] [-.5 0] [.5 0] [-.5 .55] [.5 .55]] ] ]
+    { aload pop /sp_ exch def /st_ exch def { lucky.tile st_ setgray fill rh.ink rh.tone sp_ lucky.pips } lucky.side } forall lucky.edges
+  } rh.celwith
+  0 0 1 0 1 0 { 1 lucky.r div dup scale lucky.face } lucky.side
+} bind def
+
+/lucky.face {   % in the plane of the front side, +-56
+  [ -1 1 ] { /sd exch def gsave sd 19.5 mul turn 3 mul add 13 translate 19 31 sd 1 4.6 rh.eye grestore } forall
+  [ -1 1 ] { /sd exch def gsave sd 25 mul turn 3 mul add 48 translate 15 sd 5 rh.brow grestore } forall
+  gsave turn 4 mul -27 translate grin 0.3 gt { lucky.teeth } { 36 4.6 rh.mouth } ifelse grestore
+  % the one pip
+  rh.ink rh.tone turn 9 mul -12 12.5 11 rh.disc 1 setgray turn 9 mul 4.5 sub -8 3.8 2.4 rh.disc
+} bind def
+/lucky.teeth {
+  /gw 30 grin 14 mul add def
+  [ /c gw neg 10 gw -0.5 mul 1 0 -2 gw 0.5 mul 1 /c gw 12 gw 0.86 mul -10 0 -25 gw -0.86 mul -12 ] true rh.form 1 4.6 { rh.ink rh.tone
+    [ -3 1 3 { gw mul 0.27 mul /x_ exch def [ x_ 14 1 x_ 0.98 mul -4 1.3 x_ 0.9 mul -28 1 ] } for ] rh.marks
+    [ gw -0.98 mul 0 0.8 0 -13 1.4 gw 0.98 mul 1 0.8 ] rh.brush } rh.celwith
+  rh.ink rh.tone [ [ gw neg 4 sub 6 1 gw neg 1 add 11 2.4 gw neg 7 add 16 1 ] [ gw 4 add 8 1 gw 1 sub 13 2.4 gw 7 sub 18 1 ] ] rh.marks
+} bind def
+
+/lucky.boater { % sits on y = 0: a stiff flat brim and a low drum with a dark ribbon
+  [ -60 1 -34 -9 0 -12 34 -9 60 1 36 11 0 14 -36 11 ] true rh.form 0.9 4.8 { rh.ink rh.tone [ [ -56 -2 .5 -30 -8 1.1 0 -10 1.2 30 -8 1.1 56 -2 .5 ] ] rh.marks } rh.celwith
+  [ /c -35 5 /c -34 35 0 41 /c 34 35 /c 35 5 0 -3 ] true rh.form 0.97 4.8 {
+    rh.ink rh.tone [ /c -40 21 0 13 /c 40 21 /c 40 2 0 -7 /c -40 2 ] newpath rh.path fill
+    [ [ -33 34 .5 0 29 1.4 33 34 .5 ] ] rh.marks } rh.celwith
+} bind def
+/lucky.cane { % for /holdL or /holdR: runs along x at y = 27, crook at -x
+  [ [ -34 27 3.4 40 27 3.2 92 27 2.8 ] [ -34 27 3.4 -56 24 3.6 -62 8 3.6 -48 -2 3.4 -36 4 3 ] ] 0.8 3 rh.fuse
+  rh.ink rh.tone [ [ 34 22 .5 35 27 1.4 34 32 .5 ] [ 70 22 .5 71 27 1.4 70 32 .5 ] [ 88 27 3.6 94 27 3.6 ] ] rh.marks
+} bind def
+
+/lucky.shoe { % black toe, pale spat with buttons
+  rh.shoe-upper rh.ink 4.6 { 1 setgray [ 34 6 .8 44 3 1.8 50 -4 .6 ] rh.brush } rh.celwith
+  rh.shoe-sole 0.3 3.8 rh.cel
+  [ /c -13 10 0 7 /c 13 9 /c 26 -3 16 -13 /c 4 -15 -8 -13 /c -19 -14 -18 -4 ] true rh.form 1 4.2 { rh.ink rh.tone 9 1 1.7 1.7 rh.disc 12 -6 1.7 1.7 rh.disc } rh.celwith
+} bind def
+/lucky.leg { 2 index 4 1 roll 92 6.6 6 rh.leg gsave rh.place 0.94 dup scale lucky.shoe grestore } bind def
+% the shoulder is wherever the cube's own edge is
+/lucky.sx { /yw_ turn 33 mul spin add def yw_ cos abs yw_ sin abs add lucky.r mul 1.11 mul 3 sub } bind def
+/lucky.armL { handL armL lucky.sx neg 50 104 6.6 6 rh.arm handL /holdL load /overL load { 4.6 rh.glove } rh.grip } bind def
+/lucky.armR { handR armR lucky.sx 50 104 6.6 6 rh.arm handR /holdR load /overR load { 4.6 rh.glove } rh.grip } bind def
+
+% pose lucky.draw -
+/lucky.draw { {
+  footL legL -20 lucky.leg footR legR 20 lucky.leg
+  backL { lucky.armL } if backR { lucky.armR } if
+  gsave rh.body tilt 5 mul rotate 0 66 translate lucky.cube
+    hat { gsave turn 6 mul 12 sub 62 hatup add translate drag 9 add rotate 1.12 dup scale lucky.boater grestore } if grestore
+  backL not { lucky.armL } if backR not { lucky.armR } if
+} rh.perform } bind def
