@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # Render every gallery piece into build/. Run scripts/bootstrap.sh once first.
+# Stills and sheets are independent, so they run together; the film uses every core, so it runs alone.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-B=.tools/bin; mkdir -p build
-for f in wet-paint inkwell-sheet ballyhoo; do $B/pscat --png build/$f.png --dpi 96 gallery/$f.ps; done
-$B/psanim render - -o build/wet-paint.mp4 < gallery/wet-paint-film.ps
-(echo '/filmprint false def'; cat gallery/wet-paint-film.ps) | $B/psanim frame - --at 10.95 -o build/take-clean.png
-$B/psanim frame - --at 10.95 -o build/take-film.png < gallery/wet-paint-film.ps
-$B/psanim sheet - --from 0.2 --to 15.6 --count 48 --cols 6 --thumb 320 -o build/film-sheet.png < gallery/wet-paint-film.ps
-$B/psanim sheet - --from 10.2 --to 11.7 --count 18 --cols 6 --thumb 320 -o build/take-twos.png < gallery/wet-paint-film.ps
+B=.tools/bin; F=gallery/wet-paint-film.ps; mkdir -p build
+pids=()
+for f in wet-paint inkwell-sheet ballyhoo; do $B/pscat --png build/$f.png --dpi 96 gallery/$f.ps & pids+=($!); done
+(echo '/filmprint false def'; cat $F) | $B/psanim frame - --at 12.85 -o build/take-clean.png & pids+=($!)
+$B/psanim frame - --at 12.85 -o build/take-film.png < $F & pids+=($!)
+for p in "${pids[@]}"; do wait "$p"; done
+$B/psanim sheet - --from 0.2 --to 19.6 --count 60 --cols 6 --thumb 320 -o build/film-sheet.png < $F & a=$!
+$B/psanim sheet - --from 11.6 --to 14.1 --count 30 --cols 6 --thumb 320 -o build/take-twos.png < $F & b=$!
+wait $a; wait $b
+$B/psanim render - -o build/wet-paint.mp4 < $F

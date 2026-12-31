@@ -15,11 +15,13 @@
 %   parts tone weight rh.fuse -        a union of brush marks sharing one outline (fingers, limbs)
 %
 % tone is a grey 0..1 or [r g b]. Ink comes from rh.ink. Nothing here keeps state
-% between calls except the tunables rh.ink, rh.lamp and rh.fine.
+% between calls except the tunables rh.ink, rh.lamp, rh.fine, rh.hand and rh.boil.
 
 /rh.ink [0.055 0.05 0.05] def
 /rh.lamp [-0.5 0.86] def         % where light comes from, in page directions
 /rh.fine 7 def                   % degrees of turn per sample: smaller is smoother and slower
+/rh.hand 0.13 def                % unevenness of a contour, as a part of its weight; 0 is a machine
+/rh.boil 0 def                   % change it from drawing to drawing and the lines are re-inked
 
 /rh.tone { dup type /arraytype eq { aload pop setrgbcolor } { setgray } ifelse } bind def
 
@@ -145,6 +147,8 @@
       fm /Loop get not {
         /e p-s o 4 add get dup tot exch sub 2 copy gt { exch } if pop wt 5 mul div dup 1 gt { pop 1 } if def
         e 2 e sub mul 0.42 mul 0.58 add mul } if
+      % slow swells of the wrist, whole numbers of them round a closed loop
+      p-s o 4 add get tot div 360 mul dup 3 mul rh.boil 97 mul add tot add sin exch 5 mul rh.boil 61 mul add sin 0.6 mul add rh.hand mul 1 add mul
       wt mul 0.5 mul } for ] def
     fm /Loop get rh.ribbon } forall
   fill end grestore

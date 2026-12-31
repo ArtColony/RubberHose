@@ -12,6 +12,7 @@
 %   /armL /armR /legL /legR                which way each hose bows, -1..1
 %   /holdL /holdR {proc}  drawn in the glove's own frame, under the fingers
 %   /overL /overR {proc}  the same, but over the fingers
+%   /backL /backR   true puts that arm behind the bottle
 %   /hatup h       daylight between beret and cork
 %   /stache 0..1    a painted moustache, as far as it has been drawn
 %   /drag deg       how far the quill and beret trail behind
@@ -22,7 +23,7 @@
   /handL [-112 92 196 1 /relax] /handR [112 92 -196 -1 /relax]
   /footL [-34 22 0 -1] /footR [34 22 0 1]
   /armL -1 /armR 1 /legL 0.5 /legR -0.5
-  /holdL null /holdR null /overL null /overR null /hatup 0 /stache 0
+  /holdL null /holdR null /overL null /overR null /hatup 0 /stache 0 /backL false /backR false
 >> def
 
 % square-shouldered drawing-ink bottle: broad base, short neck, fat glass lip
@@ -34,7 +35,8 @@
 /inkwell.beret [ /c 38 158 62 163 72 178 54 197 12 206 -36 200 -72 182 -86 162 -72 150 /c -38 156 0 150 ] true rh.form def
 
 /inkwell.label { % an apothecary's label with bitten corners, wrapped round the glass by yaw
-  /yw turn 13 mul def /yl yw 60 sub yw 0 gt { yw 0.3 mul add } if def /yr yw 60 add yw 0 lt { yw 0.3 mul add } if def
+  /yw turn 17 mul def   % the label slides round the glass; its far edge is foreshortened
+  /yl yw 60 sub yw 0 lt { yw -0.55 mul add } if def /yr yw 60 add yw 0 gt { yw -0.55 mul add } if def
   [ /c yl 12 add 94 yw 98 /c yr 12 sub 94 yr 9 sub 85 /c yr 83 yr 3 add 52 /c yr 21 yr 9 sub 19 /c yr 12 sub 10 yw 5 /c yl 12 add 10 yl 9 add 19 /c yl 21 yl 3 sub 52 /c yl 83 yl 9 add 85 ] true rh.form
 } bind def
 
@@ -43,15 +45,15 @@
     gsave yw 52 translate 0.9 0.87 scale yw neg -52 translate inkwell.label newpath rh.path stroke grestore } rh.celwith
   % the eyes are too big for the label, and share an edge
   [ -1 1 ] { /sd exch def
-    gsave yw 1.15 mul sd 18.5 mul add 76 translate
-      18.5 turn sd mul -2.4 mul add 30 sd 1 4.6 rh.eye grestore } forall
+    gsave yw 0.98 mul sd 18.5 mul 1 turn abs 0.1 mul sub mul add 76 translate
+      18.5 turn sd mul dup 0 gt { -4.4 } { -0.6 } ifelse mul add 30 sd 1 4.6 rh.eye grestore } forall
   gsave inkwell.bottle newpath rh.path clip newpath   % brows are scratched in the glass, so they end with it
   [ -1 1 ] { /sd exch def
     gsave yw 0.8 mul sd 27 mul add 113 translate 1 setgray 12 sd 3.4 inkwell.palebrow grestore } forall grestore
-  gsave yw 1.2 mul 38 translate 30 4.6 rh.mouth grestore
+  gsave yw 1.02 mul 38 translate 33 1 turn abs 0.1 mul sub mul 4.6 rh.mouth grestore
   stache 0 gt { inkwell.stache } if
   % the nose, over everything
-  rh.ink rh.tone yw 1.75 mul 52 11 8 rh.disc 1 setgray yw 1.75 mul 4 sub 55 3.4 2 rh.disc
+  rh.ink rh.tone yw 1.45 mul 52 11 8 rh.disc 1 setgray yw 1.45 mul 4 sub 55 3.4 2 rh.disc
 } bind def
 /inkwell.palebrow { % brows are scratched out of the black glass
   8 dict begin /wt exch def /side exch def /bw exch def
@@ -61,7 +63,7 @@
 } bind def
 
 /inkwell.stache { % wet paint, brushed out from under the nose
-  gsave yw 1.5 mul 44 translate
+  gsave yw 1.2 mul 44 translate
   [ -1 1 ] { /sd exch def stache 2 mul sd 0 gt { 1 sub } if dup 0 gt { dup 1 gt { pop 1 } if /q exch def
     gsave sd q mul q scale rh.ink rh.tone [ 3 1 1.6 18 -7 5 38 4 3.2 43 16 .8 ] rh.brush grestore } { pop } ifelse } forall
   grestore
@@ -83,19 +85,18 @@
   grestore
 } bind def
 
-/inkwell.bow {
-  gsave turn 15 mul -5 translate 1 turn abs 0.12 mul sub 1 scale drag -0.4 mul rotate
-  [ [ -1 1 ] { /sd exch def gsave sd 1 scale
-      [ /c 4 5 18 17 38 17 46 4 38 -14 20 -12 /c 4 -5 ] 1 4.6
-        { rh.ink rh.tone [ [6 2 .6 18 7 2 30 8 .5] [6 -2 .6 18 -4 2 28 -6 .5] ] rh.marks } rh.celwith
-      [ /c 2 -4 14 -22 /c 12 -38 /c 22 -32 /c 30 -34 22 -14 ] 1 4 rh.cel grestore } forall ] pop
-  [ -9 0 -6 8 6 8 9 0 6 -8 -6 -8 ] 1 4.6 rh.cel
+/inkwell.bow { % a painter's cravat: striped silk, tied in a hurry and drooping
+  gsave turn 15 mul -4 translate 1 turn abs 0.12 mul sub 1 scale drag -0.4 mul rotate
+  [ [ /c 3 -4 13 -20 8 -44 /c 15 -58 /c 34 -48 26 -24 ] [ /c -3 -4 -12 -16 -14 -34 /c -26 -42 /c -36 -28 -24 -12 ] ] { 0.62 4.4 { inkwell.stripes } rh.celwith } forall
+  [ -1 1 ] { gsave 1 scale
+      [ /c 3 6 16 17 36 13 50 -4 46 -20 26 -20 /c 3 -5 ] 0.62 4.6 { inkwell.stripes rh.ink rh.tone [ [5 2 .6 16 6 2 27 5 .5] [6 -2 .6 17 -6 2 27 -10 .5] ] rh.marks } rh.celwith grestore } forall
+  [ -9 1 -7 9 6 9 10 1 7 -9 -6 -9 ] 0.62 4.6 { inkwell.stripes } rh.celwith
   grestore
 } bind def
+/inkwell.stripes { gsave 0.93 setgray 4.2 setlinewidth newpath -60 11 60 { dup -64 moveto 34 add 26 lineto } for stroke grestore } bind def
 
 /inkwell.glass { % the bottle itself
   inkwell.bottle rh.ink 5 {
-    0.34 setgray [ -68 20 1.2 -71 54 2.6 -65 84 1.2 ] rh.brush
     1 setgray [ [ 68 30 1 71 58 3.4 65 84 1.2 ] [ 57 96 2.8 50 102 1.8 ] [ -15 124 .8 -15 134 2.2 -15 138 1 ] ] rh.marks } rh.celwith
 } bind def
 
@@ -118,15 +119,18 @@
 /inkwell.at { gsave matrix currentmatrix 3 1 roll inkwell.frame transform 3 -1 roll itransform grestore } bind def
 /inkwell.frame { hip aload pop translate lean rotate 1 squash sqrt div squash scale } bind def
 
+/inkwell.armL { handL armL -68 58 inkwell.at /holdL load /overL load inkwell.arm } bind def
+/inkwell.armR { handR armR  68 58 inkwell.at /holdR load /overR load inkwell.arm } bind def
+
 % pose inkwell.draw -     at the current origin, standing on y = 0
 /inkwell.draw {
   40 dict copy begin 60 dict begin
 
   footL legL -24 inkwell.leg
   footR legR 24 inkwell.leg
+  backL { inkwell.armL } if backR { inkwell.armR } if
   gsave inkwell.frame inkwell.hat inkwell.glass gsave tilt 6 mul rotate inkwell.face grestore inkwell.bow grestore
-  handL armL -68 58 inkwell.at /holdL load /overL load inkwell.arm
-  handR armR  68 58 inkwell.at /holdR load /overR load inkwell.arm
+  backL not { inkwell.armL } if backR not { inkwell.armR } if
   end end
 } bind def
 
@@ -142,4 +146,10 @@
       4 copy 1.6 add exch 1.6 add exch rh.ink rh.tone rh.disc pv setgray rh.disc } forall } rh.celwith
   rh.ink rh.tone 24 38 11 8 rh.disc
   [ [ 24 36 6.4 27 48 7.2 34 56 6.4 ] ] 1 4.2 rh.fuse
+} bind def
+/inkwell.board { % the palette alone, for when it leaves his hand
+  [ -58 26 -52 58 -18 78 30 76 62 56 64 30 44 14 24 20 /c 8 26 -8 12 -36 10 ] 0.9 4.6 {
+    [ [ -38 34 9 7 0.12 ] [ -32 54 9 7 0.4 ] [ -10 66 9 7 0.62 ] [ 16 67 9 7 1 ] [ 42 58 9 7 0.25 ] ] { aload pop /pv exch def
+      4 copy 1.6 add exch 1.6 add exch rh.ink rh.tone rh.disc pv setgray rh.disc } forall } rh.celwith
+  rh.ink rh.tone 24 38 11 8 rh.disc
 } bind def

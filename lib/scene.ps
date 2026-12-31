@@ -6,9 +6,24 @@
 
 /rh.hash { 127.1 mul 311.7 add sin 43758.5453 mul dup floor sub } bind def   % n -> 0..1
 
+% pts seed rh.rough pts'     long straight edges get the small wander of a hand without a ruler
+/rh.rough {
+  16 dict begin /sd exch def /p exch def
+  /all true def p 0 3 p length 1 sub { p exch get type /nametype ne { /all false def exit } if } for pop
+  all p length 3 mod 0 eq and {
+    /n p length 3 idiv def
+    [ 0 1 n 1 sub { /i exch def /j i 1 add n mod def
+      /x0 p i 3 mul 1 add get def /y0 p i 3 mul 2 add get def /x1 p j 3 mul 1 add get def /y1 p j 3 mul 2 add get def
+      /d x1 x0 sub dup mul y1 y0 sub dup mul add sqrt def /m d 74 div cvi dup 7 gt { pop 7 } if def
+      /c x0 y0
+      1 1 m { /k exch def /u k m 1 add div def /q sd 19 mul i 7 mul add k add def
+        x0 x1 x0 sub u mul add q rh.hash 0.5 sub 4.2 mul add y0 y1 y0 sub u mul add q 40 add rh.hash 0.5 sub 4.2 mul add } for } for ]
+  } { p } ifelse end
+} bind def
+
 % pts tone seed rh.wash -     one passage of wash: pooled edge, uneven middle
 /rh.wash {
-  24 dict begin /sd exch def /tn exch def rh.asform /fm exch def
+  24 dict begin /sd exch def /tn exch def dup type /arraytype eq { sd rh.rough } if rh.asform /fm exch def
   gsave
     tn setgray newpath fm rh.path gsave fill grestore
     gsave clip pathbbox newpath /y1 exch def /x1 exch def /y0 exch def /x0 exch def
@@ -26,7 +41,14 @@
       % the pooled edge
       0.1 setgray 0.07 setalpha 1 setlinejoin newpath fm rh.path
       [ 9 5 2.4 ] { gsave setlinewidth stroke grestore } forall newpath
+      % dry brush dragged along the passage
+      0 1 h 26 div cvi dup 26 gt { pop 26 } if { /i exch def /q sd 23 mul i 5 mul add def
+        q rh.hash 0.5 gt { 1 } { 0 } ifelse setgray 0.03 setalpha
+        /bx q 1 add rh.hash w mul x0 add def /by q 2 add rh.hash h mul y0 add def /bl q 3 add rh.hash 0.3 mul 0.12 add w mul def
+        [ bx by 0.5 bx bl 0.4 mul add by 2 add q 4 add rh.hash 2.4 mul 1.2 add bx bl add by 1 sub 0.4 ] rh.brush } for
     grestore
+    % the layout drawing shows through at the edge
+    gsave 0.1 setgray 0.5 setalpha 1.5 setlinewidth 1 setlinejoin newpath fm rh.path stroke grestore
   grestore end
 } bind def
 

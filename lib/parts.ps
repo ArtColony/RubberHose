@@ -7,7 +7,8 @@
 % Pieces are drawn at the origin; place, turn and flip them with the usual operators.
 
 /rh.rest << /smile 0.35 /brow 0 /asym 0 /lid 0 /gx 0 /gy 0 /tilt 0 /turn 0
-            /jaw 0 /roundness 0 /blink 0 /tongue 0.5 >> def
+            /jaw 0 /roundness 0 /blink 0 /tongue 0.5
+            /press 0 /bite 0 /lick 0 >> def   % lips shut tight, teeth on lip, tongue out: all 0..1
 
 % <<changes>> base rh.pose pose    a new pose; the base is left alone
 /rh.pose { dup length 40 add dict copy exch { 2 index 3 1 roll put } forall } bind def
@@ -53,6 +54,14 @@
   /d x1 x0 sub dup mul y1 y0 sub dup mul add sqrt def
   /q d lng gt { lng d div sqrt } { 1 } ifelse def /w0 w0 q mul def /w1 w1 q mul def
   rh.ink rh.tone [ x0 y0 w0 mx my w0 w1 add 2 div x1 y1 w1 ] rh.brush end
+} bind def
+% x0 y0 x1 y1 sway w0 w1 rh.eel -     a long reach that snakes: bowed one way, then the other
+/rh.eel {
+  14 dict begin /w1 exch def /w0 exch def /sw exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /dx x1 x0 sub def /dy y1 y0 sub def /d dx dup mul dy dup mul add sqrt 1e-3 add def
+  /nx dy d div sw mul neg def /ny dx d div sw mul def
+  /at { /k exch def /u exch def x0 dx u mul add nx k mul add y0 dy u mul add ny k mul add w0 w1 w0 sub u mul add } def
+  rh.ink rh.tone [ 0 0 at 0.26 0.9 at 0.5 0 at 0.76 -0.9 at 1 0 at ] rh.brush end
 } bind def
 % the same limb in a pale tone with an ink outline:  ... w0 w1 tone weight rh.sleeve
 /rh.sleeve {
@@ -135,7 +144,7 @@
       % a real smile pushes the lower lid up
       smile 0.45 gt { /pu smile 0.45 sub ry mul 0.5 mul def
         skin rh.tone 0 ey neg ry 0.5 mul sub pu add rx 1.35 mul ry 0.5 mul rh.disc
-        rh.ink rh.tone [ rx -0.78 mul ey neg pu add ry 0.1 mul sub 0.4 0 ey neg pu add wt 0.34 mul rx 0.78 mul ey neg pu add ry 0.1 mul sub 0.4 ] rh.brush } if
+        rh.ink rh.tone [ rx side mul 0.1 mul ey neg pu add 0.3 rx side mul 0.62 mul ey neg pu add ry 0.03 mul sub wt 0.4 mul rx side mul 1.05 mul ey neg pu add ry 0.16 mul sub 0.3 ] rh.brush } if
     grestore
   } {
     % shut: happy eyes arch up, tired ones hang
@@ -157,7 +166,7 @@
 % halfWidth weight rh.mouth -     centred on the origin, opened by jaw, narrowed by roundness
 /rh.mouth {
   24 dict begin /wt exch def /mw exch def
-  /hw mw 1 roundness 0.62 mul sub mul 1 smile 0 gt { smile 0.14 mul add } if mul def
+  /hw mw 1 roundness 0.62 mul sub mul 1 press 0.34 mul sub mul 1 smile 0 gt { smile 0.14 mul add } if mul def
   /cl smile asym 0.35 mul sub mw mul 0.42 mul def
   /cr smile asym 0.35 mul add mw mul 0.42 mul def
   /sag smile mw mul -0.2 mul def
@@ -172,11 +181,19 @@
         hw 0.8 mul sag drop 0.2 mul sub hw -0.8 mul sag drop 0.2 mul sub hw neg cl 2 add curveto closepath fill } if
     } rh.celwith
   } {
-    rh.ink rh.tone [ hw neg cl wt 0.45 mul hw -0.5 mul cl 0.24 mul sag 0.76 mul add wt 0.55 mul 0 sag wt 0.62 mul hw 0.5 mul cr 0.24 mul sag 0.76 mul add wt 0.55 mul hw cr wt 0.45 mul ] rh.brush
+    /lw wt 1 press 0.35 mul add mul def
+    rh.ink rh.tone [ hw neg cl lw 0.42 mul hw -0.5 mul cl 0.24 mul sag 0.76 mul add lw 0.55 mul 0 sag lw 0.66 mul hw 0.5 mul cr 0.24 mul sag 0.76 mul add lw 0.55 mul hw cr lw 0.42 mul ] rh.brush
+    press 0.3 gt { [ hw -0.4 mul sag 9 sub 0.4 0 sag 11 sub wt 0.4 mul hw 0.4 mul sag 9 sub 0.4 ] rh.brush } if
   } ifelse
-  % corners caught by the cheeks
+  bite 0.3 gt { [ /c hw -0.5 mul sag 3 add /c hw -0.46 mul sag 9 sub 0 sag 11 sub /c hw 0.46 mul sag 9 sub /c hw 0.5 mul sag 3 add 0 sag 1 add ] 1 wt 0.6 mul {
+      rh.ink rh.tone [ [ 0 sag 1 add 0.7 0 sag 10 sub 0.7 ] ] rh.marks } rh.celwith
+    rh.ink rh.tone [ hw -0.44 mul sag 15 sub 0.4 0 sag 17 sub wt 0.42 mul hw 0.44 mul sag 15 sub 0.4 ] rh.brush } if
+  lick 0.05 gt { /lx hw 0.16 mul def /ly sag drop 0.62 mul sub def
+    [ [ lx ly 9 lx 2 add ly lick 14 mul sub 11 lx 5 add ly lick 25 mul sub 10 ] ] 0.8 wt 0.8 mul rh.fuse
+    rh.ink rh.tone [ lx 0.5 add ly 2 sub 0.4 lx 3 add ly lick 20 mul sub 1.3 ] rh.brush } if
+  % corners caught by the cheeks: short ticks across the ends, never curls
   roundness 0.4 lt smile 0.1 gt and { rh.ink rh.tone
-    [ [ hw neg wt sub cl wt 0.6 mul sub 0.5 hw neg cl wt 0.5 mul add wt 0.45 mul hw neg wt 1.4 mul add cl wt 1.5 mul add 0.5 ]
-      [ hw wt add cr wt 0.6 mul sub 0.5 hw cr wt 0.5 mul add wt 0.45 mul hw wt 1.4 mul sub cr wt 1.5 mul add 0.5 ] ] rh.marks } if
+    [ [ hw neg 3 sub cl 2.6 sub 0.5 hw neg 1 sub cl 1 add wt 0.36 mul hw neg 3 add cl 4 add 0.5 ]
+      [ hw 3 add cr 2.6 sub 0.5 hw 1 add cr 1 add wt 0.36 mul hw 3 sub cr 4 add 0.5 ] ] rh.marks } if
   end
 } bind def

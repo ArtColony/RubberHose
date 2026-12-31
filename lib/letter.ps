@@ -130,6 +130,24 @@
  /colon [240 [ [120 430 70] [120 90 72] ]]
  /space [270 [ ]]
 >> def
+% A show-card brush: thick down, thin across, heavier at the foot, a flick at each end,
+% and no two letters quite on the line. Worked once, here, into the strokes above.
+/rh.nib { % knots seed -> knots'
+  14 dict begin /sd exch def /k exch def /n k length 3 idiv def
+  /hop sd 43 mul sin 13 mul def
+  [ 0 1 n 1 sub { /i exch def
+      /x k i 3 mul get def /y k i 3 mul 1 add get def /w k i 3 mul 2 add get def
+      n 1 eq { x y hop add w } {
+        /a i 1 sub dup 0 lt { pop 0 } if def /b i 1 add dup n 1 sub gt { pop n 1 sub } if def
+        /dx k b 3 mul get k a 3 mul get sub def /dy k b 3 mul 1 add get k a 3 mul 1 add get sub def
+        /v dy abs dx dup mul dy dup mul add sqrt 1 add div def
+        x y hop add
+        w v dup mul 0.66 mul 0.62 add mul  1 350 y sub 350 div 0.13 mul add mul
+        i 0 eq i n 1 sub eq or { 1.14 mul } if } ifelse } for ] end
+} bind def
+rh.ballyhoo { exch 40 string cvs 0 exch { exch 31 mul add 9973 mod } forall /rh.sd exch def
+  dup 1 [ 2 index 1 get { rh.sd rh.nib } forall ] put dup 0 2 index 0 get 26 add put pop } forall
+
 % small capitals for a-z
 (abcdefghijklmnopqrstuvwxyz) { 1 string dup 0 4 -1 roll put dup 0 get 32 sub 1 string dup 0 4 -1 roll put cvn exch cvn exch
   rh.ballyhoo exch get aload pop /rh.q exch def 0.78 mul

@@ -6,16 +6,18 @@
 (cast/inkwell/model.ps) run (gallery/garret.ps) run (gallery/easel.ps) run
 /proud << /turn -.35 /gx -.75 /gy .5 /smile .5 /lid -.75 /brow .35 /asym .4 /stache 1 >> inkwell.rest rh.pose def
 /atwork <<
-  /turn .8 /gx .8 /gy .12 /smile .7 /jaw .3 /brow .5 /asym -.3 /lid .1 /tilt -.4
+  /turn .85 /gx .7 /gy .1 /smile .7 /jaw .3 /brow .5 /asym -.3 /lid .1 /tilt -.4
   /lean -12 /squash 1.06 /drag 14 /hip [2 92]
   /footL [-74 45 -38 1] /legL -.7 /footR [44 22 0 1] /legR -.8
-  /handR [150 178 -8 1 /hold] /armR -1 /holdR { inkwell.brush }
+  /handR [198 176 0 1 /hold] /armR -1 /backR true /holdR { inkwell.brush }
   /handL [-128 104 24 -1 /relax] /armL -1 /overL { inkwell.palette }
   >> inkwell.rest rh.pose def
+/his.at { 284 54 translate 1.26 dup scale } bind def
+/its.at { 738 58 translate 1.5 dup scale } bind def
 /wetpaint.draw {
   garret.set
-  700 66 130 garret.shade 330 60 150 garret.shade
-  gsave 700 74 translate 1.22 dup scale proud easel.draw grestore
-  gsave 318 56 translate 1.34 dup scale atwork inkwell.draw grestore
+  744 48 150 garret.shade 296 56 140 garret.shade
+  gsave its.at proud easel.draw grestore
+  gsave his.at atwork inkwell.draw grestore
 } bind def
 /wetpaint.show where { pop } { wetpaint.draw showpage } ifelse

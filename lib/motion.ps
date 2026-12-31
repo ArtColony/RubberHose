@@ -68,3 +68,13 @@
   6 dict begin /t exch def /ts exch def /ps exch 40 dict copy def
   ts { t exch sub dup 0 ge exch 0.17 lt and { ps /blink 1 put } if } forall ps end
 } bind def
+
+% pose t period depth rh.bounce pose     knees keep time, so a held pose is never a stopped one
+/rh.bounce {
+  8 dict begin /dp exch def /pd exch def /t exch def /ps exch 40 dict copy def
+  /b t pd div 360 mul cos 1 exch sub 2 div dup mul dp mul def      % quick down, long up
+  ps /hip [ ps /hip get aload pop b sub ] put
+  ps /squash ps /squash get 1 b 0.0075 mul sub mul put
+  ps /drag ps /drag get t pd div 360 mul 70 sub sin dp mul 0.5 mul add put
+  ps end
+} bind def

@@ -12,9 +12,9 @@ B 20 scalefont setfont .3 setgray (Model sheet no. 1) 600 1348 rh.cshow
 /P { rh.pose } def /R inkwell.rest def
 % ---- turns
 0.55 setgray 1.4 setlinewidth newpath 60 960 moveto 1140 960 lineto stroke
-190 960 0.98 << /turn -1 /gx -.4 /footL [-26 24 0 -1] /footR [34 20 0 -1] /handR [104 88 -200 -1 /relax] /handL [-92 98 196 1 /relax] >> R P fig (Three-quarter left) 190 928 cap
+190 960 0.98 << /turn -1 /gx -.4 /footL [-26 24 0 -1] /footR [34 20 0 -1] /handR [104 88 -200 -1 /relax] /handL [-92 98 196 1 /relax] /backL true >> R P fig (Three-quarter left) 190 928 cap
 600 960 0.98 R fig (Front) 600 928 cap
-1010 960 0.98 << /turn 1 /gx .4 /footL [-34 20 0 1] /footR [26 24 0 1] /handR [92 98 -196 -1 /relax] /handL [-104 88 200 1 /relax] >> R P fig (Three-quarter right) 1010 928 cap
+1010 960 0.98 << /turn 1 /gx .4 /footL [-34 20 0 1] /footR [26 24 0 1] /handR [92 98 -196 -1 /relax] /handL [-104 88 200 1 /relax] /backR true >> R P fig (Three-quarter right) 1010 928 cap
 % ---- attitudes
 /row { /yy exch def /k 0 def { aload pop /nm exch def /ps exch def /xx 130 k 235 mul add def
   xx yy 0.66 ps fig nm xx yy 30 sub cap /k k 1 add def } forall } def
@@ -26,9 +26,9 @@ B 20 scalefont setfont .3 setgray (Model sheet no. 1) 600 1348 rh.cshow
 % ---- mouths and eyes: the bottle alone
 /face { 4 dict begin /p exch def gsave translate .74 dup scale p begin 60 dict begin gsave inkwell.glass inkwell.face inkwell.bow grestore end end grestore end } def
 /k 0 def
-[ [ << /jaw 0 /smile .1 >> (Rest) ] [ << /jaw 0 /smile -.1 /roundness .35 >> (M B P) ] [ << /jaw .75 /smile .3 >> (AH) ] [ << /jaw .3 /smile .9 >> (EE) ]
-  [ << /jaw .6 /roundness .9 /smile 0 >> (OH) ] [ << /jaw .28 /roundness 1 /smile 0 >> (OO) ] [ << /jaw .14 /smile .2 >> (F V) ] [ << /blink 1 /smile .8 >> (Glee) ] ]
-{ aload pop /nm exch def /ps exch def /xx 92 k 145 mul add def xx 372 ps R P face nm xx 318 cap /k k 1 add def } forall
+[ [ << /jaw 0 /smile .1 >> (Rest) ] [ << /jaw 0 /smile -.05 /press 1 >> (M B P) ] [ << /jaw .85 /smile .3 >> (AH) ] [ << /jaw .34 /smile 1 >> (EE) ]
+  [ << /jaw .6 /roundness .9 /smile 0 >> (OH) ] [ << /jaw .28 /roundness 1 /smile 0 >> (OO) ] [ << /jaw 0 /smile .1 /bite 1 >> (F V) ] [ << /blink 1 /smile .8 >> (Glee) ] ]
+{ aload pop /nm exch def /ps exch def /xx 92 k 145 mul add def xx 392 ps R P face nm xx 318 cap /k k 1 add def } forall
 % ---- gloves
 /k 0 def
 [ /relax /open /splay /point /fist /hold ] { /g exch def /xx 130 k 188 mul add def
