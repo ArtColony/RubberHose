@@ -55,7 +55,7 @@
   hoot.rest cuesfor t2 rh.direct [ .7 4.1 12.6 ] t2 rh.blinks { hoot.draw } 794 1.0 fig
   (Lucky is interrupted every time) 480 54 small } bind def
 /talking { /cornerstill { still_ corner.set end } cachedlayer
-  gsave 128 100 translate corner.lamp grestore gsave 486 92 translate corner.crate -8 106 translate 6 corner.coins grestore
+  gsave 92 100 translate corner.lamp grestore gsave 486 92 translate corner.crate -8 106 translate 6 corner.coins grestore
   gsave 262 86 translate 0 -4 64 rh.bar t2 luckytalk lucky.draw grestore
   gsave 690 86 translate 0 -4 58 rh.bar t2 hoottalk hoot.draw grestore
   Lines { aload pop /w_ exch def /tx exch def /cu exch def /st exch def t2 st ge t2 st cu dup length 1 sub get 0 get add .45 add lt and {

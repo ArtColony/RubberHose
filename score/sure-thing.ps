@@ -1,11 +1,12 @@
 %!PS
 % The music and effects of A SURE THING: "Heads You Lose", an original tune for this film. CC0.
 % The picture's tt is 3.4 seconds later here; a beat is half a second. s, after he goes round, is tt - 31.
+% What the Professor sees (1.75 s) is let in at tt 32.05: everything later is moved along by that much.
 (lib/score.ps) run
-/at { 3.4 add } def
+/late { dup 32.05 ge { 1.75 add } if } def   /at { late 3.4 add } def
 /rh.bar0 3.4 def
 % play a phrase from a second of the picture:  tt /voice gain [...] go
-/go { 4 -1 roll rh.beat div 4 1 roll rh.tune pop } def
+/go { 4 -1 roll late rh.beat div 4 1 roll rh.tune pop } def
 % the Professor's walk: a step every so often, low clarinet and a plucked bass
 /walk { % tt0 n step
   8 dict begin /st exch def /n exch def /t0 exch def
@@ -73,15 +74,17 @@
 28.1 8 .46 walk
 
 % ---- it depends where you stand: round he goes, and stops
-32.15 at /tok .5 [ ] rh.hit 32.45 at /slide .5 [ 500 1500 .3 ] rh.hit 32.75 at /slide .4 [ 1500 420 .7 ] rh.hit
+% over his shoulder: a small thought, and a finger for it
+36.15 /hoot .55 [ 330 .3 ] rh.hit 36.2 /bell .5 [ 1175 ] rh.hit
+32.1 at /creak .4 [ .2 ] rh.hit 32.45 at /slide .5 [ 500 1500 .3 ] rh.hit 32.75 at /slide .4 [ 1500 420 .7 ] rh.hit
 [ 32.5 32.6 32.71 32.83 32.97 33.13 33.3 ] { at /tok .3 [ ] rh.hit } forall
 33.4 at /slide .25 [ 500 900 .3 ] rh.hit
 33.85 at /bell .9 [ 1175 ] rh.hit
 34.75 at /hoot .8 [ 310 .4 ] rh.hit
 35.7 /brass .7 [ (F4) .5 (-) .1 (E4) .5 (-) .1 (Eb4) .5 (-) .1 (D4>C#4) 1.5 ] go
 35.7 /tuba .7 [ (Bb2) .5 (-) .1 (A2) .5 (-) .1 (G#2) .5 (-) .1 (G2) 1.3 ] go
-37.2 at /pop .7 [ 380 ] rh.hit [ 37.8 37.86 37.93 38.0 38.08 38.16 ] { at /xylo .3 [ 2637 ] rh.hit } forall
-37.95 7 .43 walk
+37.2 at /pop .7 [ 380 ] rh.hit [ 37.85 37.91 37.97 38.03 38.09 38.15 38.21 38.27 ] { at /xylo .3 [ 2637 ] rh.hit } forall
+[ 38.3 38.36 38.42 38.48 38.54 ] { at /xylo .2 [ 3136 ] rh.hit } forall 38.65 5 .43 walk
 38.75 at /slide .5 [ 700 1500 .42 ] rh.hit 39.18 at /slide .5 [ 1500 700 .42 ] rh.hit 39.6 at /tok .7 [ ] rh.hit 39.6 at /bell .4 [ 2093 ] rh.hit
 40.55 /muted .7 [ (A4>C5) .4 (Bb4) .33 (D5) .5 ] go
 40.95 [ (Bb4) (D5) (C5) (F5) ] talk

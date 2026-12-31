@@ -1,0 +1,21 @@
+%!PS
+% The masthead: the name and the original cast on a small stage. 1600 x 800. Our own characters only.
+<< /PageSize [1600 800] >> setpagedevice
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/letter.ps) run (lib/bijou.ps) run (lib/motion.ps) run (lib/acting.ps) run
+(cast/inkwell/model.ps) run (cast/lucky/model.ps) run (cast/hoot/model.ps) run
+[ /c -20 -20 /c -20 820 /c 1620 820 /c 1620 -20 ] .24 61 rh.wash
+% curtains, gathered at each side
+[ [0 1] [1600 -1] ] { aload pop gsave exch 0 translate 1 scale
+  0 1 4 { /i exch def [ i 46 mul 30 sub 830 i 46 mul 34 add 830 i 40 mul 40 add 420 i 26 mul 30 add 60 i 26 mul 24 sub 60 i 40 mul 24 sub 420 ] true rh.form i 2 mod 0 eq { .5 } { .38 } ifelse 3.4 rh.cel } for
+  [ -20 330 140 316 156 340 140 362 -20 352 ] true rh.form .82 4 rh.cel grestore } forall
+% boards, and the light on them
+[ /c -20 -20 /c -20 176 /c 1620 176 /c 1620 -20 ] .5 63 rh.wash
+0 1 8 { /i exch def [ i 200 mul 176 .5 i 4 sub 60 mul i 200 mul add 80 1.2 i 4 sub 130 mul i 200 mul add -10 1.4 ] .2 .5 rh.pencil } for
+800 330 80 800 300 620 1 .3 rh.glow
+gsave 1 setgray .14 setalpha 800 100 640 64 rh.disc 800 100 520 48 rh.disc grestore
+/Ballyhoo rh.font 9 rh.inflate 30 .05 rh.outline 60 -72 .05 rh.block .9 rh.lilt 226 scalefont setfont 1 setgray (RUBBERHOSE) 800 562 rh.cshow
+/at { /k_ exch def /x_ exch def gsave x_ 96 translate k_ dup scale 0 -4 64 rh.bar } bind def
+420 1.14 at << /turn .3 /gx .5 /smile .9 >> inkwell.rest rh.pose 1.05 /greet rh.mood inkwell.draw grestore
+800 1.16 at << /turn .4 >> lucky.rest rh.pose << /grin 1 /brow .6 /lean -5 /handL [-100 176 26 1 /open] /armL 1 /handR [98 100 -90 1 /hold] /holdR { lucky.cane } /armR .7 >> exch rh.pose lucky.draw grestore
+1180 1.14 at << /turn -.6 /gx -.7 /lid -.3 /brow .3 /smile .4 /handR [70 176 -8 -1 /point] /armR -1 /handL [-66 100 6 1 /hold] /armL .6 /holdL { handL 3 get hoot.book } >> hoot.rest rh.pose hoot.draw grestore
+showpage

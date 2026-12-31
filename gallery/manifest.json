@@ -1,0 +1,35 @@
+{
+ "sections": [
+  ["pictures", "Pictures", "Drawn on twos, with music made by the same repository. Nothing plays until you ask it to."],
+  ["cast", "The cast", "Three originals you may use for anything, and two old hands to study."],
+  ["workshop", "The workshop", "What the pictures are made with."]
+ ],
+ "items": [
+  {"id": "sure-thing", "section": "pictures", "title": "A Sure Thing", "video": true, "poster": 39.17, "source": "gallery/sure-thing-film.ps", "score": "score/sure-thing.ps",
+   "alt": "An owl touches the single spot on the face of a die in a straw hat, and a large 1 pops up", "text": "Lucky bets the Professor he cannot name the side that faces him. The Professor names it. 57 seconds."},
+  {"id": "wet-paint", "section": "pictures", "title": "Wet Paint", "video": true, "poster": 12.85, "source": "gallery/wet-paint-film.ps", "score": "score/wet-paint.ps",
+   "alt": "An ink bottle in a beret leaps in the air beside his easel", "text": "Inkwell paints a modest likeness of himself, and it has opinions. 22 seconds."},
+  {"id": "den", "section": "pictures", "title": "A Night at the Den", "video": true, "poster": 27, "source": "gallery/den-film.ps", "score": "score/den.ps",
+   "alt": "Lucky and Professor Hoot in portrait frames beside a colour backgammon board", "text": "Lucky and Hoot play backgammon in GamingDen, an ArtColony program with its own room, rules and board. The voices are synthetic. 50 seconds."},
+  {"id": "type-reel", "section": "pictures", "title": "Letters That Move", "video": true, "poster": 25, "source": "gallery/type-reel-film.ps", "score": "score/type-reel.ps",
+   "alt": "The letters of SO LONG jump and wave on their own legs", "text": "Two typefaces, what can be done to them, and some letters with legs. 30 seconds."},
+  {"id": "motion-lab", "section": "pictures", "title": "Motion Laboratory", "video": true, "poster": 28.3, "source": "gallery/motion-lab-film.ps", "score": "score/motion-lab.ps",
+   "alt": "Three characters are surprised in three different ways", "text": "Walks that do not slide, the take, contact, reach, fifteen moods, and two characters in conversation. 50 seconds."},
+  {"id": "lucky", "section": "cast", "title": "Lucky", "image": "lucky-sheet.png", "source": "cast/lucky/model.ps", "voice": "fixtures/den/00.wav",
+   "alt": "Model sheet of Lucky, a die in a straw boater and spats", "text": "A die who runs the game on the corner. His face is the side with one spot, and the spot is his nose. He plays everything to the back row."},
+  {"id": "hoot", "section": "cast", "title": "Professor Hoot", "image": "hoot-sheet.png", "source": "cast/hoot/model.ps", "voice": "fixtures/den/01.wav",
+   "alt": "Model sheet of Professor Hoot, a black and white owl", "text": "A scholar of nearly everything. His spectacles are lost, and are on his head. He moves late and little, and from the neck."},
+  {"id": "inkwell", "section": "cast", "title": "Inkwell", "image": "inkwell-sheet.png", "source": "cast/inkwell/model.ps",
+   "alt": "Model sheet of Inkwell, an ink bottle with a beret, a quill and a striped bow", "text": "A bottle of drawing ink who paints, chiefly himself. He darts at an idea, and the feather comes after."},
+  {"id": "classics", "section": "cast", "title": "Felix and Bimbo", "image": "classics.png", "source": "gallery/classics.ps",
+   "alt": "Studies of Felix the Cat and Bimbo", "text": "Studies drawn new from films in the public domain in the United States: Felix as of 1928, Bimbo as of 1930. They are not ours to give away, other countries differ, and no owner of the names is connected with this. Read the rights notes before you use them."},
+  {"id": "motion-strips", "section": "workshop", "title": "Key drawings", "image": "motion-strips.png", "source": "gallery/motion-strips.ps",
+   "alt": "Strips of key drawings: a strut, a take, a long reach and a grip on a lamp post", "text": "A strut, a take, a reach and a grip, with the time under each drawing."},
+  {"id": "lettering", "section": "workshop", "title": "The type foundry", "image": "lettering.png", "source": "gallery/lettering.ps",
+   "alt": "Specimen of two typefaces, their variations, a cinema marquee and living letters", "text": "Ballyhoo and Bijou. A functor takes a font and gives back another one, so outline, block, lilt and warp go on in any order."},
+  {"id": "brushes", "section": "workshop", "title": "The paint box", "image": "brushes.png", "source": "gallery/brushes.ps",
+   "alt": "Samples of ink lines, pencil, washes and dry brush", "text": "Ink that swells and tapers, soft pencil, grey wash and dry brush."},
+  {"id": "film-lab", "section": "workshop", "title": "The film laboratory", "image": "film-lab.png", "source": "gallery/film-lab.ps",
+   "alt": "One drawing as a clean cel and in several states of print wear", "text": "One clean cel, and what ninety years of projectors would have done to it."}
+ ]
+}

@@ -13,6 +13,20 @@
 % half shut at rest. Hands are /relax /open /splay /point /fist /hold, as gloves are.
 % {hoot.head} rh.perform draws the head alone. {handL 3 get hoot.book} is a thing to hold.
 /hoot.rest << rh.stand { } forall
+  /moods <<       % he moves late and little, and from the neck
+    /surprise { /q_ t .22 sub dup 0 lt { pop 0 } if -3 mul 2.718 exch exp def /on_ t .22 lt { 0 } { 1 } ifelse def   % it takes a moment to arrive
+      1 24 .8 0 on_ 0 eq { /relax } { /splay } ifelse H  -1 24 .8 0 on_ 0 eq { /relax } { /splay } ifelse H
+      on_ q_ .35 mul .65 add mul /crane S on_ /tufts S on_ q_ mul /ruffle S on_ .9 mul -.2 add /lid S on_ .8 mul /brow S on_ .3 mul /jaw S on_ .9 mul /roundness S 0 /smile S on_ q_ mul 26 mul /hatup S }
+    /celebrate { 1 -20 .62 0 /fist H  -1 -20 .62 0 /fist H   % both feet on the ground, and his head goes round for joy
+      /u_ t 2.4 div dup floor sub def u_ .55 lt { u_ .55 div dup dup mul exch 2 mul 3 exch sub mul 360 mul } { 0 } ifelse /swivel S
+      .7 /smile S .3 /brow S -.3 /lid S 1.5 W 0 mul .5 add /tufts S 0 1.5 W abs 6 mul B .25 /crane S }
+    /laugh { /h_ 5 W def  1 /chin 0 /relax K  -1 10 .8 0 /relax H   % into his wing
+      .9 /blink S .8 /smile S .1 /jaw S .4 /brow S h_ .12 mul .3 sub /crane S 5 /lean S 0 h_ 2.6 mul B .25 h_ .1 mul add /ruffle S }
+    /sadness { 1 4 .9 0 /relax H  -1 4 .9 0 /relax H  -1 /crane S -1 /tufts S -.5 /smile S .6 /brow S -.62 /lid S -.7 /gy S 8 /lean S 0 -5 .25 W mul B }
+    /frustration { 1 -26 .62 0 /fist H  -1 -26 .62 0 /fist H   % he turns his back on it, without troubling his feet
+      /u_ t .5 div dup 1 gt { pop 1 } if dup dup mul exch 2 mul 3 exch sub mul def u_ -176 mul /swivel S -.8 /brow S -.6 /lid S -.4 /smile S .15 /crane S 3 W abs .18 mul /ruffle S }
+    /greet { 1 118 1.1 W 8 mul add .74 0 /open H  -1 30 .6 0 /relax H   % a small bow, and he means it
+      .45 /smile S .25 /brow S -.35 /lid S 9 1.1 W 3 mul add /lean S .3 /tilt S -.3 /gy S } >>
   /hip [0 74] /smile 0.3 /lid -0.42 /gy -.12 /iris .9
   /handL [-68 94 164 1 /relax] /handR [34 108 62 -1 /relax] /armL -.5 /armR .8
   /footL [-26 20 0 -1] /footR [26 20 0 1] /legL .15 /legR -.15
@@ -137,7 +151,9 @@
   [ -1 1 ] { /es exch def /ea es 17 mul aim add def ea cos .12 gt {
     gsave ea sin 80 mul 11 translate 24 ea cos .3 mul .7 add mul ea cos sqrt mul 32 es hoot.grey .2 add 4 rh.eye grestore } if } forall
   specs .5 gt aim cos .05 gt and { hoot.lenses } if
-  aim cos -.15 gt { gsave aim sin 84 mul -24 jx .45 mul add translate hoot.bill grestore } if
+  aim cos -.15 gt { gsave aim sin 84 mul -24 jx .45 mul add translate
+    press .35 gt { aim sin 6 mul -14 translate 0 press 6 mul translate   % M, B and P: the lower half comes up and shuts
+      [ -17 7 -14 -5 0 -13 14 -5 17 7 0 0 ] true rh.form .5 3.6 rh.cel aim sin -6 mul 14 press 6 mul sub translate } if hoot.bill grestore } if
   -1 true hoot.tuft 1 true hoot.tuft
   specs .5 le aim cos .05 gt and { hoot.lenses } if
 } bind def

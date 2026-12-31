@@ -8,7 +8,7 @@ lettering and key-pose acting. It runs on [PSCat](https://github.com/PSCatLabs/p
 **Work in progress.** Three original characters: Inkwell, a bottle of drawing ink who paints; Lucky, a die
 who runs the game on the corner; and Professor Hoot, an owl who has read about it. Two classic ones, drawn
 new from public domain films: Felix the Cat (1928) and Bimbo (1930). Two shorts with their own music:
-*Wet Paint* (22 s) and *A Sure Thing* (54 s), a fifty-second reel of walks, takes, fifteen moods
+*Wet Paint* (22 s) and *A Sure Thing* (57 s), a type reel, a fifty-second reel of walks, takes, fifteen moods
 and two characters talking, and *A Night at the Den*, in which Lucky and Hoot play backgammon in
 [GamingDen](https://github.com/ArtColony/GamingDen).
 
@@ -17,6 +17,7 @@ and two characters talking, and *A Night at the Den*, in which Lucky and Hoot pl
 ```sh
 scripts/bootstrap.sh     # pinned pscat 0.8.0 and psanim 0.4.0, checksummed, into .tools/
 scripts/render.sh        # every piece into build/
+python3 scripts/site.py  # the gallery page, from those, into build/site/
 scripts/studio.sh        # talk to them: a window with a microphone and voices (Apple Silicon)
 ```
 

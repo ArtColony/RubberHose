@@ -25,7 +25,7 @@
 /leanpost { % u -> pose, at x 0; the post is at -96
   6 dict begin /u exch def /w u .42 mul 360 mul def /s w sin def
   << /hip [ s 34 mul 86 w 2 mul cos 7 mul sub ] /lean s -13 mul /turn s .7 mul /tilt s -.4 mul /gx s neg /smile .8 /jaw w cos .3 mul dup 0 lt { pop 0 } if
-     /handL [ -88 188 24 1 /fist ] /armL .8 /handR [ s 60 mul 96 add w 1.0 mul cos 26 mul 120 add -120 s 40 mul add -1 /open ] /armR .7
+     /handL [ -90 112 26 1 /fist ] /armL .7 /handR [ s 60 mul 96 add w 1.0 mul cos 26 mul 120 add -120 s 40 mul add -1 /open ] /armR .7
      /footL [ -24 22 0 -1 ] /footR [ 24 s 0 gt { s 20 mul add } if 22 s 0 gt { s 34 mul add } if s 0 gt { s 26 mul } { 0 } ifelse 1 ] >> bimbo.rest A end } bind def
 % ---- reach: a hose has a length, and does not mind being asked for more
 /star [ 84 452 ] def
@@ -56,13 +56,15 @@
 /mouths { % who -> all his cues on the scene's clock
   2 dict begin /w exch def [ Lines { dup 3 get w eq { dup 1 get exch 0 get later aload pop } { pop } ifelse } forall ] end } bind def
 /luckytalk { % u -> pose
-  2 dict begin /u exch def << /turn .6 /gx .7 /smile .8 >> lucky.rest A
+  2 dict begin /u exch def << /turn .85 /gx .9 /smile .8 >> lucky.rest A
   [ [.35 /speak] [2.2 /listen] [3.7 /surprise .2] [4.3 /confusion] [4.85 /speak] [6.2 /listen] [7.6 /sadness .5] [8.8 /confusion] ] u rh.direct
-  << /gx u 8.7 gt { 0 } { .7 } ifelse /gy u 8.7 gt { 0 } { .2 } ifelse /turn u 8.7 gt { .1 } { .6 } ifelse >> exch A
+  << /gx u 8.7 gt { 0 } { u 1.1 gt u 1.7 lt and u 5.7 gt u 6.1 lt and or { -.5 } { .9 } ifelse } ifelse   % he looks at the man he is robbing, and away to think of the next line
+     /gy u 8.7 gt { 0 } { .1 } ifelse /turn u 8.7 gt { .1 } { u 1.1 gt u 1.7 lt and { .4 } { .9 } ifelse } ifelse >> exch A
   u .6 5 rh.bounce /lucky mouths u rh.lips [ 2.0 4.4 6.6 8.3 10.2 ] u rh.blinks end } bind def
 /hoottalk {
   2 dict begin /u exch def << /turn -.6 /gx -.7 >> hoot.rest A
   [ [.3 /listen] [1.5 /think .4] [2.1 /disagree] [3.4 /speak] [5.0 /listen] [5.9 /think] [7.0 /speak] [8.2 /smile .5] ] u rh.direct
+  << /turn -.9 /gx u 1.6 gt u 2.3 lt and { .3 } { -.8 } ifelse u 5.9 gt u 7.0 lt and { pop .5 } if >> exch A
   u .9 3 rh.bounce /hoot mouths u rh.lips
   << u 6.2 gt u 7.2 lt and { /swivel u 6.2 sub 1.0 div dup dup mul exch 2 mul 3 exch sub mul -360 mul } if >> exch A
   [ 1.4 4.7 8.6 10.0 ] u rh.blinks end } bind def

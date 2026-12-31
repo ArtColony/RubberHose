@@ -8,11 +8,25 @@
 %   /tumble deg     the cube alone rolls forward this far: 90 is a quarter roll, 360 a whole one
 %   /spin deg       the cube alone spins on its upright axis, beyond /turn
 %   /grin 0..1      teeth clenched in a wide smile; takes over from the mouth above 0.3
+%   /plain 0..1     the face goes in and leaves the plain side of a die: one pip, dead centre
 %   /limbs false    arms and legs tucked in, as when he rolls
 %   /hatup h  /hat false     the boater lifts, or has gone (it is /lucky.boater, to draw elsewhere)
 
 /lucky.rest << rh.stand { } forall
-  /turn 0.4 /gx 0.2 /smile 0.7 /brow 0.15 /asym 0.35 /grin 0 /tumble 0 /spin 0 /hat true /limbs true
+  /turn 0.4 /gx 0.2 /smile 0.7 /brow 0.15 /asym 0.35 /grin 0 /plain 0 /tumble 0 /spin 0 /hat true /limbs true
+    /moods <<       % he plays everything to the back row
+    /surprise { /q_ t -5 mul 2.718 exch exp def  1 150 .98 q_ 14 mul /splay H  -1 150 .98 q_ 14 mul /splay H
+      1 /brow S 1 /lid S -.1 /smile S .9 /jaw S .9 /roundness S t 1500 mul sin q_ mul 26 mul /spin S 40 q_ 30 mul add /hatup S 1.14 /squash S 0 14 q_ 30 mul add B q_ 34 mul J }
+    /celebrate { /u_ t 1.3 mul dup floor sub def /h_ u_ .3 lt { 0 } { u_ .3 sub .7 div dup 1 exch sub mul 4 mul } ifelse def
+      1 158 h_ 14 mul add 1 0 /splay H  -1 158 h_ 14 mul add 1 0 /splay H  1 /grin S .8 /brow S
+      u_ .3 lt { 0 } { u_ .3 sub .7 div 360 mul } ifelse /spin S   % right round, once a jump
+      0 h_ 62 mul u_ .3 lt { u_ .3 div 180 mul sin -22 mul add } if B h_ 54 mul J h_ 26 mul /hatup S 1 h_ .1 mul add /squash S }
+    /laugh { /h_ 4.2 W def  1 14 .72 h_ abs 14 mul /open H  -1 62 .5 0 /fist H   % slaps his own side
+      1 /smile S .9 /jaw S 1 /blink S .7 /brow S 13 h_ 3 mul add /lean S -9 /tumble S 0 h_ 6 mul B h_ abs 9 mul /hatup S }
+    /sadness { false /hat S  1 -36 .8 0 /hold H  -1 -36 .8 0 /hold H { gsave 14 40 translate 180 rotate lucky.boater grestore } /holdR S   % bareheaded, hat in both hands, for the gallery
+      -.9 /smile S .7 /brow S -.5 /lid S .9 /gy S 9 .4 W 3 mul add /lean S 0 -6 .4 W 3 mul add B .94 /squash S }
+    /frustration { /h_ 2.4 W def  1 150 .8 h_ 20 mul /fist H  -1 150 .8 h_ -20 mul /fist H
+      -1 /brow S -.4 /lid S -.8 /smile S .7 /jaw S 0 h_ abs 16 mul B h_ 7 mul /lean S h_ abs 18 mul /hatup S 1 h_ abs .1 mul add .06 sub /squash S } >>
   /hip [0 104] /lean -5 /shoulder [56 50 104] /head [66 64 14]
   /handL [-112 112 188 1 /relax] /handR [116 118 -170 -1 /relax]
   /footL [-34 21 0 -1] /footR [32 21 0 1] /legL 0.5 /legR -0.5 >> def
@@ -90,6 +104,8 @@
 } bind def
 
 /lucky.face {   % in the plane of the front side, +-56
+  plain .5 gt { rh.ink rh.tone 0 0 19 19 rh.disc } { lucky.mug } ifelse } bind def
+/lucky.mug {
   [ -1 1 ] { /sd exch def gsave sd 19.5 mul turn 3 mul add 13 translate 19 31 sd 1 4.6 rh.eye grestore } forall
   [ -1 1 ] { /sd exch def gsave sd 25 mul turn 3 mul add 48 translate 15 sd 5 rh.brow grestore } forall
   gsave turn 4 mul -31 translate grin 0.3 gt { lucky.teeth } { 36 4.6 rh.mouth } ifelse grestore

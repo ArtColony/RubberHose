@@ -33,9 +33,10 @@
   % the face is psavatar's to move, and so is the mouth
   p /press 0 put p /lick 0 put
   [ /smile /brow /asym /lid /gx /gy /tilt /jaw /roundness /blink ] { p exch dup g put } forall
-  p /turn /view g .5 gt { .78 /turn g .22 mul add } { rest /turn get .4 mul /turn g .7 mul add } ifelse put
+  p /turn /view g .5 gt { .78 /turn g .22 mul add } { rest /turn get .4 mul /turn g .7 mul add /gx g .4 mul add } ifelse put   % the head goes with the eyes
   % talking hands: each open vowel throws them out a little and lifts the body
   % and the hand on the side he is looking to does most of it. A hand near his face goes outwards, not up
+  p /swivel known { p /swivel p /swivel get dup 40 gt { pop 40 } if dup -40 lt { pop -40 } if put } if   % whoever is being spoken to keeps his face to us
   /j /jaw g def
   [ [ /handL -1 ] [ /handR 1 ] ] { aload pop /s_ exch def /h_ exch def
     /k_ j .35 /gx g s_ mul -.25 .3 hose.up .65 mul add mul def /a_ p h_ get def /near_ a_ 0 get s_ mul 70 lt def

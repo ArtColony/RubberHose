@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RubberHose: cartoons in PostScript</title>
+  <meta name="description" content="Characters, films, typefaces and brushes in the manner of 1930s cartoons, all drawn by PostScript programs you can read and change.">
+  <meta property="og:image" content="https://artcolony.github.io/RubberHose/masthead.png">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header>
+  <h1><img src="masthead.png" width="1600" height="800" alt="RubberHose. An ink bottle in a beret, a die in a straw hat and an owl with a book stand on a small stage"></h1>
+</header>
+<main>
+  <div class="intro">
+    <p class="lead">Cartoons in the manner of 1930, drawn entirely by PostScript programs.</p>
+    <p>No picture here was drawn by hand or made by an image generator. Each one is a short program you can read, run and change: boneless limbs, pie-cut eyes, gloves, grey wash streets, and the music too.</p>
+    <nav aria-label="Sections">$directory<a href="https://github.com/ArtColony/RubberHose">Source and guides</a></nav>
+  </div>
+$sections
+  <section id="make" class="make">
+    <h2>$make</h2>
+    <div class="steps">
+      <p><b>Draw one.</b> This is Lucky, being surprised:</p>
+      <pre tabindex="0"><code>(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run
+(lib/motion.ps) run (lib/acting.ps) run
+(cast/lucky/model.ps) run
+300 200 translate
+lucky.rest 0.5 /surprise rh.mood lucky.draw showpage</code></pre>
+      <p><a href="$blob/docs/tutorial.md">The tutorial</a> makes a new character, gives it a voice and puts it in a picture. <a href="$blob/skills/README.md">Six guides</a> cover the rest, for a person or an agent. To talk to the cast aloud, run <code>scripts/studio.sh</code> on an Apple Silicon Mac.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Original characters, artwork, lettering and music: CC0. Code: MIT or Apache-2.0. <a href="$blob/docs/rights.md">Rights notes</a>, including Felix and Bimbo.</p>
+  <p><a href="https://github.com/ArtColony">ArtColony</a>. See also <a href="https://artcolony.github.io/vectrex/">Vectrex</a>. Rendered with PSCat 0.8.0 and psanim 0.4.0.</p>
+</footer>
+</body>
+</html>

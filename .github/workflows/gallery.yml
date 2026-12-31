@@ -1,0 +1,80 @@
+name: Gallery
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "reviews/**", "*.md", "LICENSE*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: python3 -m pip install --break-system-packages numpy==2.3.5
+      - run: scripts/bootstrap.sh
+      - run: python3 scripts/den.py setup
+      - run: tests/run.sh
+  render:
+    strategy:
+      matrix:
+        films: ["den wet-paint", "sure-thing type-reel", "motion-lab"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --break-system-packages numpy==2.3.5
+          scripts/bootstrap.sh
+      - run: scripts/render.sh
+        env:
+          FILMS: ${{ matrix.films }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: renders-${{ strategy.job-index }}
+          retention-days: 1
+          compression-level: 0
+          path: |
+            build/*.png
+            build/*.mp4
+  site:
+    needs: [test, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: renders-*
+          merge-multiple: true
+          path: build
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          scripts/bootstrap.sh
+          python3 scripts/site.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/site
+  # Goes live only once the owner has turned Pages on and set the repository variable PAGES to "on".
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.PAGES == 'on'
+    needs: site
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: publish

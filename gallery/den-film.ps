@@ -16,6 +16,8 @@ FmSync
 /DnAt << DenLines { dup 0 get exch } forall >> def
 % how each line is played, and how the other takes it
 /DnPlay << /greet-new /greet /own-good-roll /boast /thinking /ponder /idle /chuckle /hit /triumph /got-hit /wince >> def
+% they sit one above the other, so they look along that line; the board is off to the left
+/DnFace << /lucky [1050 616] /hoot [942 386] >> def   /DnTable [420 400] def
 /DnBack << /greet-new /greet /hit /wince /got-hit /chuckle >> def
 /DnSay { % line
   8 dict begin aload pop /mouth exch def pop /ms exch def /ix exch def /what exch def /who exch def pop
@@ -25,20 +27,25 @@ FmSync
   /state /listening 1 10 /cue other send  /state /speaking 1 6 /cue act send
   pers /performances get what /thinking eq { /ponder } { DnPlay what get } ifelse known { DnPlay what get /perform act send } if
   DnBack what known { DnBack what get /perform other send } if
+  % he starts on the other fellow, looks to the board while he finds the end of it; the listener watches him
+  DnFace who /lucky eq { /hoot } { /lucky } ifelse get aload pop /look-at act send  DnFace who get aload pop /look-at other send
+  /DnTurn << DnTurn { } forall  DnN /n get ms 1000 div 18 mul cvi add act >> store
   << /text text /duration ms /visemes mouth >> /speak act send
   /DnQuiet << DnQuiet { } forall  DnN /n get ms 1000 div 30 mul cvi add 8 add [ act other ] >> store
   end } def
+/DnTurn << >> def
 /DnQuiet << >> def
 /DnN << /n 0 >> def
 << /Size [1280 800] /Duration 50.5 /FPS 30 /StepRate 30 /Background [.07 .05 .05] /TypeFloor 7 >> animation
-/DnQuiet << >> def /DnN << /n 0 >> def
+/DnTurn << >> def /DnQuiet << >> def /DnN << /n 0 >> def
 /step {
   DnN /n DnN /n get 1 add put  /DnT DnN /n get def
   /advance FmDen /screen get send
   1 /tick FmA send 1 /tick FmB send
   DnT 290 gt { FmPump } if                                               % they greet each other first
   DnAt DnT known { DnAt DnT get DnSay } if
-  DnQuiet DnT known { DnQuiet DnT get { /state /idle 1 12 /cue 6 -1 roll send } forall } if
+  DnTurn DnT known { DnTable aload pop /look-at DnTurn DnT get send } if
+  DnQuiet DnT known { DnQuiet DnT get { /act_ exch def /state /idle 1 12 /cue act_ send DnTable aload pop /look-at act_ send } forall } if
 } def
 /scene {
   /denroom { gsave FmDen /room get /draw get exec grestore } cachedlayer      % painted once, as GamingDen does

@@ -6,6 +6,7 @@
 % Shapes: rest MBP AA EE O OO FV L mid. The mouth starts toward each shape a little before its sound
 % and passes through it, so quick syllables blur together as they do in speech; but lips
 % always close for M, B and P. What the face was feeling shows through: a smile stays a smile.
+% The rest of the face leans on the same syllables: brows go up with an open mouth, lids dip as lips close.
 % scripts/cues.py makes cues from a psavatar performance.
 
 /rh.shapes << % jaw roundness width press bite lick;  width is added to the smile
@@ -23,6 +24,8 @@
       /v [ 0 1 5 { /k exch def a k get b k get a k get sub u mul add } for ] def } if } if
   /jw v 0 get def
   ps /jaw jw put ps /roundness v 1 get put ps /press v 3 get put ps /bite v 4 get put ps /lick v 5 get put
+  ps /brow known { ps /brow ps /brow get jw .3 mul add dup 1 gt { pop 1 } if put } if
+  ps /lid known { ps /lid ps /lid get v 3 get .22 mul sub jw .12 mul add put } if
   ps /smile ps /smile get v 2 get add dup 1 gt { pop 1 } if dup -1 lt { pop -1 } if put
   ps end
 } bind def

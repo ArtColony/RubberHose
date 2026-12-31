@@ -63,6 +63,12 @@ Cast { aload pop /dr exch def /Q exch def
 /direct { inkwell.rest [ [0 /greet] [1 /sadness .4] [1.15 /celebrate .3] ] 3 -1 roll rh.direct } def
 % no jump anywhere, cut in on or not: a hand never moves more than 40 in a hundredth of a second
 0 .01 1.8 { /t exch def t direct /handR get 1 get t .01 add direct /handR get 1 get sub abs 40 gt { (FAIL a jump at ) print t = /fails fails 1 add def } if } for
+% nor in any mood of anybody's, once he is in it: neither hand, nor foot, nor hip
+/far { 2 copy 0 get exch 0 get sub abs 3 1 roll 1 get exch 1 get sub abs add } def   % [x y ..] [x y ..] -> distance
+Cast { 0 get /Q exch def rh.moods { pop /m exch def /was Q .3 m rh.mood def
+  .31 .01 2.4 { /t exch def /is Q t m rh.mood def
+    [ /handL /handR /footL /footR /hip ] { /k exch def was k get is k get far 40 gt { (FAIL a jump: ) print m 20 string cvs print ( ) print k 20 string cvs print ( ) print t = /fails fails 1 add def } if } forall
+    /was is def } for } forall } forall
 /C [ [0 /rest] [.1 /MBP] [.2 /AA] [.3 /EE] [.4 /O] [.5 /OO] [.6 /FV] [.7 /L] [.8 /mid] [.9 /rest] ] def
 [ -1 0 .1 .15 .25 .35 .45 .55 .65 .75 .85 2 ] { /t exch def (lips) 0 { R C t rh.lips inkwell.draw } expect } forall
 R C .11 rh.lips dup /jaw get exch /press get 1 ne exch 0 ne or { (FAIL lips open on MBP) = /fails fails 1 add def } if
