@@ -1,0 +1,72 @@
+%!PS
+% The music and effects of WET PAINT: "Still Life in F", an original tune for this film. CC0.
+% Times named tt in the film are 3.2 seconds later here; a beat is half a second, like his knees.
+(lib/score.ps) run
+/rh.bar0 3.2 def
+/at { 3.2 add } def                      % picture time to film time
+
+% ---- the card: a fanfare, two beats to spare
+-6 /trumpet .7 [ (C5) .33 (C5) .33 (C5) .34 (F5) 1 (D5) .67 (C5) .33 (A4) 1 (C5) .67 (E5) .33 (G5) .67 (Bb5) .33 ] rh.tune pop
+-6 /clarinet .45 [ (A4) .33 (A4) .33 (A4) .34 (C5) 1 (Bb4) .67 (A4) .33 (F4) 1 (G4) .67 (Bb4) .33 (E5) .67 (G5) .33 ] rh.tune pop
+-6 /tuba .8 [ (F2) .7 (-) .3 (A2) .7 (-) .3 (Bb2) .7 (-) .3 (D3) .7 (-) .3 (C3) .7 (-) .3 (C2) .7 (-) .3 ] rh.tune pop
+-6 /banjo .5 [ (-) .5 (F4 A4 C5) .5 (-) .5 (F4 A4 C5) .5 (-) .5 (F4 Bb4 D5) .5 (-) .5 (F4 Bb4 D5) .5 (-) .5 (E4 G4 Bb4) .5 (E4 G4 Bb4) .5 (E4 G4 C5) .5 ] rh.tune pop
+0 1 8 { dup .055 mul .28 add /pop .22 [ 5 -1 roll 40 mul 420 add ] rh.hit } for      % letters landing
+.8 /zip .35 [ .3 ] rh.hit
+
+% ---- he paints, delighted with himself
+0 1 [ (F2) (C2) (F4 A4 C5) ] rh.stride
+0 /clarinet .75 [ (A4) .67 (C5) .33 (F5) .67 (C5) .33 (D5) .67 (F5) .33 (E5>F5) .67 (C5) .33 ] rh.tune
+/clarinet .7 [ (A5) 1.6 (G5) .4 ] rh.tune pop                                          % admires it
+4 /tuba .8 [ (D2) .7 (-) .3 (F#2) .7 (-) .3 (G2) .5 (C3) .5 ] rh.tune pop
+4 /banjo .5 [ (-) .5 (F#4 A4 C5) .5 (-) .5 (F#4 A4 C5) .5 (F4 G4 B4) .5 (E4 Bb4 C5) .5 ] rh.tune pop
+[ .3 .6 .9 1.15 1.45 ] { at /dab .3 [ ] rh.hit } forall
+% presents it: ta-daa
+6.5 /trumpet .6 [ (C5) .5 (F5) 1.1 ] rh.tune pop  7 /tuba .8 [ (F2) 1 ] rh.tune pop  7 /banjo .5 [ (F4 A4 C5 F5) 1 ] rh.tune pop  3.5 at /cymbal .25 [ .7 ] rh.hit
+% the portrait's opinion
+4.12 at /raspberry .7 [ .72 ] rh.hit
+
+% ---- was that somebody? on tiptoe
+10 /pizz .7 [ (D3) .5 (F3) .5 (A3) .5 (F3) .5 (C#3) .5 (E3) .5 (A3) .5 ] rh.tune pop
+10 /block .35 [ (A5) .5 (-) .5 (A5) .5 (-) .5 (E5) .5 (-) .5 (E5) .5 ] rh.tune pop
+5.5 at /creak .3 [ .3 ] rh.hit
+% shrugs; the tune picks up where it was
+13.3 /clarinet .7 [ (G4) .33 (C5) .67 (D5) .33 (E5) .67 (G5) .33 ] rh.tune pop
+13 /tuba .7 [ (C3) .7 (-) .3 (G2) .7 (-) .3 ] rh.tune pop 13 /banjo .45 [ (-) .5 (E4 G4 Bb4) .5 (-) .5 (E4 G4 Bb4) .5 ] rh.tune pop
+% nyah, nyah
+15.2 /muted .75 [ (G4) .36 (E4) .24 (A4) .36 (G4) .3 (E4) .34 ] rh.tune pop
+% and he is looking straight at it
+8.52 at /tok .7 [ ] rh.hit  8.78 at /tok .5 [ ] rh.hit
+
+% ---- the take
+9.0 at /slide .5 [ 700 260 .3 ] rh.hit                    % down with the knees
+9.34 at /slide .8 [ 300 1900 .24 ] rh.hit
+9.44 at /cymbal .8 [ 1.4 ] rh.hit  9.44 at /snare .7 [ .12 ] rh.hit
+18.9 /brass .8 [ (F4 B4 D5 G#5) 1.0 ] rh.tune pop
+0 1 9 { dup .052 mul 9.52 add at /xylo .35 [ 5 -1 roll 2 mod 0 eq { 1046 } { 1245 } ifelse ] rh.hit } for   % feet with nothing under them
+10.2 at /thud .9 [ ] rh.hit  10.2 at /honk .6 [ ] rh.hit
+[ 10.29 10.47 10.60 10.69 10.75 10.79 ] { at /rattle .4 [ ] rh.hit } forall
+10.1 at /zip .5 [ .2 ] rh.hit  10.58 at /pop .5 [ 700 ] rh.hit                          % the portrait has the brush
+
+% ---- it tickles
+/k 0 def [ [(F5) (A5)] [(F#5) (A#5)] [(G5) (B5)] [(G#5) (C6)] [(A5) (C#6)] [(Bb5) (D6)] ] { aload pop /hi exch def /lo exch def
+  22.8 k .53 mul add /clarinet .55 [ lo .133 hi .133 lo .133 hi .131 ] rh.tune pop
+  22.8 k .53 mul add /pizz .5 [ [ (F3) (C3) (G3) (D3) (A3) (E3) ] k get .4 ] rh.tune pop /k k 1 add def } forall
+[ 11.45 11.7 11.95 12.2 12.45 12.7 ] { at /dab .35 [ ] rh.hit } forall
+13.05 at /pop .5 [ 300 ] rh.hit
+% what has it done?
+26.6 /clarinet .6 [ (C5) .4 (B4) .4 (Bb4) .6 (-) .2 (A4>C5) .7 ] rh.tune pop
+26.6 /pizz .6 [ (A3) .8 (G3) .8 (F#3) .7 ] rh.tune pop
+
+% ---- a moustache. well, well
+29 /tuba .7 [ (Bb2) .7 (-) .3 (B2) .7 (-) .3 (C3) .7 (-) .3 (D3) .6 ] rh.tune pop
+29 /banjo .45 [ (-) .5 (F4 Bb4 D5) .5 (-) .5 (F4 G#4 D5) .5 (-) .5 (F4 A4 C5) .5 (-) .5 (F#4 A4 C5) .5 ] rh.tune pop
+29 /muted .8 [ (D5) .67 (F5) .33 (D5>F5) .3 (E5) .15 (F5) .55 (C5) .33 (A4>C5) .3 (B4) .15 (C5) .55 (A4) .5 ] rh.tune pop
+15.0 at /zip .3 [ .15 ] rh.hit  15.65 at /zip .3 [ .15 ] rh.hit
+16.3 at /creak .25 [ .2 ] rh.hit
+% two of a kind
+33 /trumpet .7 [ (D5) .33 (F5) .67 (G5) .33 (E5) .67 (F5) .9 ] rh.tune pop
+33 /clarinet .55 [ (B4) .33 (D5) .67 (E5) .33 (Bb4) .67 (A4) .9 ] rh.tune pop
+33 /tuba .8 [ (G2) .8 (-) .2 (C3) .8 (-) .2 (F2) .7 (-) .3 (C2) .4 ] rh.tune pop
+33 /banjo .5 [ (-) .5 (F4 G4 B4) .5 (-) .5 (E4 G4 Bb4) .5 (F4 A4 C5) .6 (-) .4 ] rh.tune pop
+% the iris shuts, and the band with it
+36.4 /brass .8 [ (F4 A4 C5 F5) .4 ] rh.tune pop 36.4 /tuba .9 [ (F2) .5 ] rh.tune pop 18.2 at /cymbal .5 [ .9 ] rh.hit 18.2 at /snare .6 [ .1 ] rh.hit

@@ -1,0 +1,33 @@
+%!PS
+% RubberHose scoring: music and effects as a list on the picture's own clock.
+%   pscat --headless score/wet-paint.ps | python3 scripts/band.py - build/wet-paint.wav
+% The score is PostScript; scripts/band.py is the band that plays it.
+%
+%   /rh.beat 0.5 def   /rh.bar0 3.2 def      seconds to a beat; the second when beat 0 falls
+%   beat /voice gain [ (F5) .5 (-) .5 (F4 A4 C5) 1 (C5>G5) 1 ] rh.tune endbeat
+%        notes and lengths in beats: (-) rests, several names make a chord, > slides
+%   second /effect gain [numbers] rh.hit -
+% Sharps are # and flats b: (F#4) (Bb3). C4 is the middle one. A rh.tune's end is left
+% on the stack, so phrases can follow one another; pop the last.
+
+/rh.beat 0.5 def /rh.bar0 0 def
+/rh.num { 24 string cvs print ( ) print } bind def
+/rh.say { 60 string cvs print ( ) print } bind def
+/rh.tune {
+  10 dict begin /ns exch def /g exch def /v exch def /b exch def
+  0 2 ns length 2 sub { /i exch def /n ns i get def /d ns i 1 add get def
+    n (-) ne {
+      (note ) print b rh.beat mul rh.bar0 add rh.num d rh.beat mul rh.num v rh.say g rh.num n = } if
+    /b b d add def } for b end
+} bind def
+/rh.hit {
+  5 dict begin /a exch def /g exch def /v exch def /t exch def
+  (hit ) print t rh.num v rh.say g rh.num a { rh.num } forall () = end
+} bind def
+% beat bars [ (root) (fifth) (chord) ] rh.stride -     oom-pah: bass on one and three, banjo between
+/rh.stride {
+  6 dict begin aload pop /ch exch def /fi exch def /ro exch def /n exch def /b exch def
+  0 1 n 1 sub { 4 mul b add
+    dup /tuba .8 [ ro .7 (-) 1.3 fi .7 ] rh.tune pop
+    /banjo .5 [ (-) 1 ch .5 (-) 1.5 ch .5 ] rh.tune pop } for end
+} bind def

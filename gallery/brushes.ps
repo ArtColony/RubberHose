@@ -1,0 +1,80 @@
+%!PS
+% THE BRUSH LABORATORY: what is in the paint box, and what it is for. 1600 x 2050.
+% Render from the repository root. The last row paints with PSCat's own paintkit.
+<< /PageSize [1600 2050] >> setpagedevice
+(lib/artkit.ps) run (lib/paintkit.ps) run
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run (lib/fx.ps) run (cast/lucky/model.ps) run
+0.93 setgray 0 0 1600 2050 rectfill
+/BF /Ballyhoo rh.font def
+/TF BF 6 rh.inflate 24 .06 rh.outline 42 -50 .06 rh.block 1 rh.lilt def
+TF 92 scalefont setfont 1 setgray (THE PAINT BOX) 800 1938 rh.cshow
+/cap { gsave .25 setgray BF 21 scalefont setfont moveto show grestore } def           % str x y
+/head { gsave rh.ink rh.tone BF 34 scalefont setfont 2 copy moveto 3 -1 roll show 14 sub exch exch newpath moveto 1440 0 rlineto << /Width 3 >> rhink grestore } def
+/at { gsave translate } def
+
+% ---- ink
+(Ink) 80 1838 head
+/flick { newpath 0 0 moveto 60 70 120 -60 200 14 curveto } def
+rh.ink rh.tone
+[ 2 5 10 18 ] { /w exch def  w 2 eq {80} {w 5 eq {310} {w 10 eq {540} {770} ifelse} ifelse} ifelse 1730 at flick << /Width w /Seed w >> rhink grestore } forall
+(2) 80 1668 cap (5) 310 1668 cap (10) 540 1668 cap (18 points) 770 1668 cap
+1010 1730 at flick << /Width 12 /StartTaper 0 /EndTaper .9 >> rhink grestore (lifted slowly) 1010 1668 cap
+1250 1730 at flick << /Width 14 /Pressure { 540 mul sin abs .75 mul .25 add } >> rhink grestore (leaning on it) 1250 1668 cap
+% ---- pencil and pen
+(Pencil and pen) 80 1600 head
+/egg { newpath 90 0 moveto 90 62 -90 62 -90 0 curveto -90 -62 90 -62 90 0 curveto closepath } def
+rh.ink rh.tone
+180 1490 at egg << /Width 2 /Passes 4 /Stray 5 >> rhrough 0 -46 moveto 14 -10 14 20 0 46 curveto << /Width 2 /Stray 3 >> rhrough -88 6 moveto -40 -14 40 -14 88 6 curveto << /Width 2 /Stray 3 >> rhrough grestore (rough) 90 1404 cap
+450 1490 at egg << /Width 3 /Tooth .3 >> rhpencil grestore (clean up) 360 1404 cap
+720 1490 at egg << /Width 5 >> rhink egg << /Gap 8 /Fade .8 /Angle -40 >> rhhatch grestore (hatch) 630 1404 cap
+990 1490 at egg << /Width 5 >> rhink egg << /Gap 9 /Cross true /Fade .7 >> rhhatch grestore (cross-hatch) 900 1404 cap
+% the same head from pencil to paint
+1230 1492 at .8 dup scale
+  gsave lucky.rest begin 30 dict begin lucky.view gsave 1.12 dup scale newpath lucky.outline rh.path << /Width 1.8 /Passes 3 /Stray 4 >> rhrough
+    newpath 0 -70 moveto 0 70 lineto -70 0 moveto 70 -8 lineto << /Width 1.4 /Passes 2 /Stray 2 /Dark .35 >> rhrough
+    -12 12 16 27 rh.oval << /Width 1.4 /Passes 2 >> rhrough 22 12 16 27 rh.oval << /Width 1.4 /Passes 2 >> rhrough
+    newpath -26 -24 moveto -8 -44 24 -44 42 -22 curveto << /Width 1.4 /Passes 2 >> rhrough grestore end end grestore
+  210 0 translate << /turn .4 >> lucky.rest rh.pose { lucky.cube } rh.perform grestore
+(construction, then paint) 1200 1404 cap
+
+% ---- effects
+(Effects) 80 1262 head
+[ .08 .3 .55 .75 .92 ] { /u exch def 120 u 600 mul add 1140 at u 38 3 rh.puff grestore } forall (dust, start to finish) 90 1052 cap
+[ [ .02 790 ] [ .45 890 ] [ .8 965 ] ] { aload pop 1140 at 52 rh.crack grestore } forall (crack!) 800 1052 cap
+1100 1112 at gsave .5 58 rh.drops grestore << /turn .1 /jaw .3 /roundness .7 /lid .8 /smile -.4 /gx .6 >> lucky.rest rh.pose { .58 dup scale lucky.cube } rh.perform grestore (nerves) 1066 1052 cap
+1340 1140 at rh.ink rh.tone 110 6 4 rh.speed gsave 26 0 translate [ [ 0 0 16 ] ] 1 4 rh.fuse grestore grestore (haste) 1262 1052 cap
+1430 1116 at 50 0 rh.quaver 38 22 translate 42 1 rh.quaver grestore (a tune) 1426 1052 cap
+
+% ---- wash
+(Wash and body colour) 80 980 head
+0 1 5 { /i exch def gsave [ /c 80 i 118 mul add 790 /c 84 i 118 mul add 925 /c 186 i 118 mul add 922 /c 182 i 118 mul add 788 ] .22 i .13 mul add i 3 mul 40 add rh.wash grestore } for
+(rh.wash, dark to light) 80 750 cap
+% PSCat's own paintkit in the same greys
+850 840 at .35 setgray newpath -20 -44 moveto 40 60 130 60 190 -40 curveto closepath << /Seed 7 /Alpha .4 /Layers 3 /Grain .4 >> pkwash grestore (pkwash) 850 750 cap
+1100 830 at 3 srand .42 setgray newpath 0 0 moveto 60 60 120 60 170 0 curveto << /Size 13 /Density 2.2 /Shadow .6 /Highlight .7 >> pkdab grestore (pkdab) 1100 750 cap
+1340 850 at 5 srand .3 setgray newpath 0 0 moveto 60 40 120 -30 180 14 curveto << /Width 52 /Bristles 34 /Load .6 /Dropout .3 >> pkdry grestore (pkdry) 1340 750 cap
+
+% ---- all of them at once
+gsave 80 60 translate newpath 0 0 1440 640 rectclip
+  [ /c -10 200 /c -10 660 /c 1450 660 /c 1450 200 ] .78 51 rh.wash
+  [ /c -10 250 180 340 420 300 640 380 900 290 1160 370 /c 1450 300 /c 1450 120 /c -10 120 ] .66 52 rh.wash
+  1 setgray newpath 1160 500 62 0 360 arc fill 1160 500 30 1160 500 190 1 .35 rh.glow
+  [ /c -10 210 300 250 700 200 1100 250 /c 1450 215 /c 1450 -10 /c -10 -10 ] .56 53 rh.wash
+  % a road with nothing on it but trouble
+  [ /c 470 -10 600 90 760 150 /c 900 226 /c 930 226 850 140 900 70 /c 1010 -10 ] .74 54 rh.wash
+  % bushes
+  11 srand [ [ 90 190 .34 ] [ 1310 200 .36 ] [ 250 226 .42 ] ] { aload pop setgray moveto currentpoint newpath moveto 150 0 rlineto << /Size 11 /Scatter 34 /Density 5 /Shadow .4 /Highlight .3 /Irregular .8 >> pkdab } forall
+  % a tree gone bare, inked
+  gsave 330 150 translate rh.ink rh.tone
+    newpath 0 0 moveto 14 90 -20 180 26 290 curveto << /Width 30 /StartTaper 0 /EndTaper .6 >> rhink
+    [ [ 4 150 -40 190 -80 200 -120 260 ] [ 6 190 60 220 90 260 140 268 ] [ 14 240 -10 300 -40 320 -50 380 ] [ -70 210 -80 240 -76 270 -92 300 ] [ 70 236 80 270 104 300 104 330 ] ]
+    { aload pop 8 -2 roll newpath moveto curveto << /Width 12 /StartTaper 0 /EndTaper .8 >> rhink } forall grestore
+  0.12 setgray gsave newpath 640 60 moveto 220 0 rlineto 0 -40 rlineto -220 0 rlineto closepath grestore
+  740 70 at -1 1 scale 1.02 dup scale -140 60 at rh.ink rh.tone 170 7 6 rh.speed grestore
+    0 -2 60 rh.bar << /lean 16 /turn .7 /gx .9 /jaw .7 /smile .3 /brow .9 /lid .5 /hip [0 118] /hatup 26 /drag 14 /footL [-92 66 -70 1] /legL -.5 /footR [70 44 26 1] /legR .8
+      /handR [120 150 -70 1 /open] /armR -1 /handL [-112 168 60 1 /fist] /armL 1 >> lucky.rest rh.pose lucky.draw
+    gsave 34 210 translate .5 118 rh.drops grestore grestore
+  960 66 at .62 44 8 rh.puff grestore 1050 62 at .8 34 9 rh.puff grestore 1120 60 at .93 26 5 rh.puff grestore
+grestore
+gsave rh.ink rh.tone newpath 80 60 moveto 1440 0 rlineto 0 640 rlineto -1440 0 rlineto closepath << /Width 7 /StartTaper 0 /EndTaper 0 >> rhink grestore
+showpage

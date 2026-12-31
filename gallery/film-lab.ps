@@ -1,0 +1,19 @@
+%!PS
+% THE FILM LABORATORY: one drawing, four prints. 1640 x 1460. Render from the repository root.
+<< /PageSize [1640 1460] >> setpagedevice
+(lib/stock.ps) run
+/wetpaint true def /wetpaint.show true def
+(gallery/wet-paint.ps) run (lib/fx.ps) run
+/silver rh.stock 0.93 setgray 0 0 1640 1460 rectfill
+/BF /Ballyhoo rh.font def
+/cap { /silver rh.stock .2 setgray BF 24 scalefont setfont rh.cshow } def
+% x y /stock {what the projector adds} panel
+/panel { /fx_ exch def /st_ exch def gsave translate .8 dup scale st_ rh.stock newpath 0 0 960 720 rectclip wetpaint.draw fx_ grestore } def
+/silver rh.stock BF 6 rh.inflate 24 .06 rh.outline 42 -50 .06 rh.block 1 rh.lilt 76 scalefont setfont 1 setgray (ONE NEGATIVE, FOUR PRINTS) 820 1370 rh.cshow
+36  730 /silver { } panel
+836 730 /silver { 0 0 960 720 .55 rh.vignette 0 0 960 720 .5 3 rh.grain 0 0 960 720 .6 7 rh.wear 0 0 960 720 rh.gate } panel
+36  64  /sepia { 0 0 960 720 .4 rh.vignette 0 0 960 720 .4 5 rh.grain 0 0 960 720 rh.gate } panel
+836 64  /twocolour { 0 0 960 720 .35 rh.vignette 0 0 960 720 .3 9 rh.grain 0 0 960 720 rh.gate } panel
+(The clean cel) 420 696 cap (Projected: grain, wear, vignette, gate) 1220 696 cap
+(Sepia tone) 420 28 cap (Two-colour, an approximation) 1220 28 cap
+showpage

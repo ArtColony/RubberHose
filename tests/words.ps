@@ -1,7 +1,7 @@
 %!PS
 % Every public word leaves the operand, dictionary and graphics stacks as documented.
 << /PageSize [400 400] >> setpagedevice
-(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (cast/lucky/model.ps) run (gallery/garret.ps) run
+(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (cast/lucky/model.ps) run (gallery/garret.ps) run
 /fails 0 def
 /expect { % name results proc
   /pr exch def /rs exch def /nm exch def
@@ -27,6 +27,12 @@ rh.gloves { pop /g exch def (glove) 0 { g 4 rh.glove } expect } forall
 rh.mittens { pop /g exch def (mitten) 0 { g 2 rh.mitten } expect } forall
 (bar) 0 { 50 9 40 rh.bar } expect
 (wash) 0 { S .5 3 rh.wash } expect
+rh.stocks { pop /st exch def (stock) 0 { st rh.stock .5 setgray S 1 4 rh.cel } expect } forall /silver rh.stock
+/line { newpath 0 0 moveto 40 60 90 -20 160 30 curveto } def /ring { newpath 60 60 40 0 360 arc closepath } def
+[ {rhink} {rhpencil} {rhrough} {rhhatch} ] { /b exch def
+  (brush on a line) 0 { line << >> b } expect (brush on a ring) 0 { ring << /Width 4 /Seed 3 >> b } expect (brush on no path) 0 { newpath << >> b } expect } forall
+[ -1 0 .3 1 2 ] { /u exch def (puff) 0 { u 40 3 rh.puff } expect (crack) 0 { u 40 rh.crack } expect (drops) 0 { u 40 rh.drops } expect (burst) 0 { u 20 60 9 rh.burst } expect } forall
+(speed) 0 { 90 5 1 rh.speed } expect (swish) 0 { 0 0 90 20 30 20 rh.swish } expect (quavers) 0 { 40 0 rh.quaver 40 1 rh.quaver } expect
 (glow) 0 { 9 9 2 9 9 60 1 .4 rh.glow } expect
 (pencil) 0 { [0 0 1 40 40 2] .3 .5 rh.pencil } expect
 (vignette) 0 { 0 0 400 400 .5 rh.vignette } expect

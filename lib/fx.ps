@@ -1,0 +1,63 @@
+%!PS
+% RubberHose effects: the marks animators drew for what cannot be seen. Needs lib/ink.ps,
+% lib/scene.ps. Drawn at the origin. u is how far along the effect is, 0..1, so a film
+% passes time and a still picks a moment; outside 0..1 nothing is drawn.
+%
+%   u size seed rh.puff -        dust or smoke: swells, breaks up, is gone
+%   u size rh.crack -            an impact star that flashes and shrinks
+%   u size rh.drops -            sweat, flying off both sides of a head at the origin
+%   u r0 r1 n rh.burst -         short strokes bursting outward between two radii
+%   length n seed rh.speed -     speed lines trailing toward -x
+%   x0 y0 x1 y1 rise w rh.swish -     the smear a fast thing leaves, along an arc
+%   size kind rh.quaver -        a music note: kind 0 quaver, 1 a joined pair
+
+/rh.live { dup 0 ge exch 1 le and } bind def
+/rh.puff {
+  14 dict begin /sd exch def /sz exch def /u exch def u rh.live {
+    /g u dup 2 exch sub mul def      % quick, then slow
+    /bk u .45 sub .55 div dup 0 lt { pop 0 } if def
+    gsave sz 40 div dup scale
+    [ 0 1 6 { /i exch def /q sd 11 mul i 3 mul add def
+        /a i 51 mul q rh.hash 30 mul add def /d g 34 mul q 1 add rh.hash 12 mul add g mul def
+        /r 9 g 17 mul add q 2 add rh.hash 5 mul add 1 bk sub sqrt mul def
+        r 1.5 gt { [ a cos d mul a sin d mul .72 mul g 14 mul add r ] } if } for
+      bk .3 lt { [ 0 g 12 mul 24 g mul 1 bk 3 mul sub mul 6 add ] } if ] 1 3.6 rh.fuse
+    % a curl inside while it is whole
+    bk .2 lt g .4 gt and { rh.ink rh.tone [ [ -10 10 .5 -2 22 1.7 10 16 1.3 6 8 .5 ] [ 14 -2 .5 22 6 1.4 20 14 .5 ] ] rh.marks } if grestore } if end
+} bind def
+/rh.crack {
+  8 dict begin /sz exch def /u exch def u rh.live {
+    gsave sz 1 u dup mul .75 mul sub mul 50 div dup scale u 24 mul rotate
+    [ 0 1 17 { /i exch def /a i 20 mul def /r i 2 mod 0 eq { 50 i 7 mul 5 mod 6 mul sub } { 29 } ifelse def /c a cos r mul a sin r mul } for ] 1 4.4 rh.cel grestore } if end
+} bind def
+/rh.drops {
+  10 dict begin /sz exch def /u exch def u rh.live {
+    gsave sz 60 div dup scale
+    [ [ 28 58 0 ] [ 58 44 .12 ] [ 84 40 .05 ] [ 152 40 .05 ] [ 122 44 .12 ] [ 150 58 0 ] ] { aload pop /dl exch def /r exch def /a exch def
+      /v u dl sub 1 dl sub div def v 0 gt { gsave a rotate r v 34 mul add 0 translate 1 v v mul v mul sub dup scale
+        [ /c -13 0 -4 5 5 4 8 0 5 -4 -4 -5 ] 1 2.6 rh.cel grestore } if } forall grestore } if end
+} bind def
+/rh.burst {
+  10 dict begin /n exch def /r1 exch def /r0 exch def /u exch def u rh.live { gsave rh.ink rh.tone
+    /g u dup 2 exch sub mul def /w 1 u dup mul sub def
+    0 1 n 1 sub { gsave 360 n div mul rotate /a r0 r1 r0 sub g mul add def /l r1 r0 sub .55 mul w mul def
+      [ a 0 1 a l .55 mul add 0 r1 r0 sub .075 mul w mul .6 add a l add 0 .4 ] rh.brush grestore } for grestore } if end
+} bind def
+/rh.speed {
+  10 dict begin /sd exch def /n exch def /len_ exch def
+  0 1 n 1 sub { /i exch def /q sd 9 mul i add def /y i n 1 sub 2 div sub 15 mul q rh.hash 6 mul add def
+    /l len_ q 1 add rh.hash .5 mul .5 add mul def /g q 2 add rh.hash 24 mul def
+    [ g neg y .5 g l .3 mul add neg y 2.1 g l add neg y .3 ] rh.brush } for end
+} bind def
+/rh.swish {
+  14 dict begin /w exch def /rs exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /mx x0 x1 add 2 div def /my y0 y1 add 2 div rs add def
+  -1 1 1 { /k exch def [ x0 y0 k w .4 mul mul add .3 mx my k w .42 mul mul add w .11 k abs .4 mul 1 exch sub mul x1 y1 k w .3 mul mul add w .2 mul 1 k abs .5 mul sub mul ] rh.brush } for end
+} bind def
+/rh.quaver {
+  6 dict begin /kd exch def /sz exch def gsave sz 60 div dup scale rh.ink rh.tone
+  /head { gsave translate 24 rotate 0 0 11 8 rh.disc grestore } def
+  0 0 head [ 9 3 2 11 56 2.2 ] rh.brush
+  kd 0 eq { [ 11 57 2.4 20 44 4.4 30 34 3 27 20 .6 ] rh.brush }
+  { 40 6 head [ 49 9 2 51 62 2.2 ] rh.brush [ 10 54 4.4 51 60 4.4 ] rh.brush } ifelse grestore end
+} bind def

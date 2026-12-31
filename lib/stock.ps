@@ -1,0 +1,27 @@
+%!PS
+% RubberHose stock: what the finished drawings are printed on. Load this BEFORE every other
+% RubberHose file: it stands between setgray and the page, so a scene made in greys can be
+% reprinted without being redrawn.
+%     (lib/stock.ps) run  ...the rest...  /sepia rh.stock  ...draw...
+%
+%   /name rh.stock -     /silver (as drawn)  /sepia  /night (a blue tint)  /twocolour
+% The tints follow silent practice; /twocolour is an approximation, by eye, of the orange-red
+% and blue-green processes of about 1930, not a measured reproduction of any of them.
+% Add your own to rh.stocks: stops of [grey r g b], dark to light. [r g b] tones pass untouched.
+
+/rh.stocks <<
+  /silver    [ [0 0 0 0] [1 1 1 1] ]
+  /sepia     [ [0 .11 .07 .045] [.5 .55 .42 .29] [1 .98 .925 .80] ]
+  /night     [ [0 .03 .05 .12] [.5 .27 .39 .56] [1 .87 .94 .98] ]
+  /twocolour [ [0 .06 .07 .09] [.30 .10 .25 .27] [.50 .33 .47 .44] [.66 .80 .52 .37] [.82 .95 .73 .55] [1 .99 .955 .88] ]
+>> def
+/rh.stops rh.stocks /silver get def
+/rh.develop { % grey -> r g b
+  dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if
+  8 dict begin /g exch def /a rh.stops 0 get def /b a def
+  rh.stops { /b exch def b 0 get g ge { exit } if /a b def } forall
+  /u b 0 get a 0 get sub dup 0 eq { pop 0 } { g a 0 get sub exch div } ifelse def
+  1 1 3 { dup a exch get exch b exch get 1 index sub u mul add } for end
+} bind def
+/setgray { rh.develop setrgbcolor } bind def
+/rh.stock { rh.stocks exch get /rh.stops exch def /rh.ink [ 0.05 rh.develop ] def } bind def

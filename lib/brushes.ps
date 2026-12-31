@@ -1,0 +1,102 @@
+%!PS
+% RubberHose brushes that work the way PaintKit's do: build a path, set a colour, then
+%     << options >> brush -
+% The path is the hand's way across the paper and survives the stroke; every option has a
+% default. They mix freely with pkwash, pkdab, pkdry and the rest of PSCat's paintkit, and
+% do not need it. Needs lib/ink.ps and lib/scene.ps (for rh.hash).
+%
+%   rhink    /Width 6  /Pressure {t -> 0..1}  /StartTaper .15 /EndTaper .25  /Hand .17  /Seed 0
+%            the animator's inking brush: smooth, weighted, pointed at each end
+%   rhpencil /Width 1.6  /Tooth .4 (gaps left by the paper)  /Waver .6  /Dark .75  /Seed 0
+%   rhrough  /Width 1.4  /Passes 3  /Stray 3 (points)  /Overshoot 8  /Dark .5  /Seed 0
+%            finding the form: the same line several times, none of them quite it
+%   rhhatch  /Gap 7  /Angle 45  /Width 1.3  /Cross false  /Fade 0..1 (thins toward one side)  /Seed 0
+%            fills a closed path with pen strokes
+
+/rh.opt { 2 index 2 index known { pop get } { 3 1 roll pop pop } ifelse } bind def   % opts /key default -> value
+
+% pitch rh.walk [ [x y tx ty dist total ...] ... ]     even steps along each piece of the path
+/rh.walk {
+  30 dict begin /pt exch def
+  /polys [ gsave flattenpath
+    [ { 2 copy /my exch def /mx exch def /moveto } { /lineto } { } { mx my /lineto } pathforall ] grestore
+    /raw exch def /cur null def
+    0 3 raw length 3 sub { /i exch def /x raw i get def /y raw i 1 add get def
+      raw i 2 add get /moveto eq { cur null ne { cur } if /cur [ x y ] def } {
+        % a point on top of the last one has no direction, so it is dropped
+        x cur dup length 2 sub get sub abs y cur dup length 1 sub get sub abs add 1e-4 gt { /cur [ cur aload pop x y ] def } if } ifelse } for
+    cur null ne { cur } if ] def
+  [ polys { /p exch def p length 4 ge {
+    /tot 0 def 2 2 p length 2 sub { /i exch def /tot tot p i get p i 2 sub get sub dup mul p i 1 add get p i 1 sub get sub dup mul add sqrt add def } for
+    tot 0.01 gt { /n tot pt div cvi 3 add dup 400 gt { pop 400 } if def /seg 2 def /done 0 def
+      /len { p seg get p seg 2 sub get sub dup mul p seg 1 add get p seg 1 sub get sub dup mul add sqrt } def
+      [ 0 1 n { n div tot mul /s exch def
+          { s done len add gt seg p length 2 sub lt and { /done done len add def /seg seg 2 add def } { exit } ifelse } loop
+          /l len 1e-6 add def /u s done sub l div dup 1 gt { pop 1 } if def
+          /dx p seg get p seg 2 sub get sub def /dy p seg 1 add get p seg 1 sub get sub def
+          p seg 2 sub get dx u mul add p seg 1 sub get dy u mul add dx l div dy l div s tot } for ] } if } if } forall ]
+  end
+} bind def
+
+/rhink {
+  40 dict begin /o exch def
+  /w o /Width 6 rh.opt 2 div def /pr o /Pressure { pop 1 } rh.opt def
+  /ta o /StartTaper .15 rh.opt def /tb o /EndTaper .25 rh.opt def
+  /hn o /Hand rh.hand rh.opt def /sd o /Seed 0 rh.opt def
+  w .7 mul .8 add rh.walk gsave newpath {
+    /p-s exch def /n p-s length 6 idiv def
+    % soften the corners the flattening left in the directions
+    /p-w [ 0 1 n 1 sub { /i exch def /d p-s i 6 mul 4 add get def /tot p-s i 6 mul 5 add get def /t d tot div def
+      t pr
+      ta 0 gt t ta lt and { t ta div dup 2 exch sub mul mul } if
+      tb 0 gt 1 t sub tb lt and { 1 t sub tb div dup 2 exch sub mul mul } if
+      d .045 mul 57.3 mul sd 77 mul add sin d .019 mul 57.3 mul sd 31 mul add sin add .5 mul hn mul 1 add mul
+      w mul dup .12 lt { pop .12 } if } for ] def
+    false rh.ribbon } forall fill grestore end
+} bind def
+
+/rhpencil {
+  40 dict begin /o exch def
+  /w o /Width 1.6 rh.opt def /to o /Tooth .4 rh.opt def /wv o /Waver .6 rh.opt def /dk o /Dark .75 rh.opt def /sd o /Seed 0 rh.opt def
+  2.2 rh.walk gsave newpath dk .6 mul setalpha
+  { /s exch def /n s length 6 idiv def
+    0 1 1 { /ps_ exch def
+      0 1 n 1 sub { /i exch def /q sd 131 mul ps_ 977 mul add i 3 mul add def
+        q rh.hash to .8 mul gt {
+          /b i 6 mul def /off i .21 mul 57.3 mul sd 40 mul add ps_ 90 mul add sin wv mul def
+          /x s b get s b 3 add get off mul sub def /y s b 1 add get s b 2 add get off mul add def
+          gsave x y translate s b 3 add get s b 2 add get atan rotate
+            newpath -1.7 w -.32 mul moveto 1.7 w -.4 mul lineto 1.9 w .3 mul lineto -1.5 w .4 mul lineto closepath fill grestore } if } for } for
+  } forall grestore end
+} bind def
+
+/rhrough {
+  40 dict begin /o exch def
+  /w o /Width 1.4 rh.opt def /ps_ o /Passes 3 rh.opt def /st o /Stray 3 rh.opt def /ov o /Overshoot 8 rh.opt def /dk o /Dark .5 rh.opt def /sd o /Seed 0 rh.opt def
+  8 rh.walk gsave
+  { /s exch def /n s length 6 idiv def
+    0 1 ps_ 1 sub { /k exch def /q sd 17 mul k 5 mul add def
+      /ax q rh.hash .5 sub 2 mul st mul def /ay q 1 add rh.hash .5 sub 2 mul st mul def /ph q 2 add rh.hash 360 mul def
+      newpath
+      0 1 n 1 sub { /i exch def /b i 6 mul def /u i n 1 sub div def
+        /f u 2 mul 1 sub def   % leans across the true line from one end to the other
+        /x s b get ax f mul add u 300 mul ph add sin st .4 mul mul add def /y s b 1 add get ay f mul add u 260 mul ph add cos st .4 mul mul add def
+        i 0 eq { x s b 2 add get ov mul sub y s b 3 add get ov mul sub moveto } if
+        x y lineto
+        i n 1 sub eq { x s b 2 add get ov mul add y s b 3 add get ov mul add lineto } if } for
+      << /Width w /Tooth .3 /Dark dk /Seed q >> rhpencil } for } forall grestore end
+} bind def
+
+/rhhatch {
+  40 dict begin /o exch def
+  /gp o /Gap 7 rh.opt def /an o /Angle 45 rh.opt def /w o /Width 1.3 rh.opt def /cr o /Cross false rh.opt def /fd o /Fade 0 rh.opt def /sd o /Seed 0 rh.opt def
+  gsave { currentpoint pop pop } stopped not { clip pathbbox newpath /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+    /r x1 x0 sub dup mul y1 y0 sub dup mul add sqrt 2 div def
+    x0 x1 add 2 div y0 y1 add 2 div translate
+    cr { [ an an 78 add ] } { [ an ] } ifelse { gsave rotate
+      r neg gp r { /y exch def /q sd 7 mul y add def
+        /j q rh.hash .5 sub gp .5 mul mul def /k 1 y r add r 2 mul div fd mul sub def
+        [ r neg y j add w k mul .7 mul r -.3 mul y j add q 1 add rh.hash 1.5 mul add w k mul r .4 mul y j add q 2 add rh.hash 1.5 mul sub w k mul .8 mul r y w k mul .3 mul ] rh.brush } for
+      grestore } forall } if
+  grestore end
+} bind def
