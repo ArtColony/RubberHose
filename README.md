@@ -8,7 +8,7 @@ lettering and key-pose acting. It runs on [PSCat](https://github.com/PSCatLabs/p
 **Early work in progress.** One original character so far: Inkwell, a bottle of drawing ink who paints.
 Two classic ones, drawn new from public domain films: Felix the Cat (1928) and Bimbo (1930).
 
-![Inkwell paints a modest likeness](reviews/candidates/02/wet-paint.png)
+![Inkwell paints a modest likeness](reviews/candidates/03/wet-paint.png)
 
 ```sh
 scripts/bootstrap.sh     # pinned pscat 0.8.0 and psanim 0.4.0, checksummed, into .tools/

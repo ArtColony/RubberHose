@@ -20,7 +20,7 @@
 /rh.ink [0.055 0.05 0.05] def
 /rh.lamp [-0.5 0.86] def         % where light comes from, in page directions
 /rh.fine 7 def                   % degrees of turn per sample: smaller is smoother and slower
-/rh.hand 0.13 def                % unevenness of a contour, as a part of its weight; 0 is a machine
+/rh.hand 0.17 def                % unevenness of a contour, as a part of its weight; 0 is a machine
 /rh.boil 0 def                   % change it from drawing to drawing and the lines are re-inked
 
 /rh.tone { dup type /arraytype eq { aload pop setrgbcolor } { setgray } ifelse } bind def
@@ -140,6 +140,8 @@
   newpath
   fm /Runs get { aload pop fm /Segs get 3 1 roll rh.sample
     /tot p-len 1e-3 add def
+    % how many swells of the wrist fit: few on a small shape, always whole numbers
+    /n1 tot 110 div cvi 1 add def /n2 tot 44 div cvi 2 add def
     /p-w [ 0 6 p-s length 6 sub { /o exch def
       % outward normal against the lamp: shade side swells
       p-s o 3 add get lx mul p-s o 2 add get ly mul sub sgn mul
@@ -148,8 +150,14 @@
         /e p-s o 4 add get dup tot exch sub 2 copy gt { exch } if pop wt 5 mul div dup 1 gt { pop 1 } if def
         e 2 e sub mul 0.42 mul 0.58 add mul } if
       % slow swells of the wrist, whole numbers of them round a closed loop
-      p-s o 4 add get tot div 360 mul dup 3 mul rh.boil 97 mul add tot add sin exch 5 mul rh.boil 61 mul add sin 0.6 mul add rh.hand mul 1 add mul
+      p-s o 4 add get tot div 360 mul dup n1 mul rh.boil 97 mul add tot add sin exch n2 mul rh.boil 61 mul add sin 0.6 mul add rh.hand mul 1 add mul
+      % where the brush was set down and lifted, the line runs dry and does not quite meet itself
+      fm /Loop get { p-s o 4 add get tot div tot 7 mul rh.boil 0.13 mul add dup floor sub sub abs dup 0.5 gt { 1 exch sub } if
+        tot mul wt 2.6 mul div dup 1 gt { pop 1 } if dup 2 exch sub mul 0.7 mul 0.3 add mul } if
       wt mul 0.5 mul } for ] def
+    % the hand wanders a little off the painted edge, never far enough to leave a gap
+    0 6 p-s length 6 sub { /o exch def /dv p-s o 4 add get tot div 360 mul dup n1 mul rh.boil 83 mul add tot 3 mul add sin exch n2 mul tot add sin 0.5 mul add wt rh.hand mul 0.45 mul mul def
+      p-s o p-s o get p-s o 3 add get dv mul sub put p-s o 1 add p-s o 1 add get p-s o 2 add get dv mul add put } for
     fm /Loop get rh.ribbon } forall
   fill end grestore
 } bind def

@@ -11,8 +11,8 @@
 
 % ---- his poses, each built on another ------------------------------------------------
 /dab0 atwork def
-/dab1 << /handR [212 172 4 1 /hold] /lean -15 /hip [8 88] /squash 1.02 /jaw .08 >> atwork P def
-/dab2 << /handR [182 184 -8 1 /hold] /lean -9 /hip [-4 93] /jaw .12 >> atwork P def
+/dab1 << /handR [172 186 8 1 /hold] /lean -15 /hip [8 88] /squash 1.02 /jaw .08 >> atwork P def
+/dab2 << /handR [146 200 -4 1 /hold] /lean -9 /hip [-4 93] /jaw .12 >> atwork P def
 /admire << /turn .85 /gx .7 /gy .2 /smile 1 /jaw 0 /blink 1 /brow .8 /lean 10 /hip [-26 94] /squash 1.1
   /handR [104 214 40 1 /hold] /backR false /footL [-74 22 0 1] /legL .5 /footR [38 30 18 1] >> atwork P def
 /present << /turn -.2 /gx 0 /gy 0 /blink 0 /smile .95 /jaw .45 /brow .5 /asym 0 /lid .2 /lean -2 /hip [-14 92] /squash 1.04
@@ -40,7 +40,10 @@
 % being painted: leaning away, arm flung up clear of the brush
 /painted << /turn .55 /gx .5 /gy -.9 /smile -.25 /jaw 0 /roundness .3 /press .8 /lid .3 /brow .9 /lean 11 /hip [-44 86] /squash 1.03
   /handR [66 246 8 1 /splay] /armR -.8 /handL [-150 118 70 -1 /splay] /footL [-88 22 0 1] /footR [14 22 0 1] >> frozen P def
-/feels << /turn .1 /gx -.1 /gy -1 /press 0 /roundness .1 /smile .05 /lid -.1 /brow .5 /asym .5 /lean 2 /hip [-30 88]
+% the brush leaves: he flinches back, and only then feels for what it did
+/flinch << /turn .45 /gx .5 /gy -.4 /press .3 /blink 1 /lean 13 /hip [-48 80] /squash .96
+  /handR [92 206 34 1 /open] /armR -.4 /handL [-142 104 100 -1 /relax] >> painted P def
+/feels << /blink 0 /turn .1 /gx -.1 /gy -1 /press 0 /roundness .1 /smile .05 /lid -.1 /brow .5 /asym .5 /lean 2 /hip [-30 88]
   /handR [74 128 58 -1 /relax] /armR 1 /handL [-110 92 190 1 /relax] /armL -1 >> painted P def
 /crouch << /blink 1 /smile .6 /asym 0 /hip [-26 68] /squash .84 /lean 0 /handR [92 92 -160 1 /relax] /handL [-100 90 160 -1 /relax]
   /footL [-58 22 0 -1] /legL .6 /footR [36 22 0 1] >> feels P def
@@ -49,11 +52,11 @@
 
 /hero [
   [0 0 dab0 /cut] [.35 .5 dab1 /snap] [.6 .78 dab2 /ease .3] [.9 1.05 dab1 /snap .3] [1.15 1.33 dab2 /ease .3] [1.45 1.6 dab1 /snap .3]
-  [1.95 2.3 admire /over .2] [3.0 3.35 present /wind .3]
+  [1.95 2.3 admire /over .2] [3.0 3.55 present /wind .3]
   [5.0 5.17 suspect /snap .2] [5.5 5.75 peek /over .2] [6.6 6.9 shrug /over .2]
-  [8.5 8.62 sees /snap] [9.0 9.2 anti /snap .2] [9.34 9.42 rise /line] [9.42 9.55 take /snap .1] [10.05 10.2 land /drop] [10.2 10.45 frozen /over]
-  [10.95 11.2 painted /over .2] [13.05 13.35 feels /ease .3]
-  [14.15 14.3 crouch /snap] [14.42 14.65 alike /over .2]
+  [8.5 8.62 sees /snap] [9.0 9.22 anti /ease .2] [9.34 9.42 rise /line] [9.42 9.55 take /snap .1] [9.98 10.2 land /drop] [10.2 10.45 frozen /over]
+  [10.95 11.2 painted /over .2] [13.05 13.2 flinch /snap] [13.3 13.7 feels /ease .3]
+  [14.3 14.5 crouch /ease] [14.58 14.85 alike /over .2]
 ] def
 
 % ---- the portrait's face, and its one arm (page space: x y turn flip glove), with /out 0..1 ------
@@ -63,23 +66,27 @@
 /nose2 << /gx -.6 /smile 1 /jaw .55 /blink 0 >> nose P def
 /caught << /gx -1 /gy 0 /lid .9 /brow 1 /jaw .3 /smile .2 >> nose P def
 /reach << /turn -.7 /gx -1 /gy -.1 /lid .1 /smile .6 /jaw .1 /lick 0 /both 0 /brow .3 /handL [566 400 60 1 /open] /out 1 >> nose P def
-/grab  << /handL [548 372 78 1 /hold] /smile .9 >> reach P def
+/grab  << /handL [572 384 22 1 /hold] /smile .9 >> reach P def
 /work  << /handL [500 300 90 1 /hold] /smile .5 /jaw 0 /press .5 /asym .4 /lid -.2 >> grab P def
+/draws << /handL [576 392 40 1 /hold] /press .2 /gx -.6 /gy .2 /turn -.35 >> work P def
 /tuck  << /turn 0 /gx -.3 /gy .6 /smile .8 /press 0 /handL [640 414 -4 1 /hold] /lid 0 >> work P def
 /done  << /gx 0 /gy 0 /smile .75 /lid -.55 /brow .4 /asym .5 /handL [634 258 -78 1 /fist] >> tuck P def
 /sitter [
   [0 0 noble /cut] [3.7 3.85 scoff /snap] [4.05 4.3 nose /over .2] [4.95 5.05 noble /snap]
   [7.0 7.25 nose /over .2] [7.6 7.7 nose2 /ease] [8.0 8.1 nose /ease] [8.35 8.45 nose2 /ease] [8.68 8.76 caught /snap]
-  [10.1 10.3 reach /over] [10.5 10.62 grab /snap] [11.1 11.35 work /ease .2]
-  [13.0 13.3 tuck /ease .3] [13.6 13.85 done /over .2]
+  [10.1 10.3 reach /over] [10.5 10.62 grab /snap] [11.05 11.35 work /ease .2]
+  [13.0 13.3 draws /ease .2] [13.3 13.7 tuck /ease .3] [13.85 14.1 done /over .2]
 ] def
 
 /B1 /Ballyhoo rh.font def
 
 /picture { % runs on its own clock
-  /tt now 12 rh.on def /dr now 12 mul floor cvi def          % dr counts drawings
+  % on twos, but the fast business goes on ones
+  /tt now dup 9.0 ge 1 index 11.35 lt and { 24 } { 12 } ifelse rh.on def /dr now 12 mul floor cvi def          % dr counts drawings
   /rh.boil dr 2 idiv 3 mod def
   /set { garret.set } cachedlayer
+  % the moon wakes for the rude part, and stays up for the rest
+  tt 4.3 ge tt 5.0 lt and tt 7.25 ge or { 1 garret.moon } if
   /him hero tt rh.play [ 1.75 4.4 6.2 7.7 13.75 15.6 ] tt rh.blinks def
   /it sitter tt rh.act [ 1.2 2.9 6.0 15.6 ] tt rh.blinks def
   % knees keep time whenever he is on the ground and not frozen by what he sees
@@ -113,7 +120,7 @@
   tt 9.38 ge tt 10.6 lt and { /u tt 9.38 sub 1.22 div def
     gsave 395 u 118 mul add 350 u 560 mul add u dup mul 536 mul sub translate u -630 mul rotate 1.26 dup scale 0 -27 translate inkwell.brush grestore } if
   % the portrait's arm leaves the painted shoulder and crosses the frame
-  /ou it /out get def
+  /ou it /out get dup 1 gt { pop 1 } if def
   ou .02 gt { it /handL get aload pop /gl exch def /fl exch def /ta exch def /ty exch def /tx exch def
     % while painting, the brush tip rides his lip wherever he wriggles
     tt 11.35 ge tt 13.0 lt and {
@@ -125,16 +132,16 @@
     /near tx 640 gt def
     % thumbs in his ears: fingers waggle, both hands
     it /lick get .5 gt { /ta ta dr 2 mod 0 eq { 9 } { -9 } ifelse add def } if
-    it /both get ou mul /bo exch def
-    bo .05 gt { 836 346 1484 tx sub ty 130 -1 9.5 8.6 rh.hose
-      gsave 1484 tx sub ty translate 1.26 bo mul dup scale ta neg rotate -1 1 scale gl 4.6 rh.glove grestore } if
+    it /both get ou mul dup 1 gt { pop 1 } if /bo exch def
+    bo .05 gt { 832 346 1468 tx sub ty 124 -1 9.5 8.6 rh.hose
+      gsave 1468 tx sub ty translate 1.14 bo mul dup scale ta neg rotate -1 1 scale gl 4.6 rh.glove grestore } if
     653 346 tx ty
     near it /both get .5 gt or { 130 1 9.5 8.6 rh.hose } { 26 dr 90 mul sin 5 mul add ou mul 9.5 8.6 rh.eel } ifelse
     gsave tx ty translate 1.26 ou mul dup scale ta rotate fl 1 scale
       gl /hold eq tt 10.6 ge and { gsave 0 27 translate 90 rotate 0 -27 translate inkwell.brush grestore } if
       gl 4.6 rh.glove grestore } if
   % tucked behind the laurel, where a painter keeps it
-  tt 13.55 ge { gsave 668 432 translate 66 rotate 1.2 dup scale 0 -27 translate inkwell.brush grestore } if
+  tt 13.9 ge { gsave 668 432 translate 66 rotate 1.2 dup scale 0 -27 translate inkwell.brush grestore } if
 } bind def
 /rh.tw { 4 dict begin /e exch def /b exch def /a exch def tt a sub b a sub div dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if rh.eases e get exec end } bind def
 

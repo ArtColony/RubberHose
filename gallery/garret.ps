@@ -1,5 +1,12 @@
 %!PS
 % Inkwell's garret by moonlight, 960 x 720. A set: draw it, then the players.
+% the man in the moon sleeps through most things:  awake 0..1 garret.moon -
+/garret.moon { 6 dict begin /aw exch def
+  0.98 setgray newpath 300 560 33 0 360 arc fill 0.28 setgray
+  [ 291 311 ] { /mx exch def
+    aw 0.5 lt { [ mx 6 sub 566 0.8 mx 563 1.8 mx 6 add 566 0.8 ] rh.brush }
+    { mx 567 4 7.5 rh.disc 0.98 setgray mx 1.4 add 570 1.4 2.4 rh.disc 0.28 setgray } ifelse } forall
+  aw 0.5 lt { [ 296 547 0.7 303 545 1.6 309 548 0.7 ] rh.brush } { 303 546 4 5 rh.disc } ifelse end } bind def
 /garret.set {
   % back wall, lit from the window
   [ /c -20 150 /c -20 740 /c 980 740 /c 980 150 ] 0.60 3 rh.wash
@@ -20,8 +27,8 @@
     [ /c 230 270 /c 230 640 /c 570 640 /c 570 270 ] 0.70 10 rh.wash
     % rings of moonlight, laid as flat washes
     gsave 1 setgray 0.17 setalpha [ 300 672 408 560 300 448 192 560 ] newpath rh.path fill [ 300 632 370 562 300 490 230 560 ] newpath rh.path fill grestore
-    gsave 0.98 setgray newpath 300 560 36 0 360 arc fill 0.86 setgray 288 570 8 6 rh.disc 310 550 11 8 rh.disc 312 574 4 3 rh.disc grestore
-    [ 350 520 372 536 410 532 430 546 470 540 480 526 440 518 390 514 ] 0.84 11 rh.wash
+    gsave 0.98 setgray newpath 300 560 36 0 360 arc fill 0 garret.moon grestore
+    0.86 setgray newpath [ 350 520 372 536 410 532 430 546 470 540 480 526 440 518 390 514 ] 11 rh.rough rh.path fill
     [ /c 230 270 /c 230 372 /c 262 398 /c 292 370 /c 296 340 /c 330 340 /c 330 392 /c 352 392 /c 352 352 /c 386 372 /c 424 344 /c 424 318 /c 500 322 /c 536 344 /c 570 320 /c 570 270 ] 0.50 12 rh.wash
     [ /c 230 270 /c 230 318 /c 280 336 /c 330 300 /c 400 326 /c 450 296 /c 520 330 /c 570 300 /c 570 270 ] 0.40 13 rh.wash
     [ [262 352 9 13] [440 312 8 12] [380 344 7 11] [300 304 8 11] ] { aload pop 4 2 roll 0.95 setgray 4 2 roll rh.disc } forall

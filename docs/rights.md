@@ -39,7 +39,7 @@ renewals for [1953](https://archive.org/details/catalogofcopyrig371213lib),
    - EU film term is 70 years after the death of the last survivor among director, screenwriter, dialogue writer and composer ([Directive 2006/116/EC, Art. 2](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32006L0116)).
    - Art. 7 of the same directive ends protection for non-EU works by non-EU authors when it ends in the country of origin.
    - Germany may be an exception. Wikimedia Commons tags its [*Dizzy Dishes* file](https://commons.wikimedia.org/wiki/File:Dizzy_Dishes_(1930).webm) as still [copyrighted in Germany](https://commons.wikimedia.org/wiki/Template:Urheberrechtlich_gesch%C3%BCtzt). The legal basis is UNVERIFIED.
-   - Treat every clearance here as **US only**. UK, Canada, Japan and Australia were not researched.
+   - Treat every clearance here as **US only**. A public repo is downloadable worldwide, so shipping these characters is an **owner decision** under INIT.md section 8, not a formality. UK, Canada, Japan and Australia were not researched.
 
 ## 3. The characters
 
@@ -54,12 +54,13 @@ renewals for [1953](https://archive.org/details/catalogofcopyrig371213lib),
 | *Felix the Cat at the Rainbow's End* | © 29 Dec 1925 | LP22192; renewed 12 Oct 1953, R118521 | 1 Jan 2021 |
 | *Felix the Cat in Gym Gems* | © 5 Oct 1926 | LP23188; renewed 16 Jun 1954, R132036 | 1 Jan 2022 |
 | *Felix the Cat Busts a Bubble* | © 30 Nov 1926 | LP23385; renewed 30 Jun 1954, R132541 | 1 Jan 2022 |
-| [*Eskimotive*](https://commons.wikimedia.org/wiki/File:Felix_the_Cat_Eskimotive_(1928)_with_sound.webm) | © 4 Jun 1928 | LP25321; no renewal found in the 1956 catalog text | 1 Jan 2024 |
-| [*Astronomeows*](https://commons.wikimedia.org/wiki/File:Felix_the_Cat_in_Astronomeous_(1928).webm) | © 17 Sep 1928 | LP25623; no renewal found in the 1956 catalog text | 1 Jan 2024 |
+| [*Eskimotive*](https://commons.wikimedia.org/wiki/File:Felix_the_Cat_Eskimotive_(1928)_with_sound.webm) | © 4 Jun 1928 | LP25321; no renewal found, 1953-1960 catalogs | 1 Jan 2024 |
+| [*Astronomeows*](https://commons.wikimedia.org/wiki/File:Felix_the_Cat_in_Astronomeous_(1928).webm) | © 17 Sep 1928 | LP25623; no renewal found, 1953-1960 catalogs | 1 Jan 2024 |
 
 - **Status:** expired. Commons tags the four linked files as expired in the US. The renewals were claimed by William J. O'Sullivan ([1953](https://archive.org/details/catalogofcopyrig371213lib), [1954](https://archive.org/details/catalogofcopyrig381213lib)).
 - **Creators:** the films credit Pat Sullivan. Historians credit [Otto Messmer](http://www.toonopedia.com/felix.htm) with the actual work. Credit both.
-- **Ignore** the often-repeated line that Felix "entered the public domain in 1994" ([Wikipedia](https://en.wikipedia.org/wiki/Felix_the_Cat)). I found no support for it.
+- **Not relied on:** Wikipedia says Felix ["entered the public domain in 1994"](https://en.wikipedia.org/wiki/Felix_the_Cat). That fits the older [75-year term](https://www.copyright.gov/circs/circ15a.pdf) for the 1919 film only, not for the later ones.
+- **No Duke listing.** The Duke pages I searched name Oswald and describe Bimbo, but not Felix. His case rests on the Copyright Office catalogs and ordinary term arithmetic. [Cartoon Brew](https://www.cartoonbrew.com/classic/hundreds-of-cartoons-from-1926-have-just-become-public-domain-212423.html) includes Felix in its article on 1926 cartoons entering the public domain.
 
 **What to draw** (seen in *Astronomeows* and *Eskimotive*, 1928)
 - **Head:** wide and black, larger than the torso, with pointed cheek tufts at each side.
@@ -197,7 +198,7 @@ renewals for [1953](https://archive.org/details/catalogofcopyrig371213lib),
 
 ## 4. Recommendation
 
-1. **Felix (1928 look).** Strongest evidence: dated registrations, renewals, and terms that ended years ago. Best silhouette: spikes on a round body.
+1. **Felix (1928 look).** Strong evidence: dated registrations, several renewals, and terms that ended years ago. Best silhouette: spikes on a round body.
 2. **Bimbo (*Dizzy Dishes*, 1930).** Full registration and renewal trail. Reads clearly from hat, hanging ears, gloves and big shoes.
 3. **Oswald (1927 look).** Copyright is just as clear and the ears are distinctive. Third because Disney actively uses him, and because he and Felix share a body type.
 

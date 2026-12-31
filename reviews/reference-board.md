@@ -2,7 +2,7 @@
 
 For artists and reviewers. Links only; nothing here is copied into the repo. Checked 31 December 2026. For what may be drawn, see [docs/rights.md](../docs/rights.md). **A film on this board is a style reference, not permission to copy its characters.**
 
-**How these were viewed.** For each item marked **VIEWED** I looked at about 20 frames spread across the film, plus enlarged frames for some. I did not watch any film from start to finish, and I did not listen to sound. Observations below come from those frames unless a source is linked.
+**How these were viewed.** For each item marked **VIEWED** I looked at about 20 frames spread across the film, plus enlarged frames for some. I did not watch any film from start to finish, and I did not listen to sound. Remarks about beat, music or lip movement are inferred from pictures. If an item has no caution, I saw nothing of concern in the sampled frames; that does not mean the film is clean. Observations below come from those frames unless a source is linked.
 
 **How timing was measured.** I counted how often the picture changed over 40 seconds in seven of the sound films, using low-resolution copies. Film grain and moving backgrounds can count as changes, so treat the numbers as rough.
 
@@ -22,7 +22,7 @@ For artists and reviewers. Links only; nothing here is copied into the repo. Che
 - Hands and feet: black mittens and blunt feet. No gloves or shoes.
 - Shapes as props: a question mark and a tail become usable objects.
 - Texture: stipple dots and pen hatching on planets. Flat grey is used sparingly.
-- Caution: the title cards are from a later sound reissue. *Eskimotive* uses Arctic-people clichés in its title and setting.
+- Caution: the title cards are from a later sound reissue. *Eskimotive* has a dated title and an igloo setting.
 
 ### Mode B: Disney and Iwerks barnyard, 1927-1931
 
@@ -63,7 +63,7 @@ For artists and reviewers. Links only; nothing here is copied into the repo. Che
 - Contour: the heaviest line on this board, about 1% of frame height.
 - Background: pale streets seen from above, steep diagonals, sudden black areas.
 - Figures: crowds of near-identical heads that move together.
-- Lettering: geometric display capitals on the title card.
+- Lettering: study the hand-painted signs inside the pictures. **The title cards of items 8-10 are not clean 1930 evidence.** They carry the name of U.M. & M. TV Corp., which [altered the credits in the 1950s](https://en.wikipedia.org/wiki/Betty_Boop).
 
 **9. [*Dizzy Dishes*](https://commons.wikimedia.org/wiki/File:Dizzy_Dishes_(1930).webm), August 1930. VIEWED**
 - Background: full grey wash with airbrush-like glow, cast shadows and soft wall stains. Characters stay flat and hard-edged on top.
@@ -96,7 +96,7 @@ For artists and reviewers. Links only; nothing here is copied into the repo. Che
 **13. [*One More Time*](https://commons.wikimedia.org/wiki/File:One_More_Time_190611_LTGC.webm), 1931. VIEWED**
 - Background: tidy streets in one-point perspective, light brick patches, soft skyline.
 - Figures: white gloves, white shorts and two-tone shoes break up the black body.
-- Caution: a gun joke in most scenes; jokes about a character's weight.
+- Caution: repeated gun jokes; jokes about a character's weight.
 
 **14. [*Smile, Darn Ya, Smile!*](https://commons.wikimedia.org/wiki/File:Smile,_Darn_Ya,_Smile!_(1931).webm), 1931. VIEWED**
 - Compare directly with *Trolley Troubles*: a similar plot four years later, now with grey wash, gloves and lip movement.
@@ -106,9 +106,10 @@ For artists and reviewers. Links only; nothing here is copied into the repo. Che
 ### Mode E: early two-colour film, 1930
 
 **15. [*Fiddlesticks*](https://commons.wikimedia.org/wiki/File:Fiddlesticks.webm), Flip the Frog, 1930. VIEWED**
-- Colour: greens, tans, browns, brick red and wine. **No clear blue, violet or bright yellow** in the frames I sampled.
+- Colour: only two families, a green and a red. **No clear blue, violet or bright yellow** in the frames I sampled.
+- **The prints disagree strongly.** This scan is yellow-green overall with magenta accents. The [16mm print](https://commons.wikimedia.org/wiki/File:Fiddlesticks_16mm_print.webm) (VIEWED) is pale grey with dark blue-green and brick red. Neither proves the 1930 colours.
 - Ink: still black outline and flat fills. Colour does not replace the drawing.
-- Background: pencil-like shading tinted green and tan, quieter than the figures.
+- Background: pencil-like tinted shading, quieter than the figures.
 - Eyes: tall ovals with a small wedge cut from the pupil.
 - Process: disputed. [Wikipedia says Harriscolor](https://en.wikipedia.org/wiki/Fiddlesticks_(1930_film)); [Commons says two-strip Technicolor](https://commons.wikimedia.org/wiki/File:Fiddlesticks_16mm_print.webm). Call it "two-colour".
 - Caution: the scan has aged and uneven colour. The violinist closely resembles Mickey Mouse.
@@ -119,7 +120,7 @@ For artists and reviewers. Links only; nothing here is copied into the repo. Che
 
 ## 2. Drawing rules by mode
 
-Line widths are measured as a share of frame height (middle value, 480-line copies). At 1080 lines, 0.5% is about 5 pixels.
+Line widths are measured as a share of frame height (middle value, 480-line copies). At 1080 lines, 0.5% is about 5 pixels. One pixel in these copies is already 0.2%, and some copies are soft, so **modes A, B and D cannot be told apart by these numbers**. The safe finding is that Fleischer line is the heaviest.
 
 | | A: Silent ink | B: Barnyard | C: Fleischer | D: Harman-Ising | E: Two-colour |
 |---|---|---|---|---|---|
@@ -130,7 +131,7 @@ Line widths are measured as a share of frame height (middle value, 480-line copi
 | **Hands** | Black mittens | Bare black in 1927-28; gloves by 1930 | Huge white gloves with cuffs | White gloves | Pale webbed hands |
 | **Feet** | Blunt, black | Flat black, or big pale shoes | Big white cuffed shoes | Two-tone shoes, or black feet | Pale webbed feet |
 | **Background** | White, outlines only | Thin line, light grey wash | Full wash, glow, cast shadow | Neat mid-grey wash, spotlights | Tinted shading |
-| **Lettering** | Boxed hand capitals | Heavy white capitals | Mixed display styles | Bouncing shadowed capitals | Outlined capitals in red and cream |
+| **Lettering** | Boxed hand capitals | Heavy white capitals | Hand-painted signs; ignore the replaced title cards | Bouncing shadowed capitals | Outlined capitals in red and cream |
 
 **Rules for every mode**
 1. **Start with the silhouette.** Fill the figure black. If the pose does not read, redraw it.
@@ -146,7 +147,7 @@ Line widths are measured as a share of frame height (middle value, 480-line copi
 - **B:** let objects and animals behave like instruments. Use hills, fences and grass tufts.
 - **C:** put something alive in every background. Transform one thing per scene. Keep the city dirty and slightly tilted.
 - **D:** cleaner and more symmetrical than C. Stage in three layers and move on the beat.
-- **E:** build from two dyes: a green family and a red-orange family. Black, cream and brown come from mixing. Suggested starting swatches, estimated from an aged scan: background `#84843c`, leaf `#546c24`, dark green `#143c05`, tan `#9c843c`, brick `#751f15`.
+- **E:** build from two inks only, a blue-green and a brick red, on a pale neutral ground. Mix them for browns and near-black. Starting swatches sampled from the 16mm print: ground `#cccacc`, dark green `#142c21`, brick `#974f46`. Treat them as a design choice, not a historical measurement.
 
 **Timing**
 - In the seven sound films, 65-90% of screen time changed on **every frame**. Much of the rest was held for two frames. "Everything on twos" is wrong for these films.
@@ -179,11 +180,11 @@ Scholars link this whole style to blackface minstrelsy, including its black bodi
 
 - No racial or ethnic caricature, dialect voices or minstrel tunes.
 - Avoid the full combination of black face area, oversized pale mouth and white gloves on human-like characters. Keep animals and objects clearly animals and objects.
-- No nooses, no leering, no jokes about body size, and no "drunk Mexican" or "Eskimo" settings.
+- No nooses, no leering, no jokes about body size, and no "drunk Mexican" or "Eskimo" clichés.
 - Reviewers should flag any of these as a material flaw, even when the source film contains them.
 
 ## 5. Viewed and not viewed
 
-- **Viewed as sampled frames:** items 1-6 and 8-15, plus *Eskimotive*. **Viewed as a still:** item 7. Also viewed while researching rights: *Feline Follies* (1919), *The Ocean Hop* (1927) and Grim Natwick's Bimbo sketches.
+- **Viewed as sampled frames:** items 1-6 and 8-15, plus *Eskimotive* and the second *Fiddlesticks* print. **Viewed as a still:** item 7. Also viewed while researching rights: *Feline Follies* (1919), *The Ocean Hop* (1927) and Grim Natwick's Bimbo sketches.
 - **Not viewed:** item 16.
 - **Not assessed:** sound, music, voices and lip-sync.

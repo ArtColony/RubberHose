@@ -1,7 +1,7 @@
 %!PS
 % Every public word leaves the operand, dictionary and graphics stacks as documented.
 << /PageSize [400 400] >> setpagedevice
-(lib/ink.ps) run (lib/parts.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run
+(lib/ink.ps) run (lib/parts.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (gallery/garret.ps) run
 /fails 0 def
 /expect { % name results proc
   /pr exch def /rs exch def /nm exch def
@@ -46,6 +46,8 @@ rh.eases { pop /e exch def (ease) 2 { 0 rh.eases e get exec 1 rh.eases e get exe
 [ [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] ] { aload pop /dr exch def /Q exch def
   [ /smile /brow /asym /lid /gx /gy /tilt /turn /jaw /roundness /blink /ears /lean ] { /ch exch def [ -1 0 1 ] { /v exch def
     ch 20 string cvs 0 { << ch v >> Q rh.pose dr } expect } forall } forall } forall
+[ 2 -2 ] { /v exch def (inkwell in profile) 0 { << /turn v >> R rh.pose inkwell.draw } expect } forall
+(moon) 0 { 0 garret.moon 1 garret.moon } expect
 (felix without his tail) 0 { << /tail null >> felix.rest rh.pose felix.draw } expect
 (bimbo with cloth and tray) 0 { << /cloth true /holdL {bimbo.tray} >> bimbo.rest rh.pose bimbo.draw } expect
 % lettering: coverage and advances

@@ -35,8 +35,10 @@
 /inkwell.beret [ /c 38 158 62 163 72 178 54 197 12 206 -36 200 -72 182 -86 162 -72 150 /c -38 156 0 150 ] true rh.form def
 
 /inkwell.label { % an apothecary's label with bitten corners, wrapped round the glass by yaw
-  /yw turn 17 mul def   % the label slides round the glass; its far edge is foreshortened
+  /pf turn abs 1 sub dup 0 lt { pop 0 } if def   % 0 to a three-quarter view, 1 in profile
+  /yw turn 17 mul pf turn 0 lt { neg } if 10 mul add def   % the label slides round the glass; its far edge is foreshortened
   /yl yw 60 sub yw 0 lt { yw -0.55 mul add } if def /yr yw 60 add yw 0 gt { yw -0.55 mul add } if def
+  pf 0 gt { yw 0 gt { /yr 78 def /yl yl pf 12 mul add def } { /yl -78 def /yr yr pf 12 mul sub def } ifelse } if
   [ /c yl 12 add 94 yw 98 /c yr 12 sub 94 yr 9 sub 85 /c yr 83 yr 3 add 52 /c yr 21 yr 9 sub 19 /c yr 12 sub 10 yw 5 /c yl 12 add 10 yl 9 add 19 /c yl 21 yl 3 sub 52 /c yl 83 yl 9 add 85 ] true rh.form
 } bind def
 
@@ -44,16 +46,17 @@
   inkwell.label 1 2.6 { 0.55 setgray 1.1 setlinewidth
     gsave yw 52 translate 0.9 0.87 scale yw neg -52 translate inkwell.label newpath rh.path stroke grestore } rh.celwith
   % the eyes are too big for the label, and share an edge
-  [ -1 1 ] { /sd exch def
+  [ -1 1 ] { /sd exch def  pf 0.5 gt turn sd mul 0 gt and not {
     gsave yw 0.98 mul sd 18.5 mul 1 turn abs 0.1 mul sub mul add 76 translate
-      18.5 turn sd mul dup 0 gt { -4.4 } { -0.6 } ifelse mul add 30 sd 1 4.6 rh.eye grestore } forall
+      18.5 turn sd mul dup 0 gt { -4.4 } { -0.6 } ifelse mul add 30 sd 1 4.6 rh.eye grestore } if } forall
   gsave inkwell.bottle newpath rh.path clip newpath   % brows are scratched in the glass, so they end with it
-  [ -1 1 ] { /sd exch def
-    gsave yw 0.8 mul sd 27 mul add 113 translate 1 setgray 12 sd 3.4 inkwell.palebrow grestore } forall grestore
-  gsave yw 1.02 mul 38 translate 33 1 turn abs 0.1 mul sub mul 4.6 rh.mouth grestore
+  [ -1 1 ] { /sd exch def  pf 0.5 gt turn sd mul 0 gt and not {
+    gsave yw 0.8 mul sd 27 mul add 113 translate 1 setgray 12 sd 3.4 inkwell.palebrow grestore } if } forall grestore
+  gsave yw 1.02 mul 38 translate 33 pf 9 mul sub 1 turn abs 0.1 mul sub mul 4.6 rh.mouth grestore
   stache 0 gt { inkwell.stache } if
   % the nose, over everything
-  rh.ink rh.tone yw 1.45 mul 52 11 8 rh.disc 1 setgray yw 1.45 mul 4 sub 55 3.4 2 rh.disc
+  /nx yw 1.45 mul pf turn 0 lt { neg } if 15 mul add def   % in profile it breaks the outline
+  rh.ink rh.tone nx 52 11 8 rh.disc 1 setgray nx 4 sub 55 3.4 2 rh.disc
 } bind def
 /inkwell.palebrow { % brows are scratched out of the black glass
   8 dict begin /wt exch def /side exch def /bw exch def
@@ -79,8 +82,7 @@
     inkwell.quill 1 4.4 { 0.74 setgray [ 14 40 7 24 84 8 8 144 5 ] rh.brush } rh.celwith
     rh.ink rh.tone [ [-1 24 2.4 3 74 1.7 4 118 .6] [2 56 .9 -5 64 1.3 -12 66 .5] [4 88 .9 -4 97 1.3 -10 99 .5] [3 66 .9 11 76 1.3 16 78 .5] [4 92 .8 10 101 1.2 14 103 .5] ] rh.marks
   grestore
-  inkwell.beret 0.36 5 { 0.6 setgray [ -60 179 3 -26 193 6 14 197 2.4 ] rh.brush
-     rh.ink rh.tone [ [-80 160 .8 -50 164 2 -22 157 .6] [62 170 .8 48 163 1.8 30 162 .6] ] rh.marks } rh.celwith
+  inkwell.beret 0.36 5 { rh.ink rh.tone [ [-80 160 .8 -50 164 2 -22 157 .6] [62 170 .8 48 163 1.8 30 162 .6] ] rh.marks } rh.celwith
   [ [-8 202 5.2 -4 214 4.4] ] 0.36 4 rh.fuse
   grestore
 } bind def
@@ -93,7 +95,8 @@
   [ -9 1 -7 9 6 9 10 1 7 -9 -6 -9 ] 0.62 4.6 { inkwell.stripes } rh.celwith
   grestore
 } bind def
-/inkwell.stripes { gsave 0.93 setgray 4.2 setlinewidth newpath -60 11 60 { dup -64 moveto 34 add 26 lineto } for stroke grestore } bind def
+/inkwell.stripes { gsave 0.95 setgray   % a few broad ones, each brushed by hand
+  [ [ -58 -20 3 -46 2 4.6 -34 24 3.4 ] [ -38 -46 3.6 -27 -8 5.4 -14 24 4 ] [ -20 -62 3 -4 -14 4.2 8 20 3 ] [ 0 -62 4 12 -20 5.8 30 24 4.4 ] [ 20 -62 3 33 -14 4.4 50 22 3 ] ] rh.marks grestore } bind def
 
 /inkwell.glass { % the bottle itself
   inkwell.bottle rh.ink 5 {

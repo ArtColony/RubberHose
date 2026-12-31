@@ -5,7 +5,7 @@
 [ /c -10 -10 /c -10 910 /c 1210 910 /c 1210 -10 ] 0.30 33 rh.wash 600 560 200 600 560 640 1 .22 rh.glow
 /B /Ballyhoo rh.font def
 /say { gsave B 17 scalefont setfont .82 setgray rh.cshow grestore } def
-B 8 rh.inflate 30 0.05 rh.outline 62 -74 0.05 rh.block 1 rh.lilt 150 scalefont setfont 1 setgray (BALLYHOO) 600 742 rh.cshow
+B 4 rh.inflate 30 0.05 rh.outline 62 -74 0.05 rh.block 1 rh.lilt 150 scalefont setfont 1 setgray (BALLYHOO) 600 742 rh.cshow
 B 54 scalefont setfont .97 setgray
 (ABCDEFGHIJKLM) 600 640 rh.cshow (NOPQRSTUVWXYZ) 600 574 rh.cshow (1234567890 &!?.,'-:") 600 508 rh.cshow
 B 30 scalefont setfont (The quick brown fox jumps over the lazy dog) 600 456 rh.cshow
@@ -14,5 +14,5 @@ B 30 scalefont setfont (The quick brown fox jumps over the lazy dog) 600 456 rh.
 0 1 6 { /i exch def F i get aload pop /nm exch def /f exch def
   /xx i 4 lt { 165 i 290 mul add } { 310 i 4 sub 290 mul add } ifelse def /yy i 4 lt { 330 } { 180 } ifelse def
   gsave f 96 scalefont setfont 1 setgray (Gag) xx yy rh.cshow grestore nm xx yy 38 sub say } for
-/Times-BoldItalic rh.adapt 16 2 rh.wobble 26 0.05 rh.outline 40 -46 0.05 rh.block 44 scalefont setfont 1 setgray (Functors stack, on any outline font) 600 62 rh.cshow
+B 5 rh.inflate 16 2 rh.wobble 26 0.05 rh.outline 40 -46 0.05 rh.block 44 scalefont setfont 1 setgray (Functors stack, in any order) 600 62 rh.cshow
 showpage
