@@ -11,6 +11,7 @@
 %   /footL /footR [x y turn flip]          ankles, in stage space
 %   /armL /armR /legL /legR                which way each hose bows, -1..1
 %   /holdL /holdR {proc}  drawn in the glove's own frame, under the fingers
+%   /overL /overR {proc}  the same, but over the fingers
 %   /drag deg       how far the quill and beret trail behind
 
 /inkwell.rest <<
@@ -19,7 +20,7 @@
   /handL [-112 92 196 1 /relax] /handR [112 92 -196 -1 /relax]
   /footL [-34 22 0 -1] /footR [34 22 0 1]
   /armL -1 /armR 1 /legL 0.5 /legR -0.5
-  /holdL null /holdR null
+  /holdL null /holdR null /overL null /overR null
 >> def
 
 % square-shouldered drawing-ink bottle: broad base, short neck, fat glass lip
@@ -42,8 +43,9 @@
   [ -1 1 ] { /sd exch def
     gsave yw 1.15 mul sd 18.5 mul add 76 translate
       18.5 turn sd mul -2.4 mul add 30 sd 1 4.6 rh.eye grestore } forall
+  gsave inkwell.bottle newpath rh.path clip newpath   % brows are scratched in the glass, so they end with it
   [ -1 1 ] { /sd exch def
-    gsave yw 1.1 mul sd 27 mul add 117 translate 1 setgray 12 sd 3.4 inkwell.palebrow grestore } forall
+    gsave yw 0.8 mul sd 27 mul add 113 translate 1 setgray 12 sd 3.4 inkwell.palebrow grestore } forall grestore
   gsave yw 1.2 mul 38 translate 30 4.6 rh.mouth grestore
   % the nose, over everything
   rh.ink rh.tone yw 1.75 mul 52 11 8 rh.disc 1 setgray yw 1.75 mul 4 sub 55 3.4 2 rh.disc
@@ -87,12 +89,13 @@
     1 setgray [ [ 68 30 1 71 58 3.4 65 84 1.2 ] [ 57 96 2.8 50 102 1.8 ] [ -15 124 .8 -15 134 2.2 -15 138 1 ] ] rh.marks } rh.celwith
 } bind def
 
-/inkwell.arm { % hand bow shoulderX shoulderY hold
-  /hd exch def /sy exch def /sx exch def /bw exch def /h exch def
+/inkwell.arm { % hand bow shoulderX shoulderY hold over
+  /ov exch def /hd exch def /sy exch def /sx exch def /bw exch def /h exch def
   sx sy h 0 get h 1 get 108 bw 8 7 rh.hose
   gsave h 0 get h 1 get translate h 2 get rotate h 3 get 1 scale 
     /hd load null ne { hd } if
-    h 4 get 4.6 rh.glove grestore
+    h 4 get 4.6 rh.glove
+    /ov load null ne { ov } if grestore
 } bind def
 /inkwell.leg { % foot bow hipx
   /hx exch def /bw exch def /f exch def
@@ -113,7 +116,21 @@
   footR legR 24 inkwell.leg
   /back where { pop back } if
   gsave inkwell.frame inkwell.hat inkwell.glass gsave tilt 6 mul rotate inkwell.face grestore inkwell.bow grestore
-  handL armL -68 58 inkwell.at /holdL load inkwell.arm
-  handR armR  68 58 inkwell.at /holdR load inkwell.arm
+  handL armL -68 58 inkwell.at /holdL load /overL load inkwell.arm
+  handR armR  68 58 inkwell.at /holdR load /overR load inkwell.arm
   end end
+} bind def
+
+% ---- his tools: use as /holdL and /holdR ------------------------------------------
+/inkwell.brush { % along x at y = 27, bristles at +x
+  [ [ -46 27 2 10 27 3.2 58 27 2.6 ] ] 0.7 3 rh.fuse
+  [ [ 56 27 4.6 72 27 5 ] ] 0.9 3 rh.fuse
+  rh.ink rh.tone [ 72 27 5 86 28 7 104 24 1 ] rh.brush
+} bind def
+/inkwell.palette { % use as /overL: lies over the hand with the thumb up through it
+  [ -58 26 -52 58 -18 78 30 76 62 56 64 30 44 14 24 20 /c 8 26 -8 12 -36 10 ] 0.9 4.6 {
+    [ [ -38 34 9 7 0.12 ] [ -32 54 9 7 0.4 ] [ -10 66 9 7 0.62 ] [ 16 67 9 7 1 ] [ 42 58 9 7 0.25 ] ] { aload pop /pv exch def
+      4 copy 1.6 add exch 1.6 add exch rh.ink rh.tone rh.disc pv setgray rh.disc } forall } rh.celwith
+  rh.ink rh.tone 24 38 11 8 rh.disc
+  [ [ 24 36 6.4 27 48 7.2 34 56 6.4 ] ] 1 4.2 rh.fuse
 } bind def

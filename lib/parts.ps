@@ -44,6 +44,9 @@
   14 dict begin /w1 exch def /w0 exch def /sd exch def /lng exch def
   /y1 exch def /x1 exch def /y0 exch def /x0 exch def
   x0 y0 x1 y1 lng sd rh.bend /my exch def /mx exch def
+  % pulled past its length, a hose thins as it stretches
+  /d x1 x0 sub dup mul y1 y0 sub dup mul add sqrt def
+  /q d lng gt { lng d div sqrt } { 1 } ifelse def /w0 w0 q mul def /w1 w1 q mul def
   rh.ink rh.tone [ x0 y0 w0 mx my w0 w1 add 2 div x1 y1 w1 ] rh.brush end
 } bind def
 % the same limb in a pale tone with an ink outline:  ... w0 w1 tone weight rh.sleeve
@@ -124,9 +127,9 @@
           rx 1.2 mul ey 1.3 mul lineto rx -1.2 mul ey 1.3 mul lineto closepath fill
         rh.ink rh.tone [ rx -1.1 mul ly sl side mul sub wt 0.3 mul 0 ly ey 0.1 mul add wt 0.6 mul rx 1.1 mul ly sl side mul add wt 0.3 mul ] rh.brush } if
       % a real smile pushes the lower lid up
-      smile 0.45 gt { /pu smile 0.45 sub ry mul 0.62 mul def
+      smile 0.45 gt { /pu smile 0.45 sub ry mul 0.5 mul def
         skin rh.tone 0 ey neg ry 0.5 mul sub pu add rx 1.35 mul ry 0.5 mul rh.disc
-        rh.ink rh.tone [ rx -0.95 mul ey neg pu add ry 0.12 mul sub 0.6 0 ey neg pu add wt 0.45 mul rx 0.95 mul ey neg pu add ry 0.12 mul sub 0.6 ] rh.brush } if
+        rh.ink rh.tone [ rx -0.78 mul ey neg pu add ry 0.1 mul sub 0.4 0 ey neg pu add wt 0.34 mul rx 0.78 mul ey neg pu add ry 0.1 mul sub 0.4 ] rh.brush } if
     grestore
   } {
     % shut: happy eyes arch up, tired ones hang

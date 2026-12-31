@@ -1,0 +1,21 @@
+%!PS
+% WET PAINT. Inkwell finishes a modest likeness.
+%   pscat --png wet-paint.png gallery/wet-paint.ps        clean cel
+/wetpaint where { pop } { << /PageSize [960 720] >> setpagedevice } ifelse
+(lib/ink.ps) run (lib/parts.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run
+(cast/inkwell/model.ps) run (gallery/garret.ps) run (gallery/easel.ps) run
+/proud << /turn -.35 /gx -.75 /gy .5 /smile .5 /lid -.75 /brow .35 /asym .4 /tilt 0 >> inkwell.rest rh.pose def
+/atwork <<
+  /turn .8 /gx .8 /gy .12 /smile .7 /jaw .3 /brow .5 /asym -.3 /lid .1 /tilt -.4
+  /lean -12 /squash 1.06 /drag 14 /hip [2 92]
+  /footL [-74 45 -38 1] /legL -.7 /footR [44 22 0 1] /legR -.8
+  /handR [150 178 -8 1 /hold] /armR -1 /holdR { inkwell.brush }
+  /handL [-128 104 24 -1 /relax] /armL -1 /overL { inkwell.palette }
+  >> inkwell.rest rh.pose def
+/wetpaint.draw {
+  garret.set
+  700 66 130 garret.shade 330 60 150 garret.shade
+  gsave 700 74 translate 1.22 dup scale proud easel.draw grestore
+  gsave 318 56 translate 1.34 dup scale atwork inkwell.draw grestore
+} bind def
+/wetpaint.show where { pop } { wetpaint.draw showpage } ifelse

@@ -1,0 +1,36 @@
+%!PS
+% The easel and the masterpiece. Origin at the foot of the front leg; needs cast/inkwell/model.ps.
+/easel.canvas [ /c -92 0 /c -98 222 /c 98 230 /c 94 -6 ] true rh.form def
+% posePortrait easel.draw -
+/easel.draw {
+  3 dict begin /por exch def
+  % back leg, then front legs, in turned wood
+  [ [ 20 300 4 60 150 5 96 18 4.6 ] ] 0.42 4 rh.fuse
+  [ [ -14 372 4.4 -44 180 5.4 -78 -4 5 ] [ 10 372 4.4 36 180 5.4 66 -12 5 ] ] 0.6 4.4 rh.fuse
+  [ [ -92 118 6 0 114 6.4 90 116 6 ] ] 0.68 4.4 rh.fuse
+  gsave 0 126 translate -1.5 rotate
+    easel.canvas 0.97 5 {
+      % paint: a dark ground scrubbed in, and the sitter as he sees himself
+      0.68 setgray newpath -84 14 moveto -92 90 -86 150 -88 208 curveto -30 220 30 214 86 218 curveto 82 150 90 80 82 8 curveto 30 16 -30 6 -84 14 curveto closepath fill
+      [ [ -84 40 1 -40 46 5 20 38 1 ] [ -30 206 1 20 212 5 84 200 1 ] [ -86 170 1 -60 150 6 -50 110 1 ] [ 60 180 1 78 150 6 84 90 1 ] ] { 0.78 setgray rh.brush } forall
+      0.86 setgray [ 0 128 64 1 128 64 ] rh.brush
+      gsave 2 -22 translate 0.92 dup scale por inkwell.portrait grestore
+      % drips off the signature corner
+    } rh.celwith
+  grestore
+  [ [ -8 352 7 6 352 7 ] ] 0.5 4.4 rh.fuse
+  end
+} bind def
+
+% The portrait: his own model, posed grandly, with laurels and a moustache he does not have
+/inkwell.portrait {
+  40 dict copy begin 60 dict begin
+  gsave 0 44 translate 0.98 1.02 scale
+    inkwell.glass inkwell.face
+    rh.ink rh.tone [ [ 4 42 1.6 20 35 4.8 40 47 3 44 58 .7 ] [ -4 42 1.6 -20 35 4.8 -40 47 3 -44 58 .7 ] ] rh.marks
+    [ -1 1 ] { /sd exch def gsave sd 1 scale
+       0 1 4 { /i exch def gsave 24 i 11 mul add 146 i i mul 3.2 mul sub translate 62 i 26 mul sub rotate
+         [ /c 0 -4 7 5 /c 0 22 -7 5 ] 0.62 3 rh.cel grestore } for grestore } forall
+    inkwell.bow
+  grestore end end
+} bind def
