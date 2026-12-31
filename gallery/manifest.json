@@ -11,6 +11,8 @@
    "alt": "An ink bottle in a beret leaps in the air beside his easel", "text": "Inkwell paints a modest likeness of himself, and it has opinions. 22 seconds."},
   {"id": "den", "section": "pictures", "title": "A Night at the Den", "video": true, "poster": 27, "source": "gallery/den-film.ps", "score": "score/den.ps",
    "alt": "Lucky and Professor Hoot in portrait frames beside a colour backgammon board", "text": "Lucky and Hoot play backgammon in GamingDen, an ArtColony program with its own room, rules and board. The voices are synthetic. 50 seconds."},
+  {"id": "studio", "section": "pictures", "title": "In the Studio", "video": true, "file": "gallery/studio.mp4", "poster": 9.1, "source": "scripts/take.py",
+   "alt": "Professor Hoot on a small stage, wings out, startled", "text": "The Professor listens, thinks, lectures, is interrupted and answers. A scripted take through psavatar, the program that lets you talk to him yourself. 14 seconds."},
   {"id": "type-reel", "section": "pictures", "title": "Letters That Move", "video": true, "poster": 25, "source": "gallery/type-reel-film.ps", "score": "score/type-reel.ps",
    "alt": "The letters of SO LONG jump and wave on their own legs", "text": "Two typefaces, what can be done to them, and some letters with legs. 30 seconds."},
   {"id": "motion-lab", "section": "pictures", "title": "Motion Laboratory", "video": true, "poster": 28.3, "source": "gallery/motion-lab-film.ps", "score": "score/motion-lab.ps",

@@ -42,16 +42,16 @@ def size(png):
 def piece(i):
     links, k = [], i["id"]
     if i.get("video"):
-        src = B / f"{k}.mp4"
+        src = ROOT / i["file"] if "file" in i else B / f"{k}.mp4"
         p = probe(src)
         v = next(s for s in p["streams"] if s["codec_type"] == "video")
         assert any(s["codec_type"] == "audio" for s in p["streams"]), f"{k} has no sound"
-        want = float(re.search(r"/Duration ([\d.]+)", (ROOT / i["source"]).read_text())[1])
+        want = float(re.search(r"/Duration ([\d.]+)|LENGTH, CUT = ([\d.]+)", (ROOT / i["source"]).read_text()).expand(r"\1\2"))
         assert abs(float(p["format"]["duration"]) - want) < .3, f"{k} is {p['format']['duration']} s, not {want}"
-        shutil.copy(src, OUT)
+        shutil.copy(src, OUT / f"{k}.mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(i["poster"]), "-i", str(src), "-frames:v", "1", "-q:v", "3", str(OUT / f"{k}.jpg")], check=True)
         media = f'<video controls preload="none" playsinline width="{v["width"]}" height="{v["height"]}" poster="{k}.jpg" src="{k}.mp4" aria-label="{escape(i["title"])}. {escape(i["alt"])}"></video>'
-        links += [f'<a href="{k}.mp4" download>Download</a>', f'<a href="{BLOB}/{i["score"]}">Score</a>']
+        links += [f'<a href="{k}.mp4" download>Download</a>'] + ([f'<a href="{BLOB}/{i["score"]}">Score</a>'] if "score" in i else [])
     else:
         src = B / i["image"]
         shutil.copy(src, OUT)
@@ -64,7 +64,7 @@ def piece(i):
         shutil.copy(ROOT / i["voice"], OUT / f"{k}.wav")
         voice = f'<audio controls preload="none" src="{k}.wav" aria-label="{escape(i["title"])} says hello, in a synthetic voice"></audio>'
     assert (ROOT / i["source"]).is_file(), i["source"]
-    links.append(f'<a href="{BLOB}/{i["source"]}">PostScript</a>')
+    links.append(f'<a href="{BLOB}/{i["source"]}">{"PostScript" if i["source"].endswith(".ps") else "How it was made"}</a>')
     if k == "classics":
         links.append(f'<a href="{BLOB}/docs/rights.md">Rights notes</a>')
     return i["section"], f'<article id="{k}">{media}<div><h3>{escape(i["title"])}</h3><p>{escape(i["text"])}</p>{voice}<div class="links">{"".join(links)}</div></div></article>'

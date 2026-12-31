@@ -33,7 +33,7 @@ Run from the project root; programs load `lib/` by relative path, and psanim rea
 | [`skills/`](skills/README.md) | Six guides for an agent or a person: characters, acting, painting, lettering, packaging, review. [docs/tutorial.md](docs/tutorial.md) uses them all once |
 | `adapters/psavatar` | Lets psavatar's live performances drive our figures, there and in GamingDen |
 
-Each file's header documents its words. [INIT.md](INIT.md) is the brief; [reviews/](reviews/) holds the
+[docs/troubleshooting.md](docs/troubleshooting.md) is for when it goes wrong, and what would come next. Each file's header documents its words. [INIT.md](INIT.md) is the brief; [reviews/](reviews/) holds the
 rubric, candidates and findings.
 
 Code is MIT or Apache-2.0, at your choice. Original artwork, characters and lettering are CC0 1.0.
