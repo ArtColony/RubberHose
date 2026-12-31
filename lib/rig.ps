@@ -1,0 +1,48 @@
+%!PS
+% RubberHose rig: hanging hose limbs on a body. Needs lib/parts.ps.
+%
+% A figure stands on y = 0 and faces us. Its body moves as one squashy piece; hands and
+% feet are placed on the stage and the hoses find their own way there. Pose channels:
+%   /hip [x y] /squash s /lean deg          the body: s below 1 squashes, above stretches, volume kept
+%   /handL /handR [x y turn flip /glove]    wrists          L is the viewer's left
+%   /footL /footR [x y turn flip]           ankles          flip -1 mirrors, so toes point left
+%   /armL /armR /legL /legR  -1..1          which way each hose bows
+%   /holdL /holdR {proc} or null            drawn in the hand's frame, under the fingers
+%   /overL /overR {proc} or null            the same, over the fingers
+%   /backL /backR bool                      that arm passes behind the body
+% A figure need not have them all: leave out what it lacks.
+%
+%   pose {draw} rh.perform -             run draw with the pose's channels as plain names
+%   rh.body -                            move into the body's own space (origin at the hip)
+%   x y rh.onbody X Y                    where a point of the body has got to on the stage
+%   [x y turn flip ...] rh.place -       move to a wrist or ankle
+%   hand bow sx sy long w0 w1 rh.arm -   a hose from a point of the body to a hand
+%   foot bow dx long w0 w1 rh.leg -      a hose from beside the hip to an ankle
+%   hand hold over {glove} rh.grip -     what is held, the glove (given /name), what is over it
+
+/rh.stand <<                              % a rest pose to build on
+  rh.rest { } forall
+  /hip [0 86] /squash 1 /lean 0 /drag 0 /hatup 0
+  /handL [-92 96 180 1 /relax] /handR [92 96 -180 -1 /relax]
+  /footL [-28 22 0 -1] /footR [28 22 0 1]
+  /armL -0.8 /armR 0.8 /legL 0.4 /legR -0.4
+  /holdL null /holdR null /overL null /overR null /backL false /backR false >> def
+
+/rh.perform { exch 60 dict copy begin 60 dict begin exec end end } bind def
+/rh.body { hip aload pop translate lean rotate 1 squash sqrt div squash scale } bind def
+/rh.onbody { gsave matrix currentmatrix 3 1 roll rh.body transform 3 -1 roll itransform grestore } bind def
+/rh.place { dup 0 get 1 index 1 get translate dup 2 get rotate 3 get 1 scale } bind def
+/rh.arm {
+  10 dict begin /w1 exch def /w0 exch def /lg exch def /sy exch def /sx exch def /bw exch def /h exch def
+  sx sy rh.onbody h 0 get h 1 get lg bw w0 w1 rh.hose end
+} bind def
+/rh.leg {
+  10 dict begin /w1 exch def /w0 exch def /lg exch def /dx exch def /bw exch def /f exch def
+  hip 0 get dx add hip 1 get f 0 get f 1 get lg bw w0 w1 rh.hose end
+} bind def
+/rh.grip { % what is held may paint with any channel, so nothing of ours is left open
+  gsave 4 -1 roll dup rh.place 4 get                % hold over glove /name
+  4 -1 roll dup null ne { exec } { pop } ifelse     % over glove /name
+  exch exec
+  dup null ne { exec } { pop } ifelse grestore
+} bind def

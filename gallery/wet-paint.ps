@@ -2,7 +2,7 @@
 % WET PAINT. Inkwell finishes a modest likeness.
 %   pscat --png wet-paint.png gallery/wet-paint.ps        clean cel
 /wetpaint where { pop } { << /PageSize [960 720] >> setpagedevice } ifelse
-(lib/ink.ps) run (lib/parts.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/film.ps) run (lib/letter.ps) run
 (cast/inkwell/model.ps) run (gallery/garret.ps) run (gallery/easel.ps) run
 /proud << /turn -.35 /gx -.75 /gy .5 /smile .5 /lid -.75 /brow .35 /asym .4 /stache 1 >> inkwell.rest rh.pose def
 /atwork <<

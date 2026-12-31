@@ -1,7 +1,7 @@
 %!PS
 % Inkwell: a bottle of drawing ink who paints. The paper label is his face, a beret
 % sits over the cork and the quill he was filled for is stuck through it.
-% Needs lib/ink.ps and lib/parts.ps. Ground is y = 0; he stands about 300 tall.
+% Needs lib/ink.ps, lib/parts.ps and lib/rig.ps. Ground is y = 0; he stands about 300 tall.
 %
 % Body channels, all optional over /inkwell.rest:
 %   /hip [x y]      middle of the bottle's base
@@ -104,39 +104,21 @@
     1 setgray [ [ 68 30 1 71 58 3.4 65 84 1.2 ] [ 57 96 2.8 50 102 1.8 ] [ -15 124 .8 -15 134 2.2 -15 138 1 ] ] rh.marks } rh.celwith
 } bind def
 
-/inkwell.arm { % hand bow shoulderX shoulderY hold over
-  /ov exch def /hd exch def /sy exch def /sx exch def /bw exch def /h exch def
-  sx sy h 0 get h 1 get 108 bw 8 7 rh.hose
-  gsave h 0 get h 1 get translate h 2 get rotate h 3 get 1 scale 
-    /hd load null ne { hd } if
-    h 4 get 4.6 rh.glove
-    /ov load null ne { ov } if grestore
+/inkwell.armL { handL armL -68 58 108 8 7 rh.arm handL /holdL load /overL load { 4.6 rh.glove } rh.grip } bind def
+/inkwell.armR { handR armR  68 58 108 8 7 rh.arm handR /holdR load /overR load { 4.6 rh.glove } rh.grip } bind def
+/inkwell.leg { % foot bow dx
+  2 index 4 1 roll 78 8.4 7.4 rh.leg
+  gsave rh.place 0.86 0.36 4.8 rh.shoe grestore
 } bind def
-/inkwell.leg { % foot bow hipx
-  /hx exch def /bw exch def /f exch def
-  hip 0 get hx add hip 1 get f 0 get f 1 get 78 bw 8.4 7.4 rh.hose
-  gsave f 0 get f 1 get translate f 2 get rotate f 3 get 1 scale
-    0.86 0.36 4.8 rh.shoe grestore
-} bind def
-
-% where a point of the bottle lands on the stage
-/inkwell.at { gsave matrix currentmatrix 3 1 roll inkwell.frame transform 3 -1 roll itransform grestore } bind def
-/inkwell.frame { hip aload pop translate lean rotate 1 squash sqrt div squash scale } bind def
-
-/inkwell.armL { handL armL -68 58 inkwell.at /holdL load /overL load inkwell.arm } bind def
-/inkwell.armR { handR armR  68 58 inkwell.at /holdR load /overR load inkwell.arm } bind def
 
 % pose inkwell.draw -     at the current origin, standing on y = 0
-/inkwell.draw {
-  40 dict copy begin 60 dict begin
-
+/inkwell.draw { {
   footL legL -24 inkwell.leg
   footR legR 24 inkwell.leg
   backL { inkwell.armL } if backR { inkwell.armR } if
-  gsave inkwell.frame inkwell.hat inkwell.glass gsave tilt 6 mul rotate inkwell.face grestore inkwell.bow grestore
+  gsave rh.body inkwell.hat inkwell.glass gsave tilt 6 mul rotate inkwell.face grestore inkwell.bow grestore
   backL not { inkwell.armL } if backR not { inkwell.armR } if
-  end end
-} bind def
+} rh.perform } bind def
 
 % ---- his tools: use as /holdL and /holdR ------------------------------------------
 /inkwell.brush { % along x at y = 27, bristles at +x

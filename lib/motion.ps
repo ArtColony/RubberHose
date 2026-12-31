@@ -1,5 +1,6 @@
 %!PS
-% RubberHose motion: acting from key poses. Needs lib/parts.ps. Pure: a pose is a function of time.
+% RubberHose motion: acting from key poses. Needs lib/parts.ps. Works on any figure
+% with a /hip and /squash; other channels are used where the pose has them. Pure: a pose is a function of time.
 %
 % A track is a list of moves. Each says when it starts, when it lands, what pose it lands in
 % and how; between moves the pose holds, as an animator would hold it.
@@ -38,22 +39,23 @@
       /ps from to e rh.mix def
       mv length 4 gt { /bw u 180 mul sin mv 4 get mul def
         [ /handL /handR /footL /footR ] { /k exch def
-          /a from k get def /b to k get def /c ps k get def
-          c 0 c 0 get b 1 get a 1 get sub bw mul sub put
-          c 1 c 1 get b 0 get a 0 get sub bw mul add put } forall } if
+          from k known to k known and { /a from k get def /b to k get def /c ps k get def
+            c 0 c 0 get b 1 get a 1 get sub bw mul sub put
+            c 1 c 1 get b 0 get a 0 get sub bw mul add put } if } forall } if
       ps } ifelse } ifelse
   end
 } bind def
 
 % v limit rh.reach v'     clamp to +-limit
-/rh.reach { 2 copy gt { exch } if pop dup -34 lt { pop -34 } if } bind def
+/rh.reach { dup 3 1 roll 2 copy gt { exch } if pop exch neg 2 copy lt { exch } if pop } bind def
 
 % how far a trailing part swings: the body's recent past against its present, ringing down
 /rh.play {
   16 dict begin /t exch def /tr exch def
-  /ps tr t rh.act 40 dict copy def
+  /ps tr t rh.act 60 dict copy def
+  [ /drag /hatup /lean ] { ps 1 index known { pop } { ps exch 0 put } ifelse } forall   % a figure may lack these
   /b1 tr t 0.07 sub rh.act def /b2 tr t 0.16 sub rh.act def /b3 tr t 0.30 sub rh.act def
-  /kx { /hip get 0 get } def /ky { /hip get 1 get } def /kl { /lean get } def
+  /kx { /hip get 0 get } def /ky { /hip get 1 get } def /kl { dup /lean known { /lean get } { pop 0 } ifelse } def
   /sw ps kx b1 kx sub 0.5 mul ps kx b2 kx sub 0.35 mul add b2 kx b3 kx sub 0.30 mul sub
       b1 kl ps kl sub 0.5 mul add b2 kl ps kl sub 0.35 mul add b3 kl b2 kl sub 0.30 mul sub def
   ps /drag ps /drag get sw 34 rh.reach add put
@@ -75,6 +77,6 @@
   /b t pd div 360 mul cos 1 exch sub 2 div dup mul dp mul def      % quick down, long up
   ps /hip [ ps /hip get aload pop b sub ] put
   ps /squash ps /squash get 1 b 0.0075 mul sub mul put
-  ps /drag ps /drag get t pd div 360 mul 70 sub sin dp mul 0.5 mul add put
+  ps /drag ps /drag known { ps /drag get } { 0 } ifelse t pd div 360 mul 70 sub sin dp mul 0.5 mul add put
   ps end
 } bind def

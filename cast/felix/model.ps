@@ -3,7 +3,7 @@
 % "Felix the Cat in Astronomeows" and "Eskimotive" (Pat Sullivan studio; Otto Messmer).
 % Public domain in the United States; see docs/rights.md. Not affiliated with any owner of
 % the name. Keep to the 1928 look: no bag, no long legs, no gloves, no notch in the pupil.
-% Needs lib/ink.ps and lib/parts.ps. Ground is y = 0; he stands about 270 tall to the ear tips.
+% Needs lib/ink.ps, lib/parts.ps and lib/rig.ps. Ground is y = 0; he stands about 270 tall to the ear tips.
 %
 % Channels over /felix.rest: /hip /squash /lean, /handL /handR [x y turn flip /mitten],
 % /footL /footR [x y turn flip], /armL /armR /legL /legR bow, /backL /backR,
@@ -53,38 +53,27 @@
     [ rx_ -0.88 mul ry_ -0.36 mul 1 0 ry_ -0.62 mul 1.9 rx_ 0.88 mul ry_ -0.36 mul 1 ] rh.brush
   } { brow -0.25 lt { rh.ink } { 1 } ifelse wt_ rh.eye } ifelse } bind def
 
-/felix.arm { % hand bow sx sy
-  /sy exch def /sx exch def /bw exch def /h exch def
-  sx sy h 0 get h 1 get 84 bw 9.4 8.4 rh.hose
-} bind def
-/felix.place { /p_ exch def p_ 0 get p_ 1 get translate p_ 2 get rotate p_ 3 get 1 scale } bind def
 /felix.hand { /h exch def
   % a pale edge only where the hand crosses his own black
-  gsave gsave felix.frame newpath felix.body rh.path 0 138 translate tilt 10 mul rotate felix.skull rh.path grestore clip newpath
-    h felix.place h 4 get 1.8 rh.mitten grestore
-  gsave h felix.place h 4 get 0 rh.mitten grestore } bind def
+  gsave gsave rh.body newpath felix.body rh.path 0 138 translate tilt 10 mul rotate felix.skull rh.path grestore clip newpath
+    h rh.place h 4 get 1.8 rh.mitten grestore
+  gsave h rh.place h 4 get 0 rh.mitten grestore } bind def
 
 /felix.leg { % foot bow hipx halo
   /ha exch def /hx exch def /bw exch def /f exch def
-  hip 0 get hx add hip 1 get f 0 get f 1 get 44 bw 12 10.5 rh.hose
-  gsave f 0 get f 1 get translate f 2 get rotate f 3 get 1 scale
+  f bw hx 44 12 10.5 rh.leg
+  gsave f rh.place
     ha { 1 setgray [ -17 -10 .4 -19 0 1.7 -12 14 1.5 4 13 .4 ] rh.brush } if  % a sliver of paper parts black from black
     rh.ink rh.tone newpath felix.foot rh.path fill grestore
 } bind def
-/felix.frame { hip aload pop translate lean rotate 1 squash sqrt div squash scale } bind def
-/felix.at { gsave matrix currentmatrix 3 1 roll felix.frame transform 3 -1 roll itransform grestore } bind def
-/felix.armL { handL armL -17 66 felix.at felix.arm } bind def
-/felix.armR { handR armR 17 66 felix.at felix.arm } bind def
 
 % pose felix.draw -
-/felix.draw {
-  45 dict copy begin 60 dict begin
-  /tail load null ne { gsave felix.frame rh.ink rh.tone tail rh.brush grestore } if
+/felix.draw { {
+  /tail load null ne { gsave rh.body rh.ink rh.tone tail rh.brush grestore } if
   footL legL -14 false felix.leg footR legR 14 true felix.leg
-  felix.armL felix.armR   % sleeves pass behind the head, hands in front of it
+  handL armL -17 66 84 9.4 8.4 rh.arm handR armR 17 66 84 9.4 8.4 rh.arm   % sleeves pass behind the head, hands in front of it
   backL { handL felix.hand } if backR { handR felix.hand } if
-  gsave felix.frame rh.ink rh.tone newpath felix.body rh.path fill
+  gsave rh.body rh.ink rh.tone newpath felix.body rh.path fill
     gsave 0 138 translate tilt 10 mul rotate felix.face grestore grestore
   backL not { handL felix.hand } if backR not { handR felix.hand } if
-  end end
-} bind def
+} rh.perform } bind def
