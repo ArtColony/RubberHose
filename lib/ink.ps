@@ -107,6 +107,7 @@
         /tx x1 x0 sub c0 mul x2 x1 sub c1 mul add x3 x2 sub c2 mul add def
         /ty y1 y0 sub c0 mul y2 y1 sub c1 mul add y3 y2 sub c2 mul add def
         /tl tx dup mul ty dup mul add sqrt 1e-6 add def
+        tl 1e-3 lt { /tx x3 x0 sub def /ty y3 y0 sub def /tl tx dup mul ty dup mul add sqrt def tl 1e-3 lt { /tx 1 def /ty 0 def /tl 1 def } if } if
         p-px null ne { /p-len p-len x p-px sub dup mul y p-py sub dup mul add sqrt add def } if
         /p-px x def /p-py y def
         x y tx tl div ty tl div p-len p-i u add } for } for ] def
