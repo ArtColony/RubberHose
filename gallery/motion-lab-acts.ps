@@ -4,7 +4,7 @@
 /A { rh.pose } bind def
 % ---- walks: [rest {draw} period stride lift start-x], speed follows from the stride, so nobody slides
 /walks [
-  [ << /turn .75 /gx .3 /lean -3 /smile .6 >> hoot.rest A { hoot.draw } 1.0 15 15 640 ]
+  [ << /glyph /R /gx .3 /smile .6 >> letter.rest A { letter.draw } .8 18 15 560 ]     % not the Professor: he and Felix do not share a shot
   [ << /turn .75 /gx .3 /lean -5 >> felix.rest A { felix.draw } .52 16 15 240 ]
   [ << /turn .75 /gx .3 /lean -4 >> bimbo.rest A { bimbo.draw } .62 22 20 20 ]
   [ << /turn .7 /gx .3 /lean -6 /smile .8 >> inkwell.rest A { inkwell.draw } .72 25 20 -190 ]
@@ -34,7 +34,7 @@
   /up << /gx .4 /gy 1 /brow .5 /smile .2 /tilt -.2 >> Q A def
   /try << /handR [ 104 300 -8 -1 /open ] /armR -.9 /squash 1.1 /hip [ 0 92 ] >> up A def
   /anti << /handR [ 118 70 -160 -1 /fist ] /armR .9 /squash .74 /hip [ 0 62 ] /blink 1 /press .7 >> up A def
-  /got << /handR [ star 0 get star 1 get 30 sub 0 -1 /fist ] /armR -.3 /squash 1.22 /hip [ 4 100 ] /lid .5 /jaw .6 /smile .7 /hatup 20 >> up A def
+  /got << /handR [ star 0 get star 1 get 30 sub 0 -1 /fist ] /armR -1 /squash 1.22 /hip [ 4 100 ] /lid .5 /jaw .6 /smile .7 /hatup 20 >> up A def
   /tug << /handR [ star 0 get star 1 get 38 sub 0 -1 /fist ] /squash .86 /hip [ -8 72 ] /press .6 /lid -.5 /jaw 0 >> got A def
   /have << /handR [ 92 150 -6 -1 /fist ] /armR .9 /gx .7 /gy -.1 /jaw .3 /smile 1 /lid .1 /squash 1 /hip [ 0 82 ] /turn .5 >> Q A def
   /bend << /handR [ 60 26 -120 -1 /fist ] /squash .72 /hip [ 0 58 ] /blink 1 >> have A def

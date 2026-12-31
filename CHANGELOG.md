@@ -1,0 +1,17 @@
+# RubberHose release notes
+
+## 0.1.0-rc.1
+
+The first release candidate.
+
+- **Library.** Ink, limbs, gloves, faces, rigs, posing, fifteen moods, takes, walks, lip shapes, washes and brushes that work
+  with paintkit, two typefaces with functors, film wear, and effects. PostScript only, for PSCat 0.8.0.
+- **Cast.** Three originals (Inkwell, Lucky, Professor Hoot) and an alphabet with legs, all CC0; Felix as of 1928 and Bimbo as of 1930
+  as studies, cleared for the United States only. See [the rights notes](docs/rights.md).
+- **Pictures.** *A Sure Thing*, *Wet Paint*, a motion laboratory, a type reel, a night at GamingDen, and a take in psavatar.
+  The music is original and is played by `scripts/band.py`.
+- **For others.** Portable packages of each character, installers for psavatar and GamingDen, six skills and a tutorial.
+
+Known limits: made for black, white and grey; one light; figures face front to three-quarter, with no true profile except
+Lucky's and Hoot's; in psavatar our figures take 19 to 28 ms a frame, over its guideline of 15; the voices are synthetic;
+**nobody has yet listened to the sound**, which was only checked by measurement.

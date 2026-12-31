@@ -1,0 +1,10 @@
+%!PS
+% Six moods, three figures: one vocabulary, and each answers it in his own way. 1800 x 1600.
+% From the left: surprise, celebrate, laugh, sadness, frustration, greet.
+<< /PageSize [1800 1600] >> setpagedevice
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/motion.ps) run (lib/acting.ps) run (lib/letter.ps) run
+(cast/inkwell/model.ps) run (cast/lucky/model.ps) run (cast/hoot/model.ps) run
+.75 setgray 0 0 1800 1600 rectfill
+/row { /y exch def /rest exch def /dw exch def 0 1 5 { /i exch def [ [/surprise .35] [/celebrate .8] [/laugh .3] [/sadness 1] [/frustration 1.1] [/greet .5] ] i get aload pop /t exch def /m exch def
+ gsave i 296 mul 160 add y translate .92 dup scale rest t m rh.mood dw grestore } for } def
+{inkwell.draw} inkwell.rest 1110 row {lucky.draw} lucky.rest 590 row {hoot.draw} hoot.rest 70 row showpage

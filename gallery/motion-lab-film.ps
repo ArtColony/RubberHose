@@ -17,8 +17,8 @@
   .3 setgray 480 22 13 9 rh.disc newpath 250 15 46 14 rectfill newpath 664 15 46 14 rectfill
   [ 20 92 1 480 90 2.4 940 93 1 ] .3 .8 rh.pencil } bind def
 /ground { /paperstill { still_ paper end } cachedlayer } bind def
-/caption { B 30 scalefont setfont .2 setgray 480 664 rh.cshow } bind def
-/small { B 19 scalefont setfont .35 setgray rh.cshow } bind def
+/caption { B 46 scalefont setfont .2 setgray 480 660 rh.cshow } bind def
+/small { B 40 scalefont setfont .2 setgray rh.cshow } bind def
 /fig { % pose {draw} x k
   gsave /k_ exch def /x_ exch def x_ 98 translate k_ dup scale /d_ exch def /p_ exch def
   0 -4 58 p_ /hip get 1 get 90 sub .22 mul sub dup 20 lt { pop 20 } if rh.bar p_ d_ grestore } bind def
@@ -27,21 +27,22 @@
   0 1 5 { /i exch def (MOTION) i get /c_ exch def /u t2 i .11 mul sub 1.9 mul def
     gsave i 134 mul 146 add 330 translate .62 dup scale u 0 gt {
       << /glyph 1 string dup 0 c_ put cvn >> letter.rest A u 1.3 mul /celebrate rh.mood letter.draw } if grestore } for
-  B 46 scalefont setfont .15 setgray t2 1.0 ge { (LABORATORY) 480 210 rh.cshow } if
+  B 56 scalefont setfont .15 setgray t2 1.0 ge { (LABORATORY) 480 224 rh.cshow } if
   t2 1.4 ge { (A RubberHose demonstration) 480 160 small } if } bind def
 /walking { ground (Five walks, and nobody slides) caption
   walks { /e exch def e t2 walk /x_ exch def /p_ exch def p_ e 1 get x_ .86 fig } forall } bind def
 /taking { ground (The take) caption
-  /cs [ [ inkwell.rest { inkwell.draw } ] [ felix.rest { felix.draw } ] [ lucky.rest { lucky.draw } ] [ hoot.rest { hoot.draw } ] ] def
+  /cs [ [ inkwell.rest { inkwell.draw } ] [ bimbo.rest { bimbo.draw } ] [ lucky.rest { lucky.draw } ] [ hoot.rest { hoot.draw } ] ] def
   0 1 3 { /i exch def /u t2 i .22 mul sub def cs i get aload pop /d2 exch def /q2 exch def
     q2 u take { d2 } i 226 mul 142 add .84 fig
     u 1.78 ge u 2.1 lt and { gsave i 226 mul 142 add 260 translate u 1.78 sub .32 div 130 176 12 rh.burst grestore } if } for
   % the timing, on a ruler: one tick to a drawing
   0 1 54 { /i exch def rh.ink rh.tone newpath 150 i 12 mul add 618 1.6 i 12 mod 0 eq { 16 } { 8 } ifelse rectfill } for
-  [ [ .55 (sees it) ] [ 1.3 (sinks) ] [ 1.87 (up!) ] [ 2.9 (shivers) ] [ 3.9 (settles) ] ] { aload pop exch 144 mul 150 add 594 small } forall
-  /m_ t2 4.5 lt { t2 } { 4.5 } ifelse 144 mul 150 add def newpath m_ 636 moveto m_ 6 sub 648 lineto m_ 6 add 648 lineto closepath fill } bind def
+  /m_ t2 4.5 lt { t2 } { 4.5 } ifelse 144 mul 150 add def
+  /tl_ () def [ [ .4 (sees it) ] [ 1.2 (sinks) ] [ 1.72 (up!) ] [ 2.1 (shivers) ] [ 3.5 (settles) ] ] { aload pop exch t2 le { /tl_ exch def } { pop } ifelse } forall tl_ 480 556 small
+  newpath m_ 636 moveto m_ 6 sub 648 lineto m_ 6 add 648 lineto closepath fill } bind def
 /holding { ground
-  B 30 scalefont setfont .2 setgray (Contact) 260 664 rh.cshow (Reach) 720 664 rh.cshow
+  B 46 scalefont setfont .2 setgray (Contact) 260 664 rh.cshow (Reach) 720 664 rh.cshow
   gsave 158 98 translate corner.lamp grestore
   t2 leanpost { bimbo.draw } 254 1.0 fig
   /p_ t2 reach def
@@ -49,17 +50,17 @@
   /drawstar { gsave 660 98 translate sx aload pop translate t2 4.4 lt { t2 90 mul sin 5 mul } { 0 } ifelse rotate 30 fivepoint grestore } def
   drawstar p_ { inkwell.draw } 660 1.0 fig } bind def
 /acting { ground
-  /i t2 slot div cvi dup 14 gt { pop 14 } if def B 44 scalefont setfont .12 setgray Moods i get 20 string cvs 480 650 rh.cshow
+  /i t2 slot div cvi dup 14 gt { pop 14 } if def B 60 scalefont setfont .12 setgray Moods i get 20 string cvs 480 640 rh.cshow
   inkwell.rest cuesfor t2 rh.direct [ .5 5.4 9.9 ] t2 rh.blinks { inkwell.draw } 170 1.0 fig
   lucky.rest latecues t2 rh.direct { lucky.draw } 482 1.0 fig
   hoot.rest cuesfor t2 rh.direct [ .7 4.1 12.6 ] t2 rh.blinks { hoot.draw } 794 1.0 fig
-  (Lucky is interrupted every time) 480 54 small } bind def
+  (Lucky is interrupted every time) 480 42 small } bind def
 /talking { /cornerstill { still_ corner.set end } cachedlayer
   gsave 92 100 translate corner.lamp grestore gsave 486 92 translate corner.crate -8 106 translate 6 corner.coins grestore
   gsave 262 86 translate 0 -4 64 rh.bar t2 luckytalk lucky.draw grestore
   gsave 690 86 translate 0 -4 58 rh.bar t2 hoottalk hoot.draw grestore
   Lines { aload pop /w_ exch def /tx exch def /cu exch def /st exch def t2 st ge t2 st cu dup length 1 sub get 0 get add .45 add lt and {
-    /J_ /Bijou rh.bijou def J_ 34 scalefont setfont 0 setgray tx 482 666 rh.cshow 1 setgray tx 480 668 rh.cshow
+    /J_ /Bijou rh.bijou def J_ 7 rh.inflate 52 scalefont setfont 0 setgray tx 483 645 rh.cshow 1 setgray tx 480 648 rh.cshow
     /sh /rest def cu { aload pop exch t2 st sub le { /sh exch def } { pop } ifelse } forall
     J_ 40 scalefont setfont 1 setgray sh /rest ne { << /MBP (M B P) /AA (AH) /EE (EE) /O (OH) /OO (OO) /FV (F V) /L (L) /mid (EH) >> sh get w_ /lucky eq { 262 440 } { 690 452 } ifelse rh.cshow } if } if } forall } bind def
 /scene {
@@ -70,5 +71,5 @@
   14.6 21.4 { /t2 t2 14.6 sub 12 rh.on def holding } during
   21.4 36.0 { /t2 t2 21.4 sub 12 rh.on def acting } during
   36.0 48 { /t2 t2 36 sub 12 rh.on def talking now 11.2 ge { 0 0 960 720 262 250 11.2 11.8 /cubic-in tween 1 exch sub 820 mul rh.iris } if } during
-  48 50 { 0 setgray 0 0 960 720 rectfill /Bijou rh.bijou 34 scalefont setfont .9 setgray (One.) 480 350 rh.cshow } during
+  48 50 { 0 setgray 0 0 960 720 rectfill /Bijou rh.bijou 8 rh.inflate 120 scalefont setfont .9 setgray (One.) 480 320 rh.cshow } during
 } def

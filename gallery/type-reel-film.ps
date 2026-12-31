@@ -45,7 +45,7 @@
   g { exch 1 index 700 div dup mul 300 k mul mul add exch } rh.warp 150 scalefont setfont (TIPSY) 480 352 rh.cshow
   /s1 t2 260 mul sin .3 mul 1 add def
   g { s1 mul } rh.warp 136 scalefont setfont (BREATHE) 480 168 rh.cshow
-  B 27 scalefont setfont .25 setgray (each line is one procedure: x y in, x y out) 480 72 rh.cshow } bind def
+  B 44 scalefont setfont .2 setgray (Each line is one procedure) 480 62 rh.cshow } bind def
 
 % ---- 4. the picture house, with the lights going round
 /bill { t2 1.6 lt { (LETTERS) (that move) } { t2 3.2 lt { (WET PAINT) (this week) } { (A SURE THING) (next week) } ifelse } ifelse } bind def
@@ -62,7 +62,7 @@
     gsave i 130 mul 90 add i 1 gt { 34 sub } if u .5 lt { 1 u .5 div sub dup mul 500 mul add } if 132 translate .72 dup scale 0 -4 54 rh.bar
       << /glyph 1 string dup 0 c_ put cvn /gx i 3 sub -.2 mul >> letter.rest rh.pose
       [ [0 /idle] [.6 i .08 mul add /celebrate .25] [3.4 i .12 mul add /farewell .3] ] u rh.direct [ 1.2 i .37 mul add 4.6 ] u rh.blinks letter.draw grestore } if } ifelse } for
-  B 26 scalefont setfont .25 setgray (Two faces, cut for RubberHose. Help yourself.) 480 630 rh.cshow } bind def
+  B 60 scalefont setfont .2 setgray (Help yourself) 480 600 rh.cshow } bind def
 
 /scene {
   /dr now 12 mul floor cvi def /rh.boil dr 2 idiv 3 mod def /t2 now 12 rh.on def

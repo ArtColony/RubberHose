@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 B=.tools/bin; F=gallery/wet-paint-film.ps; mkdir -p build
 pids=()
-for f in wet-paint inkwell-sheet lucky-sheet hoot-sheet ballyhoo classics brushes film-lab lettering motion-strips; do $B/pscat --png build/$f.png --dpi 96 gallery/$f.ps & pids+=($!); done
+for f in wet-paint inkwell-sheet lucky-sheet hoot-sheet ballyhoo classics brushes film-lab lettering motion-strips moods; do $B/pscat --png build/$f.png --dpi 96 gallery/$f.ps & pids+=($!); done
 (echo '/filmprint false def'; cat $F) | $B/psanim frame - --at 12.85 -o build/take-clean.png & pids+=($!)
 $B/psanim frame - --at 12.85 -o build/take-film.png < $F & pids+=($!)
 ($B/pscat --headless score/wet-paint.ps | python3 scripts/band.py - build/wet-paint.wav --seconds 22) & pids+=($!)
@@ -17,7 +17,7 @@ $B/psanim frame - --at 12.85 -o build/take-film.png < $F & pids+=($!)
 for p in "${pids[@]}"; do wait "$p"; done
 $B/psanim sheet - --from 0.2 --to 21.5 --count 66 --cols 6 --thumb 320 -o build/film-sheet.png < $F & a=$!
 $B/psanim sheet - --from 11.6 --to 14.1 --count 30 --cols 6 --thumb 320 -o build/take-twos.png < $F & b=$!
-$B/psanim sheet - --from 0.3 --to 54.8 --count 108 --cols 9 --thumb 240 -o build/sure-thing-sheet.png < gallery/sure-thing-film.ps & c=$!
+$B/psanim sheet - --at $(python3 -c 'print(",".join(f"{t:.2f}" for t in sorted([.3 + i * 55.8 / 101 for i in range(102)] + [43.9, 44.5, 51.1, 51.6, 52.2, 53.0])))') --cols 9 --thumb 240 -o build/sure-thing-sheet.png < gallery/sure-thing-film.ps & c=$!
 $B/psanim sheet - --from 0.6 --to 49.5 --count 72 --cols 8 --thumb 280 -o build/motion-lab-sheet.png < gallery/motion-lab-film.ps & d=$!
 wait $a; wait $b; wait $c; wait $d
 D=; for f in ${FILMS:-den wet-paint sure-thing motion-lab type-reel}; do

@@ -49,19 +49,19 @@
 % finds the point of it, and gives it a twirl; he is not displeased
 /curl1 << /gx .7 /gy -.5 /lid -.1 /brow .7 /asym .5 /smile .5 /lean -3 /hip [-26 92] /squash 1.03 /handR [88 112 44 -1 /point] /armR 1 >> feels P def
 /curl2 << /gx .5 /gy .1 /lid -.45 /smile .85 /lean -5 /handR [94 124 58 -1 /point] >> curl1 P def
-/crouch << /blink 1 /smile .6 /asym 0 /hip [-26 68] /squash .84 /lean 0 /handR [92 92 -160 1 /relax] /handL [-100 90 160 -1 /relax]
+/crouch << /blink 1 /smile .6 /asym 0 /hip [-26 68] /squash .84 /lean 0 /handR [92 96 74 -1 /relax] /handL [-100 90 236 1 /relax]
   /footL [-58 22 0 -1] /legL .6 /footR [36 22 0 1] >> feels P def
 /alike << /turn -.1 /gx 0 /gy 0 /blink 0 /smile .75 /lid -.55 /brow .4 /asym .5 /lean -4 /hip [-22 92] /squash 1.05
-  /handR [72 92 78 -1 /fist] /armR 1 /handL [-86 92 -78 1 /fist] /armL -1 >> crouch P def
+  /handR [72 92 78 -1 /fist] /armR 1 /handL [-86 92 282 1 /fist] /armL -1 >> crouch P def
 
 /hero [
   [0 0 dab0 /cut] [.35 .5 dab1 /snap] [.6 .78 dab2 /ease .3] [.9 1.05 dab1 /snap .3] [1.15 1.33 dab2 /ease .3] [1.45 1.6 dab1 /snap .3]
   [1.95 2.3 admire /over .2] [3.0 3.55 present /wind .3]
   [5.0 5.17 suspect /snap .2] [5.5 5.75 peek /over .2] [6.6 6.9 shrug /over .2]
   [8.15 8.25 sidle /snap] [8.5 8.62 sees /snap] [9.0 9.22 anti /ease .2] [9.34 9.42 rise /line] [9.42 9.55 take /snap .1] [9.98 10.2 land /drop] [10.2 10.45 frozen /over]
-  [10.95 11.2 painted /over .2] [13.05 13.2 flinch /snap] [13.3 13.7 feels /ease .3]
+  [10.95 11.2 painted /over .2] [13.0 13.32 flinch /ease] [13.4 13.75 feels /ease .3]
   [14.5 14.75 curl1 /ease .2] [15.0 15.15 curl2 /ease] [15.35 15.5 curl1 /ease] [15.65 15.8 curl2 /ease]
-  [16.3 16.5 crouch /ease] [16.58 16.85 alike /over .2]
+  [16.24 16.5 crouch /ease] [16.58 16.85 alike /over .2]
 ] def
 
 % ---- the portrait's face, and its one arm (page space: x y turn flip glove), with /out 0..1 ------

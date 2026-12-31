@@ -52,7 +52,7 @@
 /rh.swish {
   14 dict begin /w exch def /rs exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
   /mx x0 x1 add 2 div def /my y0 y1 add 2 div rs add def
-  -1 1 1 { /k exch def [ x0 y0 k w .4 mul mul add .3 mx my k w .42 mul mul add w .11 k abs .4 mul 1 exch sub mul x1 y1 k w .3 mul mul add w .2 mul 1 k abs .5 mul sub mul ] rh.brush } for end
+  -1 1 1 { /k exch def [ x0 y0 k w .4 mul mul add .3 mx my k w .42 mul mul add w .11 mul 1 k abs .4 mul sub mul x1 y1 k w .3 mul mul add w .2 mul 1 k abs .5 mul sub mul ] rh.brush } for end
 } bind def
 /rh.quaver {
   6 dict begin /kd exch def /sz exch def gsave sz 60 div dup scale rh.ink rh.tone

@@ -10,6 +10,20 @@ computer that was also doing other light work. Read them as a guide, not a bench
 | *Wet Paint* | 528 | 11.5 s | 47 | 130 ms | 642 MB |
 | Motion laboratory | 1200 | 22.7 s | 54 | 109 ms | 509 MB |
 
+The whole gallery was made again on the same day with `scripts/render.sh`, with sound, every still and sheet, and
+the backgammon film running beside the others:
+
+| | Frames | Time | Frames a second |
+|---|---|---|---|
+| *A Sure Thing* | 1368 | 29.4 s | 47 |
+| *Wet Paint* | 528 | 11.0 s | 49 |
+| Motion laboratory | 1200 | 19.2 s | 63 |
+| Letters That Move | 720 | 30.3 s | 24 |
+| *A Night at the Den* (1280 x 800, one core) | 1515 | 132 s | 11.5 |
+
+*Letters That Move* is slow because it cuts new fonts while it runs. The Den film remembers its game from frame to
+frame, so it cannot be shared out among cores; its room, board and rules are GamingDen's.
+
 All ten cores work at once, each on its own frame. Memory is mostly one copy of the painted sets per core.
 A film renders about twice as fast as it plays; on one core it would not keep up.
 

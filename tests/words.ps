@@ -73,6 +73,8 @@ Cast { 0 get /Q exch def rh.moods { pop /m exch def /was Q .3 m rh.mood def
     /was is def } for } forall } forall
 % two lists of different length switch, and do not run off the end; a hip crosses the middle; a hand flips
 /say { { pop } { (FAIL ) print = /fails fails 1 add def } ifelse } def                 % (what) bool
+% a smear is three thin lines: it once handed the brush ten numbers, and drew a disc
+2 dict begin /ok_ true def /rh.brush { dup length 9 ne exch 5 get 4 gt or { /ok_ false store } if } def 0 0 90 0 20 20 rh.swish (a smear is thin) ok_ end say
 (short into long) << /tail [1 2 3] >> << /tail [1 2 3 4 5 6] >> .2 rh.mix /tail get length 3 eq say
 (long into short) << /tail [1 2 3 4 5 6] >> << /tail [1 2 3] >> 0 rh.mix /tail get length 6 eq say
 (hip from -1 to 1) << /hip [-1 86] >> << /hip [1 86] >> .5 rh.mix /hip get 0 get 0 eq say

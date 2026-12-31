@@ -93,7 +93,9 @@
       { /u f .5 sub 2 mul def /e u dup mul 3 2 u mul sub mul def   % slow to leave, slow to land
         [ hx st e 2 mul 1 sub mul dr mul add y0 u 180 mul sin lf mul add u 360 mul sin -26 mul u .5 lt { 1 } { .7 } ifelse mul dr mul dr ] } ifelse put } forall
   /b fr 720 mul cos def   % down as each heel lands, up as the legs pass
-  ps /hip [ ps /hip get aload pop b lf .22 mul mul sub ] put
+  ps /hip [ ps /hip get aload pop b lf .32 mul mul sub ] put
+  /w fr 360 mul sin def                                     % the rest of him answers his feet: head against hips
+  [ [ /tilt .16 ] [ /lean 2.4 ] [ /drag 7 ] ] { aload pop exch dup ps exch known { dup ps exch get 3 -1 roll w dr mul mul add ps 3 1 roll put } { pop pop } ifelse } forall
   ps /squash ps /squash get 1 b .035 mul sub mul put
   ps end
 } bind def

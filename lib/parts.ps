@@ -49,6 +49,7 @@
   12 dict begin /sd exch def /lng exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
   /dx x1 x0 sub def /dy y1 y0 sub def /d dx dup mul dy dup mul add sqrt 1e-3 add def
   /h lng d gt { lng d sub lng d 0.6 mul add mul 0.36 mul sqrt } { 0 } ifelse def
+  d .07 mul h gt { /h d .07 mul def } if         % pulled past its length it is still a hose, and never a stick
   x0 x1 add 2 div dy d div h mul sd mul sub
   y0 y1 add 2 div dx d div h mul sd mul add end
 } bind def

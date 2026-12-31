@@ -54,6 +54,11 @@
   corner.sky
   [ /c -20 190 /c -20 520 /c 980 500 /c 980 190 ] .46 36 rh.wash
   [ /c -20 512 /c -20 536 /c 980 516 /c 980 494 ] .60 37 rh.wash
+  % the wall was washed in one go on damp paper: it dried darker where it pooled, and paler where the brush ran out
+  [ [ 90 330 190 120 .16 3 ] [ 800 450 210 80 .16 5 ] [ 395 440 130 64 .84 7 ] [ 860 240 190 52 .80 11 ] [ 560 240 90 44 .18 13 ] ] { aload pop
+    /sd_ exch def /tn_ exch def /ry_ exch def /rx_ exch def /cy_ exch def /cx_ exch def
+    1 1 9 { 9 div /k_ exch def gsave .034 setalpha tn_ setgray newpath      % many thin coats, each a little smaller, so no edge dries hard
+      [ 0 45 315 { /a_ exch def /r_ k_ sd_ a_ add rh.hash .5 mul .75 add mul def cx_ a_ cos rx_ mul r_ mul add cy_ a_ sin ry_ mul r_ mul add } for ] true rh.form rh.path fill grestore } for } forall
   40 400 210 480 5 corner.bricks 690 210 900 270 9 corner.bricks 300 440 420 490 3 corner.bricks
   gsave 474 312 translate 2 rotate .8 dup scale corner.poster grestore
   % a cellar window and a drainpipe, for something to stand near
