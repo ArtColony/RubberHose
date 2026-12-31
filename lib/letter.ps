@@ -1,0 +1,146 @@
+%!PS
+% RubberHose lettering: Ballyhoo, an original title face, and font functors. Needs lib/ink.ps.
+%
+% A rubber font is an ordinary Type 3 font (show, stringwidth and kshow all work) that also
+% carries its glyphs as paths, so a functor can take one rubber font and return another:
+%     /Ballyhoo rh.font                          the base face
+%     /Times-Bold rh.adapt                       any outline font, made rubber
+%     font n            rh.inflate   font'       fatter by n units all round
+%     font n tone       rh.outline   font'       a border n units wide, behind
+%     font dx dy tone   rh.block     font'       a solid drop, extruded to dx dy
+%     font amount seed  rh.wobble    font'       an unsteady hand; each glyph differs
+%     font amount       rh.lilt      font'       glyphs tip and hop on the baseline
+%     font {x y -> x y} rh.warp      font'       any bend of the glyph's own space
+% Units are 1000 to the em. Order matters and is the caller's choice: outline then block
+% drops the border too. Advances never change. Coverage: A-Z (a-z are small capitals),
+% 0-9 and . , ' " - ! ? & : and space; anything else draws a hollow box, so gaps are seen.
+
+/rh.fontcount 0 def
+% dict with /P {name -> path} /W {name -> width} /Fills [[dx dy grow tone|null] ...]
+/rh.mkfont {
+  12 dict begin /src exch def
+  /fd << /FontType 3 /FontMatrix [0.001 0 0 0.001 0 0] /FontBBox [-300 -400 1400 1200]
+     /Encoding StandardEncoding
+     /P src /P get /W src /W get /Fills src /Fills get
+     /BuildGlyph { 10 dict begin /nm exch def /ft exch def
+        nm ft /W get exec 0 setcharwidth
+        ft /Fills get { gsave aload pop /tn exch def /gr exch def translate newpath
+          nm ft /P get exec
+          tn null ne { /tn load rh.tone } if
+          gr 0 gt { gsave gr 2 mul setlinewidth 1 setlinejoin 1 setlinecap stroke grestore } if fill grestore } forall end } bind
+     /BuildChar { 1 index /Encoding get exch get 1 index /BuildGlyph get exec } bind >> def
+  /RubberHose fd end definefont
+} bind def
+
+/rh.derive { % font <<changes>> -> font'
+  4 dict begin /ch exch def /ft exch def
+  << /P ft /P get /W ft /W get /Fills ft /Fills get ch { } forall >> end rh.mkfont
+} bind def
+
+/rh.inflate { 3 dict begin /n exch def /ft exch def
+  ft << /Fills [ ft /Fills get { aload pop exch n add exch 4 array astore } forall ] >> end rh.derive } bind def
+/rh.outline { 5 dict begin /tn exch def /n exch def /ft exch def /g 0 def
+  ft /Fills get { 2 get dup g gt { /g exch def } { pop } ifelse } forall
+  ft << /Fills [ [ 0 0 g n add /tn load ] ft /Fills get aload pop ] >> end rh.derive } bind def
+/rh.block { 8 dict begin /tn exch def /dy exch def /dx exch def /ft exch def /g 0 def
+  ft /Fills get { 2 get dup g gt { /g exch def } { pop } ifelse } forall
+  /k dx abs dy abs add 14 div cvi 1 add def
+  ft << /Fills [ k -1 1 { k div dup dx mul exch dy mul g /tn load 4 array astore } for ft /Fills get aload pop ] >> end rh.derive } bind def
+
+/rh.mappath { % proc: current path through x y -> x y
+  6 dict begin /mp exch def
+  [ { mp /moveto cvx } { mp /lineto cvx } { mp 6 2 roll mp 6 2 roll mp 6 2 roll /curveto cvx } { /closepath cvx } pathforall ] cvx
+  newpath end exec
+} bind def
+/rh.warp { 4 dict begin /w exch def /ft exch def /p0 ft /P get def
+  ft << /P [ /p0 load /exec cvx /w load /rh.mappath cvx ] cvx >> end rh.derive } bind def
+
+/rh.namehash { 40 string cvs 0 exch { exch 31 mul add 9973 mod } forall } bind def
+/rh.wobble { 8 dict begin /sd exch def /am exch def /ft exch def /p0 ft /P get def
+  ft << /P [ /dup cvx /p0 load /exec cvx /rh.namehash cvx sd /add cvx am /rh.shiver cvx ] cvx >> end rh.derive } bind def
+/rh.shiver { 6 dict begin /am exch def /sd exch def
+  { 2 dict begin /y exch def /x exch def
+    x y 0.55 mul sd 37 mul add sin am mul add  x 0.31 mul y 0.23 mul add sd 11 mul add cos am 0.4 mul mul add
+    y x 0.47 mul sd 53 mul add sin am mul add end } rh.mappath end } bind def
+/rh.lilt { 4 dict begin /am exch def /ft exch def /p0 ft /P get def /w0 ft /W get def
+  ft << /P [ /dup cvx /p0 load /exec cvx /dup cvx /w0 load /exec cvx /exch cvx am /rh.tip cvx ] cvx >> end rh.derive } bind def
+/rh.tip { 8 dict begin /am exch def rh.namehash /sd exch def /cx exch 2 div def
+  /a sd 71 mul sin am mul 5 mul def /up sd 29 mul sin am mul 40 mul def
+  { 2 dict begin 350 sub /y exch def cx sub /x exch def
+    x a cos mul y a sin mul sub cx add x a sin mul y a cos mul add 350 add up add end } rh.mappath end } bind def
+
+% /FontName rh.adapt font
+/rh.adapt { 3 dict begin findfont 1000 scalefont /bf exch def
+  << /P [ /gsave cvx bf /setfont cvx 0 0 /moveto cvx /rh.gstr cvx false /charpath cvx
+          { [ { /moveto cvx } { /lineto cvx } { /curveto cvx } { /closepath cvx } pathforall ] cvx } /exec cvx /grestore cvx /newpath cvx /exec cvx ] cvx
+     /W [ /gsave cvx bf /setfont cvx /rh.gstr cvx /stringwidth cvx /pop cvx /grestore cvx ] cvx
+     /Fills [ [ 0 0 0 null ] ] >> end rh.mkfont } bind def
+/rh.codes 300 dict def 0 1 255 { dup StandardEncoding exch get exch rh.codes 3 1 roll put } for
+/rh.gstr { rh.codes exch 2 copy known { get } { pop pop 32 } ifelse 1 string dup 0 4 -1 roll put } bind def
+
+% ---- Ballyhoo ------------------------------------------------------------------------
+% Fat brush strokes: weight on the stems and the right of a bowl, ends left round.
+/rh.stemL [130 62 86 121 360 80 136 648 78] def
+/rh.ballyhoo <<
+ /A [680 [ [92 62 62 230 370 68 345 655 78] [345 655 78 450 370 86 588 62 86] [200 230 46 340 214 50 480 232 46] ]]
+ /B [610 [ rh.stemL [130 648 58 320 672 62 425 540 78 320 402 56 160 372 48] [160 372 48 380 384 62 496 220 88 370 66 64 130 60 58] ]]
+ /C [610 [ [512 552 72 400 668 60 225 598 78 118 350 88 222 104 78 392 46 60 530 150 58] ]]
+ /D [660 [ rh.stemL [136 648 58 390 634 68 545 360 90 400 82 68 130 60 58] ]]
+ /E [570 [ rh.stemL [136 648 56 300 652 52 478 632 64] [140 362 48 280 370 48 402 358 58] [130 60 58 310 48 54 494 82 68] ]]
+ /F [540 [ rh.stemL [136 648 56 300 652 52 480 632 66] [140 350 48 280 358 48 402 344 58] ]]
+ /G [670 [ [520 566 68 400 668 58 225 598 78 118 350 88 222 104 78 400 46 62 556 120 64] [556 120 66 566 220 62 556 310 56] [386 314 46 480 320 48 594 314 54] ]]
+ /H [660 [ rh.stemL [536 62 84 528 360 78 546 648 76] [130 344 46 330 362 50 532 350 46] ]]
+ /I [262 [ rh.stemL ]]
+ /J [500 [ [362 648 78 374 360 84 330 112 78 200 50 62 92 160 58] ]]
+ /K [620 [ rh.stemL [508 640 72 340 450 56 166 322 48] [232 372 54 400 250 78 536 62 86] ]]
+ /L [530 [ rh.stemL [130 60 60 300 48 54 462 90 68] ]]
+ /M [820 [ [110 62 64 146 360 66 192 648 74] [192 648 76 292 410 74 405 210 60] [405 210 60 510 420 64 618 648 76] [618 648 76 676 360 84 706 62 86] ]]
+ /N [680 [ [122 62 66 124 360 64 140 648 72] [140 648 78 330 370 86 544 76 74] [544 76 66 552 360 62 562 648 70] ]]
+ /O [680 [ [338 668 58 160 570 78 110 350 90 170 128 78 340 44 58 512 128 80 568 350 92 512 580 80 338 668 58] ]]
+ /P [580 [ rh.stemL [136 648 58 370 666 66 470 506 86 350 338 62 150 316 48] ]]
+ /Q [690 [ [338 668 58 160 570 78 110 350 90 170 128 78 340 44 58 512 128 80 568 350 92 512 580 80 338 668 58] [384 200 52 480 96 72 606 6 66] ]]
+ /R [620 [ rh.stemL [136 648 58 370 666 66 466 516 84 350 356 60 150 330 48] [276 346 56 420 210 80 538 62 86] ]]
+ /S [560 [ [452 566 66 320 668 56 166 604 72 140 462 78 290 366 78 436 268 86 420 110 74 260 46 58 94 136 62] ]]
+ /T [600 [ [82 616 64 300 654 56 520 640 68] [308 640 72 294 360 80 306 62 86] ]]
+ /U [660 [ [118 648 80 108 350 86 176 112 74 330 46 60 482 112 72 540 350 80 546 648 74] ]]
+ /V [640 [ [102 648 82 206 340 84 322 70 76] [322 70 68 436 360 60 538 648 66] ]]
+ /W [880 [ [102 648 78 168 340 80 268 78 72] [268 78 62 362 300 56 440 500 60] [440 500 66 522 300 76 624 78 74] [624 78 62 712 340 60 776 648 64] ]]
+ /X [620 [ [110 648 78 310 360 84 510 62 84] [504 648 62 310 350 54 108 62 62] ]]
+ /Y [600 [ [88 648 76 180 486 74 304 350 68] [520 648 62 424 494 56 304 350 60] [304 350 70 296 200 78 306 62 84] ]]
+ /Z [580 [ [104 630 60 300 650 54 480 636 62] [480 636 54 300 370 66 104 74 62] [104 74 60 300 48 56 502 84 68] ]]
+ /zero [600 [ [300 668 54 144 560 74 108 350 84 150 140 74 300 44 54 450 140 78 492 350 88 452 570 78 300 668 54] ]]
+ /one [370 [ [84 520 50 160 580 58 214 648 70] [214 648 76 204 360 82 214 62 86] ]]
+ /two [560 [ [104 520 64 220 660 56 400 620 76 420 460 80 280 260 66 102 74 60] [102 74 58 290 50 54 480 90 68] ]]
+ /three [550 [ [98 580 58 260 668 56 404 590 76 380 440 68 240 374 48] [240 374 48 420 350 70 446 190 86 300 52 62 90 120 60] ]]
+ /four [600 [ [400 648 66 240 420 58 86 226 54] [86 226 54 300 212 52 530 232 58] [400 648 74 396 360 80 402 62 86] ]]
+ /five [560 [ [130 640 58 280 650 52 456 636 60] [130 640 62 116 500 58 120 388 52] [120 388 50 300 430 62 454 290 86 380 92 74 230 44 56 82 126 60] ]]
+ /six [590 [ [440 620 58 250 600 70 120 400 82 130 180 82 300 46 60 474 150 82 440 340 72 290 390 52 130 270 48] ]]
+ /seven [540 [ [84 620 62 260 646 54 470 636 60] [470 636 60 330 370 76 236 62 86] ]]
+ /eight [580 [ [290 664 54 150 580 70 160 440 70 290 360 72 440 260 80 430 100 72 290 44 54 144 110 72 140 260 72 290 360 66 416 450 66 420 580 68 290 664 54] ]]
+ /nine [590 [ [456 440 48 300 320 52 146 370 74 120 540 80 290 664 58 460 560 80 466 330 82 370 120 74 170 70 58] ]]
+ /period [230 [ [116 74 76] ]]
+ /comma [230 [ [116 80 74] [150 70 44 134 -20 34 80 -90 12] ]]
+ /quoteright [220 [ [116 620 66] [146 612 40 134 530 30 84 470 10] ]]
+ /quotesingle [220 [ [112 660 58 108 580 46 104 500 14] ]]
+ /quotedbl [400 [ [112 660 58 108 580 46 104 500 14] [286 660 58 282 580 46 278 500 14] ]]
+ /hyphen [400 [ [94 330 54 200 344 58 306 334 56] ]]
+ /exclam [270 [ [146 650 88 136 440 70 130 270 38] [132 72 74] ]]
+ /question [520 [ [98 520 62 210 660 56 380 610 78 380 450 76 270 350 58 254 262 40] [252 72 74] ]]
+ /ampersand [700 [ [600 330 44 500 130 58 290 44 66 110 150 80 180 330 66 370 460 60 390 600 58 270 664 52 180 570 62 280 370 72 440 190 80 610 62 76] ]]
+ /colon [240 [ [120 430 70] [120 90 72] ]]
+ /space [270 [ ]]
+>> def
+% small capitals for a-z
+(abcdefghijklmnopqrstuvwxyz) { 1 string dup 0 4 -1 roll put dup 0 get 32 sub 1 string dup 0 4 -1 roll put cvn exch cvn exch
+  rh.ballyhoo exch get aload pop /rh.q exch def 0.78 mul
+  [ rh.q { [ exch /rh.k 0 def { rh.k 2 eq { 0.86 } { 0.76 } ifelse mul /rh.k rh.k 1 add 3 mod def } forall ] } forall ] 2 array astore
+  rh.ballyhoo 3 1 roll put } forall
+
+/rh.font { pop <<
+  /P { rh.ballyhoo exch 2 copy known not { pop pop 60 60 moveto 340 0 rlineto 0 600 rlineto -340 0 rlineto closepath 100 100 moveto 0 520 rlineto 260 0 rlineto 0 -520 rlineto closepath }
+       { get 1 get { 0 rh.mark } forall } ifelse }
+  /W { rh.ballyhoo exch 2 copy known { get 0 get } { pop pop 460 } ifelse }
+  /Fills [ [ 0 0 0 null ] ] >> rh.mkfont } bind def
+
+% str x y rh.cshow -     centred, returns nothing
+/rh.cshow { moveto dup stringwidth pop -2 div 0 rmoveto show } bind def

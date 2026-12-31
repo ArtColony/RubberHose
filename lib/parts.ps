@@ -1,0 +1,173 @@
+%!PS
+% RubberHose parts: limbs, gloves, shoes, eyes, brows and mouths. Needs lib/ink.ps.
+%
+% Face words read the pose from the dictionary stack (see rh.pose). Channel names
+% and ranges follow PSAvatar's so a performance can drive either library:
+%   smile brow asym lid gx gy tilt turn -1..1    jaw roundness blink 0..1
+% Pieces are drawn at the origin; place, turn and flip them with the usual operators.
+
+/rh.rest << /smile 0.35 /brow 0 /asym 0 /lid 0 /gx 0 /gy 0 /tilt 0 /turn 0
+            /jaw 0 /roundness 0 /blink 0 /tongue 0.5 >> def
+
+% <<changes>> base rh.pose pose    a new pose; the base is left alone
+/rh.pose { dup length 40 add dict copy exch { 2 index 3 1 roll put } forall } bind def
+
+% poseA poseB u rh.mix pose        numbers blend, anything else switches half way
+/rh.mix {
+  8 dict begin /u exch def /B exch def /A exch def
+  /R A dup length 40 add dict copy def
+  B { /v exch def /k exch def
+    A k known not { R k v put } {
+      /a A k get def
+      v type dup /realtype eq exch /integertype eq or { R k a v a sub u mul add put }
+      { v type /arraytype eq a type /arraytype eq and { v length a length eq } { false } ifelse
+        v type /arraytype eq { v xcheck not and } if
+        { R k [ 0 1 v length 1 sub { /i exch def a i get v i get a i get sub u mul add } for ] put }
+        { u 0.5 ge { R k v put } if } ifelse } ifelse } ifelse } forall
+  R end
+} bind def
+
+% ---- limbs -------------------------------------------------------------------
+% x0 y0 x1 y1 length side rh.bend mx my
+%   Where the middle of a boneless limb of fixed length goes. side 1 bows to the left of
+%   the way from start to end, -1 to the right. Pulled past its length, it goes straight.
+/rh.bend {
+  12 dict begin /sd exch def /lng exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  /dx x1 x0 sub def /dy y1 y0 sub def /d dx dup mul dy dup mul add sqrt 1e-3 add def
+  /h lng d gt { lng d sub lng d 0.6 mul add mul 0.36 mul sqrt } { 0 } ifelse def
+  x0 x1 add 2 div dy d div h mul sd mul sub
+  y0 y1 add 2 div dx d div h mul sd mul add end
+} bind def
+
+% x0 y0 x1 y1 length side w0 w1 rh.hose     a limb in plain ink
+/rh.hose {
+  14 dict begin /w1 exch def /w0 exch def /sd exch def /lng exch def
+  /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  x0 y0 x1 y1 lng sd rh.bend /my exch def /mx exch def
+  rh.ink rh.tone [ x0 y0 w0 mx my w0 w1 add 2 div x1 y1 w1 ] rh.brush end
+} bind def
+% the same limb in a pale tone with an ink outline:  ... w0 w1 tone weight rh.sleeve
+/rh.sleeve {
+  16 dict begin /wt exch def /tn exch def /w1 exch def /w0 exch def /sd exch def /lng exch def
+  /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+  x0 y0 x1 y1 lng sd rh.bend /my exch def /mx exch def
+  [ [ x0 y0 w0 mx my w0 w1 add 2 div x1 y1 w1 ] ] tn wt rh.fuse end
+} bind def
+
+% ---- gloves --------------------------------------------------------------------
+% Wrist at the origin, fingers toward +y, thumb toward +x. About 60 long.
+/rh.gloves <<
+  /open  << /Parts [ [0 17 15 0 25 16] [-9 28 7 -20 46 7.6 -25 56 7] [0 30 7.4 -1 52 8 0 64 7.4] [10 28 7 19 47 7.6 26 57 6.8] [10 14 7 26 20 7.4 36 30 6.8] ]
+             /Ticks [ [-5 21 .5 -6 28 1.7 -9 35 .5] [2 21 .5 2 29 1.7 2 36 .5] [9 20 .5 12 27 1.7 16 34 .5] ] >>
+  /relax << /Parts [ [0 16 14 1 25 15] [-9 26 7 -13 40 7.6 -8 49 7] [0 28 7 -1 44 8 4 53 7] [9 25 7 11 39 7.6 14 47 6.6] [10 13 6.6 21 20 7.2 24 32 6.6] ]
+             /Ticks [ [-5 20 .5 -6 27 1.6 -7 33 .5] [2 21 .5 2 28 1.6 2 34 .5] ] >>
+  /point << /Parts [ [0 16 14 1 25 15] [-8 26 7.4 -9 52 7.8 -7 72 7.2] [0 26 8 6 40 8.4 9 32 7] [8 24 8 16 34 8 17 26 7] [10 13 7 20 18 7.6 14 27 6.6] ]
+             /Ticks [ [-2 36 .5 0 28 1.7 2 24 .5] [9 34 .5 9 27 1.7 11 22 .5] ] >>
+  /fist  << /Parts [ [0 17 15 2 27 15] [-10 30 8 -8 40 8.4 -2 36 7] [1 32 8 4 42 8.6 9 36 7] [11 28 8 16 36 8 18 28 7] [-4 14 7 8 19 8 18 20 7] ]
+             /Ticks [ [-3 41 .5 -3 35 1.7 -2 30 .5] [9 39 .5 9 34 1.7 9 29 .5] ] >>
+  % holding a stick that lies along x at y = 27
+  /hold  << /Parts [ [0 14 13 0 20 14] [-12 20 7 -15 32 7.8 -8 37 7] [-1 22 7.4 -2 36 8.4 5 39 7] [10 20 7 11 33 7.8 16 35 6.6] ]
+             /Over [ [8 10 7 20 18 7.6 15 28 6.8] ]
+             /Ticks [ [-7 22 .5 -8 28 1.6 -6 33 .5] [5 23 .5 5 29 1.6 6 34 .5] ] >>
+  /splay << /Parts [ [0 17 15 0 25 16] [-10 24 7 -28 37 7.6 -38 38 6.6] [-4 30 7.4 -14 52 8 -18 64 7] [7 30 7.4 13 53 8 20 63 7] [11 16 7 30 22 7.6 41 20 6.6] ]
+             /Ticks [ [-6 22 .5 -9 28 1.7 -14 34 .5] [3 22 .5 5 29 1.7 8 36 .5] ] >>
+>> def
+% /name weight rh.glove -      drawn at the current origin
+/rh.glove {
+  6 dict begin /wt exch def /g rh.gloves 3 -1 roll get def
+  g /Parts get 1 wt rh.fuse
+  g /Over known { g /Over get 1 wt rh.fuse } if
+  rh.ink rh.tone g /Ticks get rh.marks
+  % the rolled cuff
+  [ [-12 1 5.4 0 -2 6.2 12 1 5.4] ] 1 wt rh.fuse
+  end
+} bind def
+
+% ---- shoes -----------------------------------------------------------------------
+% Ankle at the origin, toe toward +x, sole flat at y = -20.
+/rh.shoe-upper [ /c -17 -19 -20 -6 /c -13 9 0 6 /c 12 8 24 9 42 10 57 1 /c 58 -19 ] true rh.form def
+/rh.shoe-sole  [ /c -19 -14 20 -13 /c 61 -13 62 -19 /c 56 -23 20 -22 /c -17 -23 -21 -19 ] true rh.form def
+% tone soleTone weight rh.shoe -
+/rh.shoe {
+  4 dict begin /wt exch def /st exch def /tn exch def
+  rh.shoe-upper tn wt { rh.ink rh.tone [ [20 9 .6 25 0 2 24 -14 .6] [7 5 .5 13 2 1.7 18 3 .5] [6 -1 .5 13 -4 1.7 19 -3 .5] ] rh.marks
+     1 setgray [44 5 .8 51 2 2.6 54 -4 .8] rh.brush } rh.celwith
+  rh.shoe-sole st wt 0.8 mul rh.cel
+  end
+} bind def
+
+% ---- eyes ------------------------------------------------------------------------
+/rh.oval { matrix currentmatrix 5 1 roll 4 2 roll translate scale newpath 0 0 1 0 360 arc closepath setmatrix } bind def
+/rh.disc { rh.oval fill } bind def   % x y rx ry, current colour
+
+% rx ry side skinTone weight rh.eye -
+%   A tall white eye with a pie-cut pupil, at the origin. side is -1 or 1 (viewer's left, right).
+/rh.eye {
+  24 dict begin /wt exch def /skin exch def /side exch def /ry exch def /rx exch def
+  /raise brow asym side mul add def
+  /wide 1 lid 0.16 mul add def
+  /shut blink lid 0 lt { lid -0.55 mul add } if dup 1 gt { pop 1 } if def
+  /ey ry wide mul def
+  shut 0.82 lt {
+    rh.ink rh.tone 0 0 rx wt 0.62 mul add ey wt 0.62 mul add rh.disc
+    1 setgray 0 0 rx wt 0.38 mul sub ey wt 0.38 mul sub rh.disc
+    gsave 0 0 rx wt 0.38 mul sub ey wt 0.38 mul sub rh.oval clip newpath
+      gsave gx rx mul 0.42 mul gy ey mul 0.42 mul ey 0.14 mul sub translate
+        rh.ink rh.tone 0 0 rx 0.56 mul ey 0.60 mul rh.disc
+        % the slice, always toward the lamp
+        1 setgray newpath rx 0.05 mul ey 0.04 mul moveto rx 0.34 mul ey 0.9 mul lineto rx 1.1 mul ey 0.62 mul lineto closepath fill
+      grestore
+      shut 0.03 gt {
+        /ly ey 1 shut 2 mul sub mul def /sl brow side mul -0.12 mul ry mul asym ry mul 0.1 mul add def
+        skin rh.tone newpath rx -1.2 mul ly sl side mul sub moveto
+          rx -0.5 mul ly ey 0.14 mul add rx 0.5 mul ly ey 0.14 mul add rx 1.2 mul ly sl side mul add curveto
+          rx 1.2 mul ey 1.3 mul lineto rx -1.2 mul ey 1.3 mul lineto closepath fill
+        rh.ink rh.tone [ rx -1.1 mul ly sl side mul sub wt 0.3 mul 0 ly ey 0.1 mul add wt 0.6 mul rx 1.1 mul ly sl side mul add wt 0.3 mul ] rh.brush } if
+      % a real smile pushes the lower lid up
+      smile 0.45 gt { /pu smile 0.45 sub ry mul 0.62 mul def
+        skin rh.tone 0 ey neg ry 0.5 mul sub pu add rx 1.35 mul ry 0.5 mul rh.disc
+        rh.ink rh.tone [ rx -0.95 mul ey neg pu add ry 0.12 mul sub 0.6 0 ey neg pu add wt 0.45 mul rx 0.95 mul ey neg pu add ry 0.12 mul sub 0.6 ] rh.brush } if
+    grestore
+  } {
+    % shut: happy eyes arch up, tired ones hang
+    /a smile 0.2 gt { 0.34 } { -0.24 } ifelse ry mul def
+    rh.ink rh.tone [ rx -0.95 mul a -0.5 mul wt 0.35 mul 0 a 0.5 mul wt 0.72 mul rx 0.95 mul a -0.5 mul wt 0.35 mul ] rh.brush
+  } ifelse
+  end
+} bind def
+
+% width side weight rh.brow -     a floating brow, at the origin
+/rh.brow {
+  8 dict begin /wt exch def /side exch def /bw exch def
+  /raise brow asym side mul add def
+  gsave 0 raise bw 0.55 mul mul translate raise side mul -20 mul rotate
+  rh.ink rh.tone [ bw neg bw -0.16 mul wt 0.3 mul 0 bw 0.24 mul wt bw bw -0.16 mul wt 0.3 mul ] rh.brush
+  grestore end
+} bind def
+
+% halfWidth weight rh.mouth -     centred on the origin, opened by jaw, narrowed by roundness
+/rh.mouth {
+  24 dict begin /wt exch def /mw exch def
+  /hw mw 1 roundness 0.62 mul sub mul 1 smile 0 gt { smile 0.14 mul add } if mul def
+  /cl smile asym 0.35 mul sub mw mul 0.42 mul def
+  /cr smile asym 0.35 mul add mw mul 0.42 mul def
+  /sag smile mw mul -0.2 mul def
+  /drop jaw mw mul 1.15 mul def
+  jaw 0.04 gt {
+    roundness 0.6 gt
+    { /m [ hw neg 0 drop -0.5 mul add 0 drop 0.12 mul mw 0.08 mul add hw drop -0.5 mul 0 drop -1.06 mul ] true rh.form def }
+    { /m [ /c hw neg cl 0 sag jaw mw mul 0.06 mul add /c hw cr hw 0.62 mul sag drop 0.62 mul sub 0 sag drop sub hw -0.62 mul sag drop 0.62 mul sub ] true rh.form def } ifelse
+    m rh.ink wt { 
+      0.62 setgray hw 0.12 mul sag drop 1.02 mul sub hw 0.62 mul drop 0.42 mul tongue 0.6 add mul rh.disc
+      roundness 0.4 lt { 1 setgray newpath hw neg cl 2 add moveto hw -0.3 mul sag 2 add hw 0.3 mul sag 2 add hw cr 2 add curveto
+        hw 0.8 mul sag drop 0.2 mul sub hw -0.8 mul sag drop 0.2 mul sub hw neg cl 2 add curveto closepath fill } if
+    } rh.celwith
+  } {
+    rh.ink rh.tone [ hw neg cl wt 0.45 mul hw -0.5 mul cl 0.24 mul sag 0.76 mul add wt 0.55 mul 0 sag wt 0.62 mul hw 0.5 mul cr 0.24 mul sag 0.76 mul add wt 0.55 mul hw cr wt 0.45 mul ] rh.brush
+  } ifelse
+  % corners caught by the cheeks
+  roundness 0.4 lt smile 0.1 gt and { rh.ink rh.tone
+    [ [ hw neg wt sub cl wt 0.6 mul sub 0.5 hw neg cl wt 0.5 mul add wt 0.45 mul hw neg wt 1.4 mul add cl wt 1.5 mul add 0.5 ]
+      [ hw wt add cr wt 0.6 mul sub 0.5 hw cr wt 0.5 mul add wt 0.45 mul hw wt 1.4 mul sub cr wt 1.5 mul add 0.5 ] ] rh.marks } if
+  end
+} bind def

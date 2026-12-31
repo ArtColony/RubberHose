@@ -1,0 +1,59 @@
+%!PS
+% RubberHose film: what the camera, the print and the projector add. Needs lib/ink.ps, lib/scene.ps.
+% Draw these last. Each is separate and optional; the clean cel is always the drawing to judge.
+% Time-varying words take a frame number, so a still picks one and a film passes its own.
+
+% x y w h strength rh.vignette -
+/rh.vignette {
+  10 dict begin /st exch def /h exch def /w exch def /y exch def /x exch def
+  gsave 0 setgray st 0.05 mul setalpha
+  0 1 15 { /i exch def newpath x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath
+    gsave x w 2 div add y h 2 div add translate w h div 0.94 mul 1 scale
+      /r h 0.86 i 0.0145 mul sub mul def r 0 moveto 0 0 r 0 360 arc closepath grestore eofill } for
+  grestore end
+} bind def
+
+% x y w h strength frame rh.grain -     silver grain, reshuffled per frame
+/rh.grain {
+  12 dict begin /fr exch def /st exch def /h exch def /w exch def /y exch def /x exch def
+  gsave
+  [ 1 0 ] { /tn exch def tn setgray st 0.16 mul setalpha newpath
+    0 1 w h mul 420 div cvi { /i exch def /q i 3 mul fr 91 mul add tn 5000 mul add def
+      q rh.hash w mul x add q 1 add rh.hash h mul y add moveto
+      /r q 2 add rh.hash 1.1 mul 0.5 add def r 0 rlineto 0 r rlineto r neg 0 rlineto closepath } for fill } forall
+  grestore end
+} bind def
+
+% x y w h strength frame rh.wear -     a couple of scratches and flecks, never the same twice
+/rh.wear {
+  14 dict begin /fr exch def /st exch def /h exch def /w exch def /y exch def /x exch def
+  gsave 1 setgray st 0.5 mul setalpha
+  0 1 1 { /i exch def /q fr 5 idiv 13 mul i add 700 add def
+    q rh.hash 0.55 gt { /sx q 9 add rh.hash w mul x add def
+      [ sx y 0.25 sx 0.8 add y h 0.45 mul add 0.7 sx 0.3 sub y h add 0.25 ] rh.brush } if } for
+  0 1 4 { /i exch def /q fr 11 mul i add 40 add def
+    q rh.hash 2 mul floor setgray
+    /fx q 3 add rh.hash w mul x add def /fy q 5 add rh.hash h mul y add def /fs q 7 add rh.hash 3 mul 1 add def
+    [ fx fy 0.4 fx fs add fy fs 0.6 mul add 1.1 fx fs 2.2 mul add fy 0.3 ] rh.brush } for
+  grestore end
+} bind def
+
+% x y w h rh.gate -     the projector's aperture: rounded corners, soft black surround
+/rh.gate {
+  8 dict begin /h exch def /w exch def /y exch def /x exch def
+  gsave 0.03 setgray newpath x 9 sub y 9 sub moveto w 18 add 0 rlineto 0 h 18 add rlineto w 18 add neg 0 rlineto closepath
+  /r h 0.045 mul def /i h 0.012 mul def
+  x i add r add y i add moveto
+  x i add y i add x i add y h add i sub r arcto 4 { pop } repeat
+  x i add y h add i sub x w add i sub y h add i sub r arcto 4 { pop } repeat
+  x w add i sub y h add i sub x w add i sub y i add r arcto 4 { pop } repeat
+  x w add i sub y i add x i add y i add r arcto 4 { pop } repeat
+  closepath eofill grestore end
+} bind def
+
+% x y w h cx cy radius rh.iris -     everything outside the circle is black
+/rh.iris {
+  8 dict begin /r exch def /cy exch def /cx exch def /h exch def /w exch def /y exch def /x exch def
+  gsave 0.03 setgray newpath x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath
+  r 0.5 gt { cx r add cy moveto cx cy r 0 360 arc closepath } if eofill grestore end
+} bind def

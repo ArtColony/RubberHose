@@ -1,0 +1,187 @@
+%!PS
+% RubberHose ink: smooth shapes from a few points, brush contours, fused cels.
+%
+% SHAPE NOTATION. A shape is an array of points in order, smooth by default:
+%     [x y  x y  /c x y  x y]        /c makes the NEXT point a corner.
+% Curves pass through every point. Between two corners the line is straight.
+%
+%   pts bool      rh.form     form     compile once; every word below takes a form or raw points
+%   form          rh.path     -        append the outline to the current path
+%   form weight   rh.contour  -        ink the outline with a brush: heavier away from the lamp
+%   form tone weight rh.cel   -        fill, then ink
+%   form tone weight {marks} rh.celwith -   same, with marks clipped inside the shape
+%   [x y w ...]   rh.brush    -        one open brush mark, half-width w at each knot, current colour
+%   [ marks ]     rh.marks    -        several of them
+%   parts tone weight rh.fuse -        a union of brush marks sharing one outline (fingers, limbs)
+%
+% tone is a grey 0..1 or [r g b]. Ink comes from rh.ink. Nothing here keeps state
+% between calls except the tunables rh.ink, rh.lamp and rh.fine.
+
+/rh.ink [0.055 0.05 0.05] def
+/rh.lamp [-0.5 0.86] def         % where light comes from, in page directions
+/rh.fine 7 def                   % degrees of turn per sample: smaller is smoother and slower
+
+/rh.tone { dup type /arraytype eq { aload pop setrgbcolor } { setgray } ifelse } bind def
+
+% pts closed rh.form form
+/rh.form {
+  40 dict begin
+  /f-closed exch def /f-p exch def
+  /f-x [ f-p { dup type /nametype eq { pop } if } forall ] def
+  /f-n f-x length 2 idiv def
+  /X f-n array def /Y f-n array def /K f-n array def
+  0 1 f-n 1 sub { /i exch def
+    X i f-x i 2 mul get put Y i f-x i 2 mul 1 add get put K i false put } for
+  % corners
+  /i 0 def
+  f-p { type /nametype eq { K i 2 idiv true put } { /i i 1 add def } ifelse } forall
+  f-closed not { K 0 true put K f-n 1 sub true put } if
+  % unit tangents at the smooth knots
+  /TX f-n array def /TY f-n array def
+  0 1 f-n 1 sub { /i exch def
+    /a i 1 sub f-n add f-n mod def /b i 1 add f-n mod def
+    % weight each chord by the inverse of its length, so a short side leads
+    /ax X i get X a get sub def /ay Y i get Y a get sub def
+    /bx X b get X i get sub def /by Y b get Y i get sub def
+    /al ax dup mul ay dup mul add sqrt 1e-4 add def /bl bx dup mul by dup mul add sqrt 1e-4 add def
+    /tx ax al div bl mul bx bl div al mul add def /ty ay al div bl mul by bl div al mul add def
+    /tl tx dup mul ty dup mul add sqrt 1e-6 add def
+    TX i tx tl div put TY i ty tl div put } for
+  /f-m f-closed { f-n } { f-n 1 sub } ifelse def
+  /f-area 0 def
+  /Segs [ 0 1 f-m 1 sub { /i exch def /j i 1 add f-n mod def
+    /x0 X i get def /y0 Y i get def /x3 X j get def /y3 Y j get def
+    /f-area f-area x0 y3 mul x3 y0 mul sub add def
+    /dx x3 x0 sub def /dy y3 y0 sub def /d dx dup mul dy dup mul add sqrt 1e-4 add def
+    /ux dx d div def /uy dy d div def
+    /pt { TX 1 index get TY 3 -1 roll get } def
+    % a corner borrows the far tangent mirrored in the chord: the segment becomes an arc
+    /mir { 2 copy uy mul exch ux mul add 2 mul  dup ux mul 4 -1 roll sub  exch uy mul 3 -1 roll sub } def
+    K i get K j get and { ux uy ux uy }
+    { K i get { j pt 2 copy 4 2 roll mir 4 2 roll } { K j get { i pt 2 copy mir } { i pt j pt } ifelse } ifelse } ifelse
+    /t1y exch def /t1x exch def /t0y exch def /t0x exch def
+    % handle length of the circular arc that turns this far, so four points make a true circle
+    /co t0x t1x mul t0y t1y mul add dup 1 gt { pop 1 } if dup -1 lt { pop -1 } if def
+    /th 1 co co mul sub sqrt co atan def
+    /h d th 2 lt { 0.3334 } { th 4 div dup sin exch cos div 1.3333 mul th 2 div sin 2 mul div } ifelse mul def
+    [ x0 y0 x0 t0x h mul add y0 t0y h mul add x3 t1x h mul sub y3 t1y h mul sub x3 y3 ] } for ] def
+  % runs of segments between corners: [first count]
+  /cs [ 0 1 f-n 1 sub { dup K exch get not { pop } if } for ] def
+  /Runs
+    cs length 0 eq { [ [ 0 f-m ] ] }
+    { [ 0 1 cs length 1 sub { /i exch def
+        /a cs i get def /b cs i 1 add cs length mod get def
+        /c b a sub f-n add f-n mod def c 0 eq { /c f-n def } if
+        f-closed i cs length 1 sub lt or { [ a c ] } if } for ] } ifelse def
+  << /Segs Segs /Runs Runs /Loop cs length 0 eq /Closed f-closed /Turn f-area 0 lt { 1 } { -1 } ifelse >>
+  end
+} bind def
+
+/rh.asform { dup type /dicttype ne { true rh.form } if } bind def
+
+/rh.path {
+  rh.asform dup /Segs get dup 0 get aload pop 6 { pop } repeat moveto
+  { aload pop 8 -2 roll pop pop curveto } forall
+  /Closed get { closepath } if
+} bind def
+
+% sample a run of beziers into p-s = [x y tx ty dist knot ...]
+/rh.sample {   % segs first count
+  /p-c exch def /p-a exch def /p-g exch def
+  /p-len 0 def /p-px null def
+  /p-s [
+    0 1 p-c 1 sub { /p-i exch def
+      p-g p-a p-i add p-g length mod get aload pop
+      /y3 exch def /x3 exch def /y2 exch def /x2 exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+      % as many samples as the segment turns
+      /q1x x1 x0 sub def /q1y y1 y0 sub def /q2x x2 x1 sub def /q2y y2 y1 sub def /q3x x3 x2 sub def /q3y y3 y2 sub def
+      /bend { 4 copy 4 1 roll mul 3 1 roll mul sub abs 5 1 roll 3 -1 roll mul 3 1 roll mul add
+        2 copy 0 eq exch 0 eq and { pop pop 0 } { atan } ifelse } def
+      /st q1x q1y q2x q2y bend q2x q2y q3x q3y bend add
+        x3 x0 sub abs y3 y0 sub abs add 9 div add rh.fine div cvi 3 add dup 40 gt { pop 40 } if def
+      p-i 0 eq { 0 } { 1 } ifelse 1 st { st div /u exch def /v 1 u sub def
+        /b0 v v mul v mul def /b1 3 v mul v mul u mul def /b2 3 v mul u mul u mul def /b3 u u mul u mul def
+        /x x0 b0 mul x1 b1 mul add x2 b2 mul add x3 b3 mul add def
+        /y y0 b0 mul y1 b1 mul add y2 b2 mul add y3 b3 mul add def
+        /c0 v v mul def /c1 2 u mul v mul def /c2 u u mul def
+        /tx x1 x0 sub c0 mul x2 x1 sub c1 mul add x3 x2 sub c2 mul add def
+        /ty y1 y0 sub c0 mul y2 y1 sub c1 mul add y3 y2 sub c2 mul add def
+        /tl tx dup mul ty dup mul add sqrt 1e-6 add def
+        p-px null ne { /p-len p-len x p-px sub dup mul y p-py sub dup mul add sqrt add def } if
+        /p-px x def /p-py y def
+        x y tx tl div ty tl div p-len p-i u add } for } for ] def
+} bind def
+
+% with p-s and p-w (half-widths) set: one ribbon into the current path
+/rh.ribbon {   % loop?
+  /p-loop exch def /p-n p-w length def
+  /p-off { /k exch def /sg exch def /o k 6 mul def /hw p-w k get sg mul def
+    p-s o get p-s o 3 add get hw mul sub  p-s o 1 add get p-s o 2 add get hw mul add } def
+  1 0 p-off moveto
+  1 1 p-n 1 sub { 1 exch p-off lineto } for
+  p-loop { closepath -1 p-n 1 sub p-off moveto }
+  { /o p-n 1 sub 6 mul def /hw p-w p-n 1 sub get def
+    p-s o get p-s o 1 add get hw  p-s o 3 add get p-s o 2 add get atan  dup 90 add exch 90 sub arcn } ifelse
+  p-n 1 sub -1 0 { -1 exch p-off lineto } for
+  p-loop not { p-s 0 get p-s 1 get p-w 0 get  p-s 3 get p-s 2 get atan dup 90 sub exch 90 sub 180 sub arcn } if
+  closepath
+} bind def
+
+/rh.contour {
+  gsave rh.ink rh.tone 60 dict begin
+  /wt exch def rh.asform /fm exch def /sgn fm /Turn get def
+  % the lamp, brought into the shape's own directions
+  rh.lamp aload pop matrix currentmatrix dup 4 0 put dup 5 0 put
+  dup dup 0 get exch 3 get mul 1 index dup 1 get exch 2 get mul sub abs 1e-9 lt { pop } { idtransform } ifelse
+  2 copy dup mul exch dup mul add sqrt 1e-6 add dup 3 1 roll div /ly exch def div /lx exch def
+  newpath
+  fm /Runs get { aload pop fm /Segs get 3 1 roll rh.sample
+    /tot p-len 1e-3 add def
+    /p-w [ 0 6 p-s length 6 sub { /o exch def
+      % outward normal against the lamp: shade side swells
+      p-s o 3 add get lx mul p-s o 2 add get ly mul sub sgn mul
+      dup 0 lt { neg 0.62 mul } { -0.22 mul } ifelse 0.86 add
+      fm /Loop get not {
+        /e p-s o 4 add get dup tot exch sub 2 copy gt { exch } if pop wt 5 mul div dup 1 gt { pop 1 } if def
+        e 2 e sub mul 0.42 mul 0.58 add mul } if
+      wt mul 0.5 mul } for ] def
+    fm /Loop get rh.ribbon } forall
+  fill end grestore
+} bind def
+
+/rh.cel {
+  3 dict begin /wt exch def /tn exch def rh.asform /fm exch def
+  gsave tn rh.tone newpath fm rh.path fill grestore
+  fm wt end rh.contour
+} bind def
+/rh.celwith {   % marks run with no dictionary of ours open
+  4 dict begin /mk exch def /wt exch def /tn exch def rh.asform /fm exch def
+  fm wt gsave tn rh.tone newpath fm rh.path gsave fill grestore clip newpath /mk load end exec grestore
+  rh.contour
+} bind def
+
+% [x y w ...] plus rh.mark : append a brush mark to the path, every half-width grown by plus
+/rh.mark {
+  60 dict begin /plus exch def /q exch def /nq q length 3 idiv def
+  nq 1 eq { /hw q 2 get plus add def q 0 get hw add q 1 get moveto q 0 get q 1 get hw 0 -360 arcn closepath }
+  {
+    /fm [ 0 1 nq 1 sub { 3 mul dup q exch get exch 1 add q exch get } for ] false rh.form def
+    fm /Segs get 0 nq 1 sub rh.sample
+    /p-w [ 0 1 p-s length 6 idiv 1 sub { 6 mul 5 add p-s exch get /u exch def /k u cvi dup nq 2 sub gt { pop nq 2 sub } if def /u u k sub def
+      /wa q k 3 mul 2 add get def /wb q k 3 mul 5 add get def
+      u u mul 3 2 u mul sub mul wb wa sub mul wa add plus add dup 0.02 lt { pop 0.02 } if } for ] def
+    false rh.ribbon } ifelse end
+} bind def
+/rh.brush { gsave newpath 0 rh.mark fill grestore } bind def
+/rh.marks { gsave newpath { 0 rh.mark } forall fill grestore } bind def
+
+/rh.fuse {
+  gsave 4 dict begin /wt exch def /tn exch def /ps exch def
+  rh.ink rh.tone
+  % the outline sits a touch low, so it reads as brushed and not as a stroke option
+  gsave matrix currentmatrix rh.lamp aload pop wt -0.16 mul mul exch wt -0.16 mul mul exch
+    /oy exch def /ox exch def pop
+    newpath ps { wt rh.mark } forall fill grestore
+  tn rh.tone newpath ps { 0 rh.mark } forall fill
+  end grestore
+} bind def

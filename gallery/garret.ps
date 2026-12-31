@@ -1,0 +1,42 @@
+%!PS
+% Inkwell's garret by moonlight, 960 x 720. A set: draw it, then the players.
+/garret.set {
+  % back wall, lit from the window
+  [ /c -20 150 /c -20 740 /c 980 740 /c 980 150 ] 0.60 3 rh.wash
+  400 440 60 400 440 420 1 0.42 rh.glow
+  % sloping ceiling and beam
+  [ /c -20 740 /c -20 560 /c 190 740 ] 0.40 5 rh.wash
+  [ /c 980 740 /c 980 590 /c 770 740 ] 0.38 6 rh.wash
+  [ /c -20 540 /c -20 566 /c 186 742 /c 214 742 ] 0.30 7 rh.wash
+  [ /c 980 570 /c 980 596 /c 776 742 /c 748 742 ] 0.30 8 rh.wash
+  % the studio window: night, moon, chimneys
+  [ /c 232 268 /c 226 640 /c 570 648 /c 566 266 ] 0.44 9 rh.wash
+  gsave newpath 244 280 moveto 239 628 lineto 557 635 lineto 554 278 lineto closepath clip newpath
+    [ /c 230 270 /c 230 640 /c 570 640 /c 570 270 ] 0.70 10 rh.wash
+    300 560 34 300 560 150 1 0.5 rh.glow
+    gsave 0.98 setgray newpath 300 560 36 0 360 arc fill 0.86 setgray 288 570 8 6 rh.disc 310 550 11 8 rh.disc 312 574 4 3 rh.disc grestore
+    [ 350 520 372 536 410 532 430 546 470 540 480 526 440 518 390 514 ] 0.84 11 rh.wash
+    [ /c 230 270 /c 230 372 /c 262 398 /c 292 370 /c 296 340 /c 330 340 /c 330 392 /c 352 392 /c 352 352 /c 386 384 /c 424 350 /c 424 326 /c 470 330 /c 470 404 /c 494 404 /c 494 356 /c 530 392 /c 570 360 /c 570 270 ] 0.50 12 rh.wash
+    [ /c 230 270 /c 230 318 /c 280 336 /c 330 300 /c 400 326 /c 450 296 /c 520 330 /c 570 300 /c 570 270 ] 0.40 13 rh.wash
+    [ [262 352 9 13] [440 312 8 12] [506 344 7 10] [380 344 7 11] [300 304 8 11] ] { aload pop 4 2 roll 0.95 setgray 4 2 roll rh.disc } forall
+    [ 341 398 2 336 420 5 350 440 8 344 462 6 ] 0.9 0.35 rh.pencil
+  grestore
+  % bars and sill
+  [ [398 280 4.4 397 456 5 398 634 4.4] [242 456 4.4 398 458 4.4 556 456 4.4] ] { 0.40 1 rh.pencil } forall
+  [ /c 214 252 /c 216 272 /c 584 270 /c 586 250 ] 0.50 14 rh.wash
+  % floor: boards running back, a pool of moonlight
+  [ /c -20 -20 /c -20 206 /c 980 206 /c 980 -20 ] 0.50 15 rh.wash
+  gsave newpath -20 -20 moveto -20 206 lineto 980 206 lineto 980 -20 lineto closepath clip newpath
+    gsave 1 0.26 scale 390 380 90 390 380 440 1 0.6 rh.glow grestore
+    -9 1 9 { /k exch def [ 480 k 62 mul add 206 0.5 480 k 92 mul add 90 1.2 480 k 128 mul add -20 1.6 ] 0.16 0.5 rh.pencil } for
+    [ [96 150 0.4 150 150 1.3 176 151 0.4] [640 66 0.4 720 64 1.5 760 66 0.4] [230 48 0.4 300 46 1.4 336 47 0.4] [820 160 0.4 870 159 1.2 900 160 0.4] ] { 0.16 0.5 rh.pencil } forall
+  grestore
+  [ /c -20 200 /c -20 222 /c 980 222 /c 980 200 ] 0.36 16 rh.wash
+  % canvases stacked against the wall
+  gsave 74 206 translate 4 rotate [ /c 0 0 /c 0 170 /c 116 170 /c 116 0 ] 0.72 17 rh.wash 0.45 setgray 3 setlinewidth newpath 10 10 96 150 rectstroke grestore
+  gsave 24 200 translate -7 rotate [ /c 0 0 /c 0 122 /c 96 122 /c 96 0 ] 0.50 18 rh.wash grestore
+  [ [90 420 1 96 470 1.4 92 520 1] [70 440 0.6 74 470 1 72 498 0.6] ] { 0.3 0.4 rh.pencil } forall
+} bind def
+
+% a contact shadow under a player:  x y rx rh.shade
+/garret.shade { 12 dict begin /rx exch def /y exch def /x exch def gsave 0.05 setgray 0.10 setalpha 0 1 4 { 0.12 mul 1 exch sub rx mul dup 0.17 mul x y 4 2 roll newpath rh.oval fill } for grestore end } bind def

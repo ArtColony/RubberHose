@@ -1,0 +1,43 @@
+%!PS
+% RubberHose scenery: grey wash backgrounds in the manner of early sound shorts. Needs lib/ink.ps.
+% Scenery is painted, characters are inked: no hard black outlines here, and values stay
+% inside the middle of the scale so a black figure and white gloves both read against them.
+% Every irregularity comes from rh.hash, so a set is the same on every frame and machine.
+
+/rh.hash { 127.1 mul 311.7 add sin 43758.5453 mul dup floor sub } bind def   % n -> 0..1
+
+% pts tone seed rh.wash -     one passage of wash: pooled edge, uneven middle
+/rh.wash {
+  24 dict begin /sd exch def /tn exch def rh.asform /fm exch def
+  gsave
+    tn setgray newpath fm rh.path gsave fill grestore
+    gsave clip pathbbox newpath /y1 exch def /x1 exch def /y0 exch def /x0 exch def
+      /w x1 x0 sub def /h y1 y0 sub def /m w h add 2 div def
+      % blooms, a few pale and a few dark, each a stack of soft ovals
+      0 1 8 { /i exch def /q sd 17 mul i add def
+        /bx q rh.hash w mul x0 add def /by q 31 add rh.hash h mul y0 add def
+        /br q 57 add rh.hash 0.28 mul 0.16 add m mul def
+        i 2 mod 0 eq { 1 setgray } { 0.12 setgray } ifelse 0.016 setalpha
+        1 -0.17 0.15 { br mul dup 0.7 mul bx by 4 2 roll newpath rh.oval fill } for } for
+      % granulation: pigment caught in the tooth of the paper
+      0.15 setgray 0.10 setalpha newpath
+      0 1 w h mul 260 div cvi dup 900 gt { pop 900 } if { /i exch def /q sd 7 mul i 3 mul add def
+        q rh.hash w mul x0 add q 1 add rh.hash h mul y0 add q 2 add rh.hash 0.9 mul 0.4 add 0 360 arc closepath } for fill
+      % the pooled edge
+      0.1 setgray 0.07 setalpha 1 setlinejoin newpath fm rh.path
+      [ 9 5 2.4 ] { gsave setlinewidth stroke grestore } forall newpath
+    grestore
+  grestore end
+} bind def
+
+% [x y w ...] tone alpha rh.pencil -     soft drawing over the wash
+/rh.pencil { gsave setalpha setgray rh.brush grestore } bind def
+
+% x0 y0 r0 x1 y1 r1 tone alpha rh.glow -     light (or dark) falling away from a point
+/rh.glow {
+  12 dict begin /al exch def /tn exch def /r1 exch def /y1 exch def /x1 exch def /r0 exch def /y0 exch def /x0 exch def
+  gsave tn setgray al 44 div setalpha
+  0 1 43 { 43 div /u exch def newpath
+    x0 x1 x0 sub u mul add y0 y1 y0 sub u mul add r1 r0 r1 sub u mul add 0 360 arc fill } for
+  grestore end
+} bind def
