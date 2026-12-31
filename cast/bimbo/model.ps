@@ -1,0 +1,101 @@
+%!PS
+% Bimbo as the waiter of "Dizzy Dishes" (Fleischer Studios, 9 August 1930; animators
+% Grim Natwick and Ted Sears). New drawing, made from study of that film only.
+% Public domain in the United States since 1 January 2026; see docs/rights.md. Not affiliated
+% with any owner of the name. Do not add anything from his films of 1931 or later.
+% Needs lib/ink.ps and lib/parts.ps. Ground is y = 0; he stands about 300 tall to the hat.
+%
+% Channels over /bimbo.rest: as Inkwell's for body, hands, feet and holds, plus
+%   /earL /earR deg    how far each ear swings out from hanging
+%   /hatup h           daylight under the derby
+%   /cloth true        a waiter's cloth over his left arm (the viewer's right)
+
+/bimbo.rest <<
+  rh.rest { } forall
+  /pie false /iris 0.8 /smile 0.5
+  /hip [0 86] /squash 1 /lean 0
+  /handL [-82 104 176 1 /relax] /handR [82 104 -176 -1 /relax]
+  /footL [-24 22 0 -1] /footR [24 22 0 1]
+  /armL -0.8 /armR 0.8 /legL 0.35 /legR -0.35
+  /holdL null /holdR null /overL null /overR null /backL false /backR false
+  /earL 0 /earR 0 /hatup 0 /cloth false
+>> def
+
+% a soft pear with no clothes at all, narrow at the shoulder
+/bimbo.body [ 0 92 12 86 19 62 32 34 34 10 20 -10 0 -14 -20 -10 -34 10 -32 34 -19 62 -12 86 ] true rh.form def
+/bimbo.ear  [ /c -5 4 -9 -14 -16 -38 -14 -56 0 -63 13 -54 13 -34 7 -14 /c 5 4 ] true rh.form def
+/bimbo.shoe [ /c -15 2 -21 -8 /c -19 -20 /c 60 -20 68 -13 58 0 36 6 18 4 /c 11 3 ] true rh.form def
+/bimbo.crown [ /c -20 0 -21 18 -13 30 0 33 13 30 21 18 /c 20 0 ] true rh.form def
+
+/bimbo.earat { % side swing
+  /sw exch def /sd exch def
+  gsave sd 45 mul turn -5 mul add 22 translate sd sw 9 add mul rotate sd 1 scale bimbo.ear 1 4.4 rh.cel grestore
+} bind def
+
+/bimbo.head { % at the middle of the skull
+  /yw turn 22 mul def
+  -1 earL bimbo.earat 1 earR bimbo.earat
+  rh.ink rh.tone 0 8 45 42 rh.disc
+  % the eyes share an edge and sit on the root of the muzzle
+  [ -1 1 ] { /sd exch def
+    gsave yw 0.7 mul sd 16.5 mul add 17 translate 16.5 27 sd brow -0.25 lt { rh.ink } { 1 } ifelse 4.2 rh.eye grestore } forall
+  % a long muzzle pushed toward us: cheeks first, nose at the very tip
+  /nx turn 66 mul def /ny turn abs 8 mul 15 sub def
+  [ [ yw 0.5 mul 15 sub -26 17 ] [ yw 0.5 mul 15 add -26 17 ] [ yw 0.4 mul -28 21 ] [ nx 0.5 mul -30 20 ] [ nx ny 8 sub 15 ]
+    turn abs 0.25 gt { [ yw 0.4 mul -28 21 nx 0.5 mul -30 20 nx ny 8 sub 15 ] } if   % front-on the balls already meet
+    jaw 0.05 gt { [ nx 0.45 mul -32 jaw 11 mul sub 21 ] [ nx 0.48 mul -32 jaw 24 mul sub 20 ] } if ] 1 4.4 rh.fuse
+  gsave nx 0.52 mul -36 translate turn -9 mul rotate 22 turn abs 4 mul add 3.8 rh.mouth grestore
+  rh.ink rh.tone nx 1.06 mul ny 15 11 rh.disc 1 setgray nx 1.06 mul 5 sub ny 4 add 4 2 rh.disc
+  % loose hairs above the brow
+  rh.ink rh.tone [ [ -34 38 1.2 -42 50 1.3 -52 54 .4 ] [ -39 33 1.2 -49 42 1.3 -60 43 .4 ] [ -42 27 1.2 -54 33 1.3 -65 31 .4 ] ] rh.marks
+  % a derby two sizes too small
+  gsave turn 5 mul 6 add 46 hatup add translate tilt -5 mul -7 add rotate
+    bimbo.crown rh.ink 4 { 1 setgray newpath -30 1 60 9.5 rectfill rh.lamp pop 1 setgray [ -13 17 .8 -11 25 2 -5 29 .6 ] rh.brush } rh.celwith
+    [ [ -32 2 3.4 0 -3 4.6 32 2 3.4 ] ] rh.ink 2 rh.fuse
+  grestore
+} bind def
+
+/bimbo.arm { % hand bow sx sy
+  /sy exch def /sx exch def /bw exch def /h exch def
+  sx sy h 0 get h 1 get 104 bw 7.4 6.8 rh.hose
+} bind def
+/bimbo.hand { % hand hold over
+  /ov exch def /hd exch def /h exch def
+  gsave h 0 get h 1 get translate h 2 get rotate h 3 get 1 scale
+    /hd load null ne { hd } if h 4 get 4.6 rh.glove /ov load null ne { ov } if grestore
+} bind def
+/bimbo.leg {
+  /hx exch def /bw exch def /f exch def
+  hip 0 get hx add hip 1 get f 0 get f 1 get 76 bw 8 7.2 rh.hose
+  gsave f 0 get f 1 get translate f 2 get rotate f 3 get 1 scale
+    bimbo.shoe 1 4.6 { rh.ink rh.tone [ [ 26 -20 .5 32 -13 1.3 31 -6 .5 ] ] rh.marks } rh.celwith
+    [ [ -14 3 5 -1 0 5.8 11 4 5 ] ] 1 4.4 rh.fuse grestore
+} bind def
+/bimbo.frame { hip aload pop translate lean rotate 1 squash sqrt div squash scale } bind def
+/bimbo.at { gsave matrix currentmatrix 3 1 roll bimbo.frame transform 3 -1 roll itransform grestore } bind def
+/bimbo.armL { handL armL -13 68 bimbo.at bimbo.arm } bind def
+/bimbo.armR { handR armR  13 68 bimbo.at bimbo.arm } bind def
+/bimbo.handL { handL /holdL load /overL load bimbo.hand } bind def
+/bimbo.handR { handR /holdR load /overR load bimbo.hand
+  cloth { gsave handR 0 get 14 sub handR 1 get 6 add translate
+    [ /c -20 6 0 11 /c 20 5 24 -24 /c 27 -58 16 -52 8 -60 -4 -53 /c -18 -60 -23 -26 ] 1 4.4 {
+      rh.ink rh.tone [ [ -8 2 .5 -10 -24 1.4 -7 -46 .5 ] [ 8 0 .5 11 -22 1.4 9 -44 .5 ] ] rh.marks } rh.celwith grestore } if
+} bind def
+
+% pose bimbo.draw -
+/bimbo.draw {
+  45 dict copy begin 60 dict begin
+  gsave bimbo.frame rh.ink rh.tone [ -24 4 4.6 -46 8 4 -58 26 2.4 ] rh.brush grestore
+  footL legL -15 bimbo.leg footR legR 15 bimbo.leg
+  bimbo.armL bimbo.armR   % sleeves pass behind the head, hands in front of it
+  backL { bimbo.handL } if backR { bimbo.handR } if
+  gsave bimbo.frame rh.ink rh.tone newpath bimbo.body rh.path fill
+    gsave 0 134 translate tilt 10 mul rotate bimbo.head grestore grestore
+  backL not { bimbo.handL } if backR not { bimbo.handR } if
+  end end
+} bind def
+
+% ---- his tray: use as /holdL, with the hand turned palm up --------------------------
+/bimbo.tray { % lies across the fingertips; the hand must be /open and upright
+  [ -62 64 -40 58 0 56 40 58 62 64 40 70 0 72 -40 70 ] true rh.form 0.86 4.4 { 0.62 setgray 0 66 40 3 rh.disc } rh.celwith
+} bind def

@@ -1,0 +1,32 @@
+%!PS
+% Two stars whose first films are in the public domain, drawn new with this library's parts:
+% Felix the Cat (1928 look) and Bimbo as the waiter of "Dizzy Dishes" (1930).
+% Sources, dates and limits: docs/rights.md. Render from the repository root.
+<< /PageSize [1760 1300] >> setpagedevice
+(lib/ink.ps) run (lib/parts.ps) run (lib/scene.ps) run (lib/letter.ps) run
+(cast/felix/model.ps) run (cast/bimbo/model.ps) run
+0.9 setgray 0 0 1760 1300 rectfill
+% x ground scale half-shadow <<pose>> /name
+/fig { /nm exch def /ps exch def /sh exch def /sc exch def gsave translate sc dup scale
+  0 -2 sh rh.bar ps nm (.draw) felixbimbo grestore } def
+/felixbimbo { pop /felix eq { felix.draw } { bimbo.draw } ifelse } def
+/F { felix.rest rh.pose } def /B { bimbo.rest rh.pose } def
+/BF /Ballyhoo rh.font def /TF BF 5 rh.inflate 22 0.06 rh.outline 36 -44 0.06 rh.block 1 rh.lilt def
+/say { /sz exch def 3 1 roll BF sz scalefont setfont rh.cshow } def
+/title { 3 1 roll 1 setgray TF 66 scalefont setfont rh.cshow } def
+
+880 1214 (Felix the Cat) title   0.4 setgray 880 1168 (as he looked in 1928) 24 say
+180 800 1.12 62 << >> F /felix fig
+540 800 1.12 66 << /turn -0.9 /gx -.7 /smile .75 /handL [-84 120 40 1 /point] /footR [25 12 0 -1] /tilt -.4 /tail [ 16 6 8  50 -4 8.6  84 10 9.4 112 -4 10 128 14 9 ] >> F /felix fig
+880 800 1.12 62 << /brow -.9 /smile -.6 /lid -.7 /ears .5 /handL [-20 58 -96 1 /fist] /handR [20 50 96 -1 /fist] /armL -1 /armR 1 /tail [ 16 6 8 60 10 9 56 60 10 86 84 10 ] >> F /felix fig
+1220 800 1.12 62 << /jaw .7 /roundness .8 /lid .6 /ears 1 /squash 1.12 /hip [0 56] /handL [-104 134 40 1 /splay] /handR [104 134 -40 -1 /splay] /tail [ 14 6 8 34 40 9 60 90 10 58 150 9 ] >> F /felix fig
+1560 800 1.12 62 << /turn .8 /gx .7 /blink 1 /smile .8 /lean -7 /tilt -.5 /handL [-54 72 60 1 /fist] /handR [92 108 -60 -1 /open] /footL [-30 12 0 1] /footR [40 26 28 1] /tail [ -16 6 8 -50 4 9 -84 30 10 -78 62 10 ] >> F /felix fig
+
+880 648 (Bimbo) title   0.4 setgray 880 602 (the waiter of Dizzy Dishes, 1930) 24 say
+190 150 1.24 74 << >> B /bimbo fig
+580 150 1.24 74 << /turn -1 /gx -.7 /smile .9 /handL [-122 192 6 1 /open] /holdL {bimbo.tray} /cloth true /handR [70 130 -100 -1 /relax] /footR [24 22 0 -1] /earR 14 >> B /bimbo fig
+880 150 1.24 74 << /brow -.9 /smile -.5 /lid -.7 /handL [-46 92 -80 1 /fist] /handR [46 92 80 -1 /fist] >> B /bimbo fig
+1180 150 1.24 74 << /jaw .7 /roundness .8 /lid .6 /hatup 30 /earL 80 /earR 80 /handL [-92 176 34 1 /splay] /handR [92 176 -34 -1 /splay] /squash 1.08 >> B /bimbo fig
+1545 150 1.24 74 << /turn .9 /gx .6 /smile .8 /jaw .35 /lean 8 /earL 30 /handL [-70 96 150 1 /relax] /handR [96 88 -120 -1 /open] /footL [-30 22 0 1] /footR [52 48 34 1] /legR .5 >> B /bimbo fig
+0.4 setgray 880 44 (New drawings from public domain films. Not affiliated with any owner of the names.) 20 say
+showpage

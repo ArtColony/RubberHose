@@ -8,7 +8,8 @@
 
 /rh.rest << /smile 0.35 /brow 0 /asym 0 /lid 0 /gx 0 /gy 0 /tilt 0 /turn 0
             /jaw 0 /roundness 0 /blink 0 /tongue 0.5
-            /press 0 /bite 0 /lick 0 >> def   % lips shut tight, teeth on lip, tongue out: all 0..1
+            /press 0 /bite 0 /lick 0     % lips shut tight, teeth on lip, tongue out: all 0..1
+            /pie true /iris 1 >> def     % a notch in the pupil or none; the pupil's size
 
 % <<changes>> base rh.pose pose    a new pose; the base is left alone
 /rh.pose { dup length 40 add dict copy exch { 2 index 3 1 roll put } forall } bind def
@@ -100,6 +101,28 @@
   end
 } bind def
 
+% ---- bare mittens: solid ink hands, for figures drawn before gloves came in -----------
+% Same frame as a glove. A pale halo keeps black legible where it crosses black.
+/rh.mittens <<
+  /relax [ [0 0 9 1 14 15 0 28 12] [6 10 6 17 19 6.4 20 29 5.4] ]
+  /fist  [ [0 0 9 1 15 17 3 27 14] [-4 14 6 10 17 6.6 18 20 6] ]
+  /open  [ [0 0 9 0 14 15 0 22 14] [-8 22 6 -16 38 6.4 -19 46 5.8] [0 26 6.4 0 44 6.8 1 53 6] [8 22 6 16 37 6.4 21 44 5.6] [9 10 6 22 15 6.2 30 23 5.4] ]
+  /splay [ [0 0 9 0 14 15 0 22 14] [-9 20 6 -24 31 6.4 -33 33 5.6] [-3 26 6.4 -9 44 6.8 -12 53 6] [6 24 6.2 14 42 6.6 19 51 5.8] [10 10 6 26 13 6.2 35 13 5.4] ]
+  /point [ [0 0 9 1 15 16 2 26 13] [-6 22 7 -7 44 7.4 -6 60 6.6] [8 12 6 18 19 6.4 20 26 5.4] ]
+  /hold  [ [0 0 9 1 15 16 2 28 14] [6 10 6.4 19 20 6.8 14 31 6] ]
+>> def
+% /name halo rh.mitten -
+/rh.mitten {
+  4 dict begin /halo exch def /g rh.mittens 3 -1 roll get def
+  halo 0 gt { gsave 1 setgray newpath g { halo rh.mark } forall fill grestore } if
+  rh.ink rh.tone g rh.marks end
+} bind def
+% x y halfWidth rh.bar -     the flat black shadow a figure of the period stands on
+/rh.bar {
+  4 dict begin /bw exch def /by exch def /bx exch def rh.ink rh.tone
+  [ bx bw sub by 0.8 bx bw 0.4 mul sub by 1 add 4.2 bx bw 0.35 mul add by 0.6 sub 3.8 bx bw add by 1 add 0.8 ] rh.brush end
+} bind def
+
 % ---- shoes -----------------------------------------------------------------------
 % Ankle at the origin, toe toward +x, sole flat at y = -20.
 /rh.shoe-upper [ /c -17 -19 -20 -6 /c -13 9 0 6 /c 12 8 24 9 42 10 57 1 /c 58 -19 ] true rh.form def
@@ -131,9 +154,9 @@
     1 setgray 0 0 rx wt 0.38 mul sub ey wt 0.38 mul sub rh.disc
     gsave 0 0 rx wt 0.38 mul sub ey wt 0.38 mul sub rh.oval clip newpath
       gsave gx rx mul 0.42 mul gy ey mul 0.42 mul ey 0.14 mul sub translate
-        rh.ink rh.tone 0 0 rx 0.56 mul ey 0.60 mul rh.disc
+        rh.ink rh.tone 0 0 rx 0.56 mul iris mul ey 0.60 mul iris mul rh.disc
         % the slice, always toward the lamp
-        1 setgray newpath rx 0.05 mul ey 0.04 mul moveto rx 0.34 mul ey 0.9 mul lineto rx 1.1 mul ey 0.62 mul lineto closepath fill
+        pie { 1 setgray newpath rx 0.05 mul ey 0.04 mul moveto rx 0.34 mul ey 0.9 mul lineto rx 1.1 mul ey 0.62 mul lineto closepath fill } if
       grestore
       shut 0.03 gt {
         /ly ey 1 shut 2 mul sub mul def /sl brow side mul brow 0 lt { 0.42 } { 0.2 } ifelse mul ry mul def
@@ -146,6 +169,8 @@
         skin rh.tone 0 ey neg ry 0.5 mul sub pu add rx 1.35 mul ry 0.5 mul rh.disc
         rh.ink rh.tone [ rx side mul 0.1 mul ey neg pu add 0.3 rx side mul 0.62 mul ey neg pu add ry 0.03 mul sub wt 0.4 mul rx side mul 1.05 mul ey neg pu add ry 0.16 mul sub 0.3 ] rh.brush } if
     grestore
+    % a lid the colour of ink must leave no pale rim round the eye it covers
+    shut 0.03 gt skin rh.ink eq and { rh.ink rh.tone 0 0 rx wt 0.38 mul sub ey wt 0.38 mul sub rh.oval 1.6 setlinewidth stroke } if
   } {
     % shut: happy eyes arch up, tired ones hang
     /a smile 0.2 gt { 0.34 } { -0.24 } ifelse ry mul def

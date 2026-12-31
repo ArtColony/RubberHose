@@ -1,0 +1,90 @@
+%!PS
+% Felix the Cat as he was drawn in 1928. New drawing, made from study of the silent films
+% "Felix the Cat in Astronomeows" and "Eskimotive" (Pat Sullivan studio; Otto Messmer).
+% Public domain in the United States; see docs/rights.md. Not affiliated with any owner of
+% the name. Keep to the 1928 look: no bag, no long legs, no gloves, no notch in the pupil.
+% Needs lib/ink.ps and lib/parts.ps. Ground is y = 0; he stands about 270 tall to the ear tips.
+%
+% Channels over /felix.rest: /hip /squash /lean, /handL /handR [x y turn flip /mitten],
+% /footL /footR [x y turn flip], /armL /armR /legL /legR bow, /backL /backR,
+%   /tail [x y w ...]  a brush mark from the seat; null once it has come off
+%   /ears -1..1        folded back .. pricked
+
+/felix.rest <<
+  rh.rest { } forall
+  /pie false /iris 0.62 /smile 0.5
+  /hip [0 46] /squash 1 /lean 0 /ears 0
+  /handL [-66 62 170 1 /relax] /handR [66 62 -170 -1 /relax]
+  /footL [-25 12 0 -1] /footR [25 12 0 1]
+  /armL -0.7 /armR 0.7 /legL 0.2 /legR -0.2 /backL false /backR false
+  /tail [ 16 6 8  48 2 8.6  78 18 9.4  84 48 10.4  74 66 10 ]
+>> def
+
+/felix.body [ 0 84 16 78 27 52 35 22 24 -6 0 -12 -24 -6 -35 22 -27 52 -16 78 ] true rh.form def
+/felix.foot [ /c -15 11 -18 -4 /c -16 -12 /c 38 -12 44 -4 36 6 18 8 10 14 ] true rh.form def
+
+% the head, at its own middle: a wide black mask, two spikes, a tuft at each cheek
+/felix.skull {
+  /e ears 9 mul def /j jaw 20 mul def /tl turn 0 lt { turn 13 mul } { 0 } ifelse def /tr turn 0 gt { turn -13 mul } { 0 } ifelse def
+  [ /c -66 26 -68 58 /c -58 e sub 100 e add -46 72 /c -27 56 0 61 /c 27 56 46 72 /c 58 e add 100 e add 68 58 /c 66 26 72 8 /c 90 tr add -14 77 tr add -15 /c 66 tr add -26 54 -46 j 0.4 mul sub 28 -62 j sub 0 -66 j sub -28 -62 j sub -54 -46 j 0.4 mul sub /c -66 tl sub -26 -77 tl sub -15 /c -90 tl sub -14 -72 8 ] true rh.form
+} bind def
+/felix.face {
+  /yw turn 20 mul def /far { yw mul 0 gt { 1 turn abs 0.22 mul sub } { 1 } ifelse } def
+  % whiskers are pen lines, and stand off the cheek
+  rh.ink rh.tone [ -1 1 ] { /sd exch def
+    [ [ sd 58 mul yw add -18 .9 sd 84 mul yw add -20 1 sd 112 mul yw 0.6 mul add -15 .4 ]
+      [ sd 58 mul yw add -25 .9 sd 84 mul yw add -29 1 sd 110 mul yw 0.6 mul add -29 .4 ]
+      [ sd 56 mul yw add -31 .9 sd 80 mul yw add -38 1 sd 103 mul yw 0.6 mul add -43 .4 ] ] rh.marks } forall
+  felix.skull rh.ink rh.tone newpath rh.path fill
+  /j jaw 20 mul def
+  % the broad pale muzzle; its lower edge is the edge of the head
+  [ yw 58 sub -22 yw 44 sub -9 yw 20 sub -7 yw -4 yw 20 add -7 yw 44 add -9 yw 58 add -22 yw 0.8 mul 50 add -44 j 0.4 mul sub yw 0.7 mul 26 add -58 j sub yw 0.6 mul -63 j sub yw 0.7 mul 26 sub -58 j sub yw 0.8 mul 50 sub -44 j 0.4 mul sub ] true rh.form 1 3.8 rh.cel
+  gsave felix.skull newpath rh.path clip newpath
+  [ -1 1 ] { /sd exch def
+    gsave yw 1.05 mul sd 21.5 mul sd far mul add 20 translate sd -5 mul rotate 21.5 sd far mul 29 sd 1 3.8 felix.eye grestore } forall
+  grestore
+  gsave yw 1.15 mul -31 translate 34 3.6 rh.mouth grestore
+  rh.ink rh.tone yw 1.5 mul -9 12.5 9.5 rh.disc 1 setgray yw 1.5 mul 4 sub -5.6 3.4 1.8 rh.disc
+} bind def
+% lids come down in white, as they did; a scowl is cut by the black of the brow
+/felix.eye { /wt_ exch def pop
+  blink 0.8 gt { pop /ry_ exch def /rx_ exch def   % shut: a white lid, with the lashes' line low on it
+    1 setgray 0 0 rx_ 1.4 sub ry_ 1.4 sub rh.disc rh.ink rh.tone
+    [ rx_ -0.88 mul ry_ -0.36 mul 1 0 ry_ -0.62 mul 1.9 rx_ 0.88 mul ry_ -0.36 mul 1 ] rh.brush
+  } { brow -0.25 lt { rh.ink } { 1 } ifelse wt_ rh.eye } ifelse } bind def
+
+/felix.arm { % hand bow sx sy
+  /sy exch def /sx exch def /bw exch def /h exch def
+  sx sy h 0 get h 1 get 84 bw 9.4 8.4 rh.hose
+} bind def
+/felix.place { /p_ exch def p_ 0 get p_ 1 get translate p_ 2 get rotate p_ 3 get 1 scale } bind def
+/felix.hand { /h exch def
+  % a pale edge only where the hand crosses his own black
+  gsave gsave felix.frame newpath felix.body rh.path 0 138 translate tilt 10 mul rotate felix.skull rh.path grestore clip newpath
+    h felix.place h 4 get 1.8 rh.mitten grestore
+  gsave h felix.place h 4 get 0 rh.mitten grestore } bind def
+
+/felix.leg { % foot bow hipx halo
+  /ha exch def /hx exch def /bw exch def /f exch def
+  hip 0 get hx add hip 1 get f 0 get f 1 get 44 bw 12 10.5 rh.hose
+  gsave f 0 get f 1 get translate f 2 get rotate f 3 get 1 scale
+    ha { 1 setgray [ -17 -10 .4 -19 0 1.7 -12 14 1.5 4 13 .4 ] rh.brush } if  % a sliver of paper parts black from black
+    rh.ink rh.tone newpath felix.foot rh.path fill grestore
+} bind def
+/felix.frame { hip aload pop translate lean rotate 1 squash sqrt div squash scale } bind def
+/felix.at { gsave matrix currentmatrix 3 1 roll felix.frame transform 3 -1 roll itransform grestore } bind def
+/felix.armL { handL armL -17 66 felix.at felix.arm } bind def
+/felix.armR { handR armR 17 66 felix.at felix.arm } bind def
+
+% pose felix.draw -
+/felix.draw {
+  45 dict copy begin 60 dict begin
+  /tail load null ne { gsave felix.frame rh.ink rh.tone tail rh.brush grestore } if
+  footL legL -14 false felix.leg footR legR 14 true felix.leg
+  felix.armL felix.armR   % sleeves pass behind the head, hands in front of it
+  backL { handL felix.hand } if backR { handR felix.hand } if
+  gsave felix.frame rh.ink rh.tone newpath felix.body rh.path fill
+    gsave 0 138 translate tilt 10 mul rotate felix.face grestore grestore
+  backL not { handL felix.hand } if backR not { handR felix.hand } if
+  end end
+} bind def
