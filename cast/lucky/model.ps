@@ -8,10 +8,11 @@
 %   /tumble deg     the cube alone rolls forward this far: 90 is a quarter roll, 360 a whole one
 %   /spin deg       the cube alone spins on its upright axis, beyond /turn
 %   /grin 0..1      teeth clenched in a wide smile; takes over from the mouth above 0.3
+%   /limbs false    arms and legs tucked in, as when he rolls
 %   /hatup h  /hat false     the boater lifts, or has gone (it is /lucky.boater, to draw elsewhere)
 
 /lucky.rest << rh.stand { } forall
-  /turn 0.4 /gx 0.2 /smile 0.7 /brow 0.15 /asym 0.35 /grin 0 /tumble 0 /spin 0 /hat true
+  /turn 0.4 /gx 0.2 /smile 0.7 /brow 0.15 /asym 0.35 /grin 0 /tumble 0 /spin 0 /hat true /limbs true
   /hip [0 104] /lean -5
   /handL [-112 112 188 1 /relax] /handR [116 118 -170 -1 /relax]
   /footL [-34 21 0 -1] /footR [32 21 0 1] /legL 0.5 /legR -0.5 >> def
@@ -127,9 +128,9 @@
 
 % pose lucky.draw -
 /lucky.draw { {
-  footL legL -20 lucky.leg footR legR 20 lucky.leg
-  backL { lucky.armL } if backR { lucky.armR } if
+  limbs { footL legL -20 lucky.leg footR legR 20 lucky.leg
+    backL { lucky.armL } if backR { lucky.armR } if } if
   gsave rh.body tilt 5 mul rotate 0 66 translate lucky.cube
     hat { gsave turn 6 mul 12 sub 62 hatup add translate drag 9 add rotate 1.12 dup scale lucky.boater grestore } if grestore
-  backL not { lucky.armL } if backR not { lucky.armR } if
+  limbs { backL not { lucky.armL } if backR not { lucky.armR } if } if
 } rh.perform } bind def

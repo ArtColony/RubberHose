@@ -1,0 +1,81 @@
+# Design
+
+RubberHose is a drawing kit, not a renderer. PSCat draws, psanim keeps time and makes video,
+and these files are PostScript that runs in either.
+
+## Parts
+
+| File | Gives you | Needs |
+|---|---|---|
+| `lib/stock.ps` | print stocks: silver, sepia, night, two-colour. Load first, or leave out | |
+| `lib/ink.ps` | shapes from a few points, brushed outlines, fused strokes | |
+| `lib/parts.ps` | poses, limbs, gloves, shoes, eyes, brows, mouths | ink |
+| `lib/rig.ps` | a body with hanging limbs, and hands that hold things | parts |
+| `lib/motion.ps` | acting from key poses, overlap, blinks, bounce | parts |
+| `lib/scene.ps` | wash backgrounds, pencil, glow | ink |
+| `lib/brushes.ps` | ink, pencil, rough and hatching brushes in PaintKit's calling style | ink, scene |
+| `lib/fx.ps` | dust, cracks, sweat, bursts, speed lines, music notes | ink, scene |
+| `lib/letter.ps` | the Ballyhoo face and font functors | ink |
+| `lib/film.ps` | vignette, grain, wear, gate, iris | ink, scene |
+| `lib/score.ps` | music and effects as a list on the film's clock | |
+| `cast/*/model.ps` | one character each: a rest pose and a draw word | ink, parts, rig |
+
+Each file's opening comment is its reference. A character never needs another character.
+
+## Decisions
+
+**A pose is a dictionary and a character is a function of it.** Nothing remembers anything
+between frames, so any frame can be drawn alone, on any core, and comes out the same.
+Randomness is a hash of a seed (`rh.hash`), never `rand`.
+
+**Channel names follow psavatar** (`smile brow lid gx gy tilt turn jaw roundness blink`), so one
+performance can drive either library.
+
+**Limbs are strokes, not skeletons.** A hose has a length, two ends and a side to bow to. There
+are no joints because the originals had none.
+
+**Our own ink, PaintKit's paint.** PaintKit's `pkribbon` was the first thing tried for outlines.
+A cartoon outline needs three things it does not do: weight that depends on which way the
+edge faces the light, a closed line that runs dry where the brush was set down, and several
+strokes merging into one outlined shape. So `rh.contour` and `rh.fuse` are ours. Everything
+else goes the other way: `rhink`, `rhpencil`, `rhrough` and `rhhatch` take `<< options >>` and the current
+path as PaintKit's presets do, and washes, foliage and dry brush in `gallery/brushes.ps` are
+PaintKit's `pkwash`, `pkdab` and `pkdry`. `rh.wash` stays because a film redraws its set every
+time the cache is cold, and it is cheap and needs no random stream.
+
+**Colour is a print, not a drawing.** Scenes are made in greys, as they were. A stock maps grey
+to colour underneath the drawing, so nothing is drawn twice and the clean version always exists.
+
+**Film damage is optional and last.** `/filmprint false` gives the clean cels, which are what to
+judge a drawing by. Nothing shakes the picture.
+
+**The score is PostScript; the band is Python.** Notes and effects sit in `score/` on the same
+clock as the picture. psanim's built-in voices are effects, not instruments, so
+`scripts/band.py` synthesises the parts with numpy. No recording is used anywhere.
+
+## Engines
+
+pscat 0.8.0 and psanim 0.4.0, pinned by checksum in `scripts/bootstrap.sh`. Films need FFmpeg;
+sound needs Python 3 with numpy.
+
+## Tests
+
+`tests/run.sh`, about ten seconds. Every public word leaves the stacks and the page as it found
+them. Every face channel of every character draws at −1, 0 and 1. The same still and the same frame
+come out byte for byte the same twice. psanim's own check passes on each film. The band is in
+tune and on time. `scripts/stills.sh` makes fixed pictures to compare before and after a change
+that should alter nothing.
+
+These catch breakage. They cannot tell a good drawing from a bad one, which is what the
+reviews are for (`reviews/rubric.md`).
+
+## Risks
+
+| Risk | What we do |
+|---|---|
+| Characters with a claimed or disputed name | Only versions with dated evidence, listed in `docs/rights.md`; non-affiliation line; US clearance only |
+| "Inkwell" recalls *Out of the Inkwell* and Cuphead | Raised with the owner. The name is in the model's comments, the sheet, the title card and the README |
+| All the cast looks alike | Different body type, stance and tempo each; a black-silhouette check in the authoring guide |
+| Clean vector look | Weighted, dry-ended, slightly wandering contours; painted sets; flat greys |
+| Nobody on the build side can hear the sound | Tuning, timing and level are measured. Whether it is any good needs human ears |
+| psavatar has no licence file | We use its channel names and copy none of its code |
