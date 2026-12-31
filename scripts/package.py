@@ -6,10 +6,11 @@
     python3 scripts/package.py psavatar CHECKOUT     install the talking characters in a psavatar checkout
     python3 scripts/package.py gamingden CHECKOUT    install those with table talk in a GamingDen checkout
 
+They refuse to replace any file there that they did not put there themselves, or that has been edited since.
 The last two add files, and an entry each in psavatar's cast/approved.json. Classic characters are never
 installed: psavatar takes original characters only.
 """
-import json, re, shutil, subprocess, sys
+import hashlib, json, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,6 +80,34 @@ UNIT = ["jaw", "roundness", "blink", "view"]
 DEPS = ["core", "expressions", "features/face", "styles/hose", "styles/hose_close"]
 
 
+RECORD = "cast/rubberhose.json"
+
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def install(home, targets, work):
+    """Run work only if every target is new, or exactly what we left there last time."""
+    record = home / RECORD
+    ours = json.loads(record.read_text()) if record.is_file() else {}
+    foreign = [t for t in targets if (home / t).exists() and ours.get(t) != sha(home / t)]
+    if foreign:
+        raise SystemExit(f"not installed: these files in {home} are not ours, or were edited since:\n  " + "\n  ".join(foreign))
+    try:
+        work(home)
+    finally:
+        record.write_text(json.dumps({t: sha(home / t) for t in targets if (home / t).is_file()}, indent=2) + "\n")
+
+
+def talkers():
+    return {id: d for id, d in cast().items() if d.get("psavatar") and d["rights"]["kind"] == "original"}
+
+
+STYLES = ["lib/styles/hose.ps", "lib/styles/hose_close.ps"]
+ACTOR = ["model.ps", "load.ps", "avatar.json", "preview.png"]
+
+
 def actors(home):
     """The adapter and every talking original, in the character format psavatar and GamingDen share."""
     strip = lambda p: (ROOT / p).read_text()
@@ -86,10 +115,8 @@ def actors(home):
         strip(f"lib/{l}.ps") for l in ["ink", "parts", "rig", "motion", "acting"]) + strip("adapters/psavatar/hose.ps"))
     shutil.copy(ROOT / "adapters/psavatar/hose_close.ps", home / "lib/styles/hose_close.ps")
     deps = DEPS
-    for id, d in cast().items():
-        a = d.get("psavatar")
-        if not a or d["rights"]["kind"] != "original":
-            continue
+    for id, d in talkers().items():
+        a = d["psavatar"]
         to = home / "cast" / id
         to.mkdir(exist_ok=True)
         spread, eye, top = a["figure"]
@@ -112,6 +139,10 @@ def actors(home):
 def psavatar(home):
     if not (home / "cast/approved.json").is_file():
         raise SystemExit(f"{home} is not a psavatar checkout")
+    install(home, STYLES + [f"cast/{id}/{f}" for id in talkers() for f in ACTOR + ["profile.json"]], to_psavatar)
+
+
+def to_psavatar(home):
     approved = json.loads((home / "cast/approved.json").read_text())
     for id, d, to in actors(home):
         (to / "profile.json").write_text(json.dumps(d["persona"], indent=2) + "\n")
@@ -126,6 +157,11 @@ def psavatar(home):
 def gamingden(home):
     if not (home / "sdk/actor.ps").is_file():
         raise SystemExit(f"{home} is not a GamingDen checkout")
+    install(home, STYLES + [f"cast/{id}/{f}" for id in talkers() for f in ACTOR]
+            + [f"personas/{id}/{f}" for id in talkers() if (ROOT / f"cast/{id}/gamingden.ps").is_file() for f in ["persona.ps", "manifest.toml"]], to_gamingden)
+
+
+def to_gamingden(home):
     for id, d, to in actors(home):
         talk = ROOT / f"cast/{id}/gamingden.ps"
         if not talk.is_file():

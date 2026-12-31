@@ -140,7 +140,7 @@
     % thumbs in his ears: fingers waggle, both hands
     it /lick get .5 gt { /ta ta dr 2 mod 0 eq { 9 } { -9 } ifelse add def } if
     gsave it /both get .5 gt ou .9 lt or it /handL get 0 get 640 gt and { newpath -40 -40 moveto -40 760 lineto 1000 760 lineto 1000 -40 lineto closepath
-      gsave its.at easel.silhouette grestore eoclip newpath } if
+      matrix currentmatrix its.at easel.silhouette setmatrix eoclip newpath } if
     it2 /both get it2 /out get mul dup 1 gt { pop 1 } if /bo exch def
     bo .05 gt { it2 /handL get dup 0 get /t2x exch def 1 get /t2y exch def 832 346 1468 t2x sub t2y 124 -1 9.5 8.6 rh.hose
       gsave 1468 t2x sub t2y translate 1.14 dup scale ta neg rotate -1 1 scale gl 4.6 rh.glove grestore } if

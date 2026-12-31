@@ -31,9 +31,9 @@
   tr { 0 get t le { /i i 1 add def } { exit } ifelse } forall
   /i i 1 sub dup 0 lt { pop 0 } if def
   /mv tr i get def /to mv 2 get def
-  i 0 eq { to } {
+  i 0 eq { to rh.fresh } {
     /from tr i 1 sub get 2 get def
-    mv 1 get t le { to } {
+    mv 1 get t le { to rh.fresh } {
       /u t mv 0 get sub mv 1 get mv 0 get sub div def
       /e u rh.eases mv 3 get get exec def
       /ps from to e rh.mix def

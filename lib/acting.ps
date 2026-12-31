@@ -87,7 +87,7 @@
 >> def
 
 /rh.mood { % a mood's own names never reach the caller; the pose it is given is not touched
-  rh.actwords 40 dict copy begin /m_ exch def /t exch def /P exch 60 dict copy def
+  rh.actwords 40 dict copy begin /m_ exch def /t exch def /P exch rh.fresh def
   P /moods known { P /moods get m_ known } { false } ifelse { P /moods get } { rh.moods } ifelse m_ get exec P end
 } bind def
 

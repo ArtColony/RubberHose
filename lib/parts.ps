@@ -15,6 +15,11 @@
 % <<changes>> base rh.pose pose    a new pose; the base is left alone
 /rh.pose { dup length 40 add dict copy exch { 2 index 3 1 roll put } forall } bind def
 
+% pose rh.fresh pose'      a copy with its own hands and feet too, so changing one never changes the rest pose
+/rh.fresh { dup length 40 add dict copy dup { dup type /arraytype eq 1 index xcheck not and
+  { dup length array copy 2 index 3 1 roll put } { pop pop } ifelse } forall } bind def
+/rh.flips << /handL 3 /handR 3 /footL 3 /footR 3 >> def   % where a hand or foot keeps which way it faces, -1 or 1
+
 % poseA poseB u rh.mix pose        numbers blend, anything else switches half way
 /rh.isnum { type dup /realtype eq exch /integertype eq or } bind def
 /rh.mix {
@@ -27,9 +32,10 @@
       /a A k get def
       /v load rh.isnum /a load rh.isnum and { R k a v a sub u mul add put } {
         /v load type /arraytype eq /v load xcheck not and /a load type /arraytype eq and /a load xcheck not and
+          { v length a length eq } { false } ifelse
         { R k [ 0 1 v length 1 sub { /i exch def /p a i get def /q v i get def
             /p load rh.isnum /q load rh.isnum and
-            { p q add 0 eq p abs 1 eq and { late { q } { p } ifelse } { p q p sub u mul add } ifelse }  % a flip of -1 to 1 switches
+            { rh.flips k known { i 3 eq p q add 0 eq and } { false } ifelse { late { q } { p } ifelse } { p q p sub u mul add } ifelse }  % a flip of -1 to 1 switches
             { late { /q load } { /p load } ifelse } ifelse } for ] put }
         { late { R k /v load put } if } ifelse } ifelse } ifelse } forall
   R end

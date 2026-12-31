@@ -15,15 +15,19 @@ rows = {}
 f = out / "cues.ps"
 if f.exists():
     for m in re.finditer(r"^/([\w-]+) (\[.*\]) def", f.read_text(), re.M): rows[m[1]] = m[2]
+for a in sys.argv[2:]:      # every name first, before anything is written
+    name, eq, _ = a.partition("=")
+    if not eq or not re.fullmatch(r"[A-Za-z0-9_-]+", name): raise SystemExit(f"cues: {a!r} should be NAME=CLIPDIR, and NAME only letters, digits, _ and -")
 for a in sys.argv[2:]:
-    name, clip = a.split("=", 1); clip = Path(clip)
-    cues, last = [], None
+    name, _, clip = a.partition("="); clip = Path(clip)
+    cues, last, end = [], None, 0
     for ln in (clip / "events.jsonl").read_text().splitlines():
         e = json.loads(ln)
         if e["kind"] != "viseme": continue
         if e["name"] != last: cues.append(f"[{e['at_us'] / 1e6:.3f} /{e['name']}]")
-        last = e["name"]
-    if last != "rest": cues.append(f"[{(e['at_us'] + e['duration_us']) / 1e6:.3f} /rest]")
+        last, end = e["name"], e["at_us"] + e.get("duration_us", 350000)      # psavatar's own default
+    if not cues: raise SystemExit(f"cues: {clip} says nothing: it has no visemes")
+    if last != "rest": cues.append(f"[{end / 1e6:.3f} /rest]")
     rows[name] = "[ " + " ".join(cues) + " ]"
     shutil.copy(clip / "voice.wav", out / f"{name}.wav")
 f.write_text("%!PS\n% Mouth cues made by scripts/cues.py from psavatar performances: seconds from the start of NAME.wav.\n"

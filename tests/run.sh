@@ -17,7 +17,7 @@ score() { local p=() s; for s in wet-paint sure-thing motion-lab type-reel den; 
   for s in "${p[@]}"; do wait $s || return 1; done; echo "scores: ok (${#p[@]})"; }
 band()  { python3 tests/band.py; }
 # every character, packed on its own, draws from inside its own folder
-packages() { rm -rf build/packages; python3 scripts/package.py all build/packages >/dev/null && echo "packages: ok"; }
+packages() { local d r=0; d=$(mktemp -d build/pack.XXXXXX); python3 scripts/package.py all "$d/all" >/dev/null && python3 tests/install.py "$d" || r=1; rm -rf "$d"; [ $r = 0 ] && echo "packages: ok"; }
 # every page of the gallery draws without an error
 page() { local out; out=$($B/pscat --headless gallery/$1.ps 2>&1) && ! grep Error <<<"$out"; }
 pages() { local p=() f; for f in $(grep -L '>> animation' gallery/*.ps | xargs grep -l setpagedevice | xargs -n1 basename | sed 's/\.ps$//'); do page $f & p+=($!); done

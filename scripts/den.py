@@ -69,7 +69,10 @@ def setup():
     if not DEN.exists():
         subprocess.run(["git", "clone", "-q", "https://github.com/ArtColony/GamingDen.git", str(DEN)], check=True)
         subprocess.run(["git", "-C", str(DEN), "checkout", "-q", REV], check=True)
-    assert subprocess.run(["git", "-C", str(DEN), "rev-parse", "HEAD"], text=True, capture_output=True).stdout.strip() == REV, f"{DEN} is not at {REV[:7]}"
+    if subprocess.run(["git", "-C", str(DEN), "rev-parse", "HEAD"], text=True, capture_output=True).stdout.strip() != REV:
+        raise SystemExit(f"{DEN} is not at {REV}")
+    if subprocess.run(["git", "-C", str(DEN), "diff", "--quiet", "HEAD"]).returncode:
+        raise SystemExit(f"{DEN} has changed files")
     subprocess.run([sys.executable, str(ROOT / "scripts/package.py"), "gamingden", str(DEN)], check=True, stdout=subprocess.DEVNULL)
 
 

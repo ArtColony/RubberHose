@@ -6,11 +6,13 @@
 /expect { % name results proc
   /pr exch def /rs exch def /nm exch def
   countdictstack userdict /d0 3 -1 roll put /m0 [ matrix currentmatrix aload pop ] def count /c0 exch def
+  7.25 setlinewidth gsave 3.5 setlinewidth          % two marks: a gsave or grestore too many and the wrong one comes back
   { pr } stopped { clear { countdictstack d0 gt { end } { exit } ifelse } loop (FAIL ) print nm print ( raised ) print $error /errorname get = /fails fails 1 add def }
   { count c0 sub /got exch def
     got rs ne countdictstack d0 ne or { (FAIL ) print nm print ( left ) print got =only ( expected ) print rs = /fails fails 1 add def } if
     count c0 sub { pop } repeat
-    0 1 5 { /ix exch def matrix currentmatrix ix get m0 ix get sub abs 1e-6 gt { (FAIL moved the page: ) print nm = /fails fails 1 add def } if } for } ifelse } def
+    0 1 5 { /ix exch def matrix currentmatrix ix get m0 ix get sub abs 1e-6 gt { (FAIL moved the page: ) print nm = /fails fails 1 add def } if } for } ifelse
+  grestore currentlinewidth 7.25 ne { (FAIL graphics states left open or closed: ) print nm = /fails fails 1 add def } if } def
 /S [ 0 0 40 60 /c 80 0 ] def /R inkwell.rest def
 (cel) 0 { S 1 4 rh.cel } expect
 (celwith) 0 { S 1 4 { 0 setgray 0 0 9 9 rectfill } rh.celwith } expect
@@ -69,8 +71,26 @@ Cast { 0 get /Q exch def rh.moods { pop /m exch def /was Q .3 m rh.mood def
   .31 .01 2.4 { /t exch def /is Q t m rh.mood def
     [ /handL /handR /footL /footR /hip ] { /k exch def was k get is k get far 40 gt { (FAIL a jump: ) print m 20 string cvs print ( ) print k 20 string cvs print ( ) print t = /fails fails 1 add def } if } forall
     /was is def } for } forall } forall
+% two lists of different length switch, and do not run off the end; a hip crosses the middle; a hand flips
+/say { { pop } { (FAIL ) print = /fails fails 1 add def } ifelse } def                 % (what) bool
+(short into long) << /tail [1 2 3] >> << /tail [1 2 3 4 5 6] >> .2 rh.mix /tail get length 3 eq say
+(long into short) << /tail [1 2 3 4 5 6] >> << /tail [1 2 3] >> 0 rh.mix /tail get length 6 eq say
+(hip from -1 to 1) << /hip [-1 86] >> << /hip [1 86] >> .5 rh.mix /hip get 0 get 0 eq say
+(a hand facing over) << /handL [0 0 0 -1 /open] >> << /handL [0 0 0 1 /open] >> .4 rh.mix /handL get 3 get -1 eq say
+% a mood that changes a hand in place leaves the rest pose as it was, and so does writing on a held pose
+/Q << inkwell.rest { } forall /moods << /nudge { P /handL get dup 0 get 10 add 0 exch put } >> >> def /x0 Q /handL get 0 get def
+Q 1 /nudge rh.mood pop (a mood wrote on the rest pose) Q 1 /nudge rh.mood /handL get 0 get x0 10 add eq say
+[ [0 0 Q /cut] ] 1 rh.act /handL get 0 999 put (a held pose is the key itself) Q /handL get 0 get x0 eq say
+% a caller's names are his own
+/w .5 def /t 9 def (brush) 0 { newpath 0 0 moveto 90 0 lineto << /Pressure { pop w } >> rhink } expect
+/seen 0 def newpath 0 0 moveto 90 0 lineto << /Pressure { pop userdict /seen w put 1 } >> rhink (a pressure sees our names) seen .5 eq say
+/mp 20 def /gr 3 def (warp with the caller's names) 0 { /Bijou rh.bijou { mp add exch gr add exch } rh.warp 40 scalefont setfont 9 9 moveto (O) show } expect
+% bulbs go where the letter goes
+/up_ { /Spine get newpath /O exch exec pathbbox pop pop exch pop newpath } def
+(bulbs stay behind a warp) /Bijou rh.bijou { 300 add } rh.warp up_ /Bijou rh.bijou up_ sub 300 sub abs 1 lt say
 /C [ [0 /rest] [.1 /MBP] [.2 /AA] [.3 /EE] [.4 /O] [.5 /OO] [.6 /FV] [.7 /L] [.8 /mid] [.9 /rest] ] def
 [ -1 0 .1 .15 .25 .35 .45 .55 .65 .75 .85 2 ] { /t exch def (lips) 0 { R C t rh.lips inkwell.draw } expect } forall
+(lips shut at the very start of an M close to the next sound) R [ [0 /rest] [1.452 /MBP] [1.514 /AA] [1.7 /rest] ] 1.452 rh.lips /jaw get .04 lt say
 R C .11 rh.lips dup /jaw get exch /press get 1 ne exch 0 ne or { (FAIL lips open on MBP) = /fails fails 1 add def } if
 (no cues) 1 { R [] 1 rh.lips } expect
 (a figure with no limbs) 1 { [ [0 0 << /hip [0 0] /squash 1 >> /cut] [1 2 << /hip [9 9] /squash 1 >> /over .2] ] 1.5 rh.play 1 .5 5 rh.bounce } expect

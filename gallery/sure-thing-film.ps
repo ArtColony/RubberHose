@@ -117,7 +117,7 @@
 /bestof [ [12.5 13.2 360 86 360 86 200 2] [13.2 13.7 360 86 360 86 80 1] ] def
 /rolling { % t list -> bool ; sets rx ry ra
   /rl exch def /t_ exch def /hit false def rl { aload pop /tn exch def /ht exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def /b exch def /a exch def
-    t_ a ge t_ b lt and { /u t_ a sub b a sub div def /rx x0 x1 x0 sub u mul add def /ry y0 y1 y0 sub u mul add u 1 u sub mul 4 mul ht mul add def /ra tn 360 mul u mul def /hit true def } if } forall hit } bind def
+    t_ a ge t_ b lt and { /u t_ a sub b a sub div def /rx x0 x1 x0 sub u mul add def /ry y0 y1 y0 sub u mul add u 1 u sub mul 4 mul ht mul add def /ra tn 360 mul u mul def /hit true def exit } if } forall hit } bind def
 /tucked << /hat false /grin 1 /blink 1 /squash .84 /hip [0 0] /handL [-58 34 -100 1 /fist] /handR [58 34 100 -1 /fist] /footL [-24 -16 14 -1] /footR [24 -16 -14 1] >> l0 P def
 /cube { % at rx ry, turned ra; on the first drawing his arms and legs are still going in
   t_ a sub .084 lt { gsave rx ry 40 add translate tucked lucky.draw grestore } { cube1 } ifelse } bind def

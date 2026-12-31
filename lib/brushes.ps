@@ -14,6 +14,8 @@
 %            fills a closed path with pen strokes
 
 /rh.opt { 2 index 2 index known { pop get } { 3 1 roll pop pop } ifelse } bind def   % opts /key default -> value
+% a caller's own procedure must not see our names: our dictionary steps aside while it runs
+/rh.aside1 { currentdict end 3 1 roll exec exch begin } bind def            % a {a -> b} -> b
 
 % pitch rh.walk [ [x y tx ty dist total ...] ... ]     even steps along each piece of the path
 /rh.walk {
@@ -47,7 +49,7 @@
     /p-s exch def /n p-s length 6 idiv def
     % soften the corners the flattening left in the directions
     /p-w [ 0 1 n 1 sub { /i exch def /d p-s i 6 mul 4 add get def /tot p-s i 6 mul 5 add get def /t d tot div def
-      t pr
+      t /pr load rh.aside1
       ta 0 gt t ta lt and { t ta div dup 2 exch sub mul mul } if
       tb 0 gt 1 t sub tb lt and { 1 t sub tb div dup 2 exch sub mul mul } if
       d .045 mul 57.3 mul sd 77 mul add sin d .019 mul 57.3 mul sd 31 mul add sin add .5 mul hn mul 1 add mul

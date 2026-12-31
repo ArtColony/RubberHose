@@ -25,13 +25,13 @@
      /Encoding StandardEncoding
      /P src /P get /W src /W get /Fills src /Fills get
      src /Spine known { /Spine src /Spine get } if  src /Over known { /Over src /Over get } if
-     /BuildGlyph { 10 dict begin /nm exch def /ft exch def
-        nm ft /W get exec 0 setcharwidth
-        ft /Fills get { gsave aload pop /tn exch def /gr exch def translate newpath
-          nm ft /P get exec
-          tn null ne { /tn load rh.tone } if
-          gr 0 gt { gsave gr 2 mul setlinewidth 1 setlinejoin 1 setlinecap stroke grestore } if fill grestore } forall
-        ft /Over known { nm ft ft /Over get exec } if end } bind
+     /BuildGlyph { 10 dict begin /rh.nm_ exch def /rh.ft_ exch def
+        rh.nm_ rh.ft_ /W get exec 0 setcharwidth
+        rh.ft_ /Fills get { gsave aload pop /rh.tn_ exch def /rh.gr_ exch def translate newpath
+          rh.nm_ rh.ft_ /P get exec
+          rh.tn_ null ne { /rh.tn_ load rh.tone } if
+          rh.gr_ 0 gt { gsave rh.gr_ 2 mul setlinewidth 1 setlinejoin 1 setlinecap stroke grestore } if fill grestore } forall
+        rh.ft_ /Over known { rh.nm_ rh.ft_ dup /Over get exec } if end } bind
      /BuildChar { 1 index /Encoding get exch get 1 index /BuildGlyph get exec } bind >> def
   /RubberHose fd end definefont
 } bind def
@@ -54,21 +54,24 @@
 
 /rh.mappath { % proc: current path through x y -> x y
   6 dict begin /mp exch def
-  [ { mp /moveto cvx } { mp /lineto cvx } { mp 6 2 roll mp 6 2 roll mp 6 2 roll /curveto cvx } { /closepath cvx } pathforall ] cvx
+  /mp_ { /mp load currentdict end 4 1 roll exec 3 -1 roll begin } def        % the caller's procedure does not see ours
+  [ { mp_ /moveto cvx } { mp_ /lineto cvx } { mp_ 6 2 roll mp_ 6 2 roll mp_ 6 2 roll /curveto cvx } { /closepath cvx } pathforall ] cvx
   newpath end exec
 } bind def
-/rh.warp { 4 dict begin /w exch def /ft exch def /p0 ft /P get def
-  ft << /P [ /p0 load /exec cvx /w load /rh.mappath cvx ] cvx >> end rh.derive } bind def
+% with ft and mk {drawing -> drawing'} defined: the same change to the letter and to the line its bulbs sit on
+/rh.reshaped { << /P ft /P get mk  ft /Spine known { /Spine ft /Spine get mk } if >> } bind def
+/rh.warp { 4 dict begin /w exch def /ft exch def
+  /mk { [ exch /exec cvx /w load /rh.mappath cvx ] cvx } def ft rh.reshaped end rh.derive } bind def
 
 /rh.namehash { 40 string cvs 0 exch { exch 31 mul add 9973 mod } forall } bind def
-/rh.wobble { 8 dict begin /sd exch def /am exch def /ft exch def /p0 ft /P get def
-  ft << /P [ /dup cvx /p0 load /exec cvx /rh.namehash cvx sd /add cvx am /rh.shiver cvx ] cvx >> end rh.derive } bind def
+/rh.wobble { 8 dict begin /sd exch def /am exch def /ft exch def
+  /mk { [ exch /dup cvx exch /exec cvx /rh.namehash cvx sd /add cvx am /rh.shiver cvx ] cvx } def ft rh.reshaped end rh.derive } bind def
 /rh.shiver { 6 dict begin /am exch def /sd exch def
   { 2 dict begin /y exch def /x exch def
     x y 0.55 mul sd 37 mul add sin am mul add  x 0.31 mul y 0.23 mul add sd 11 mul add cos am 0.4 mul mul add
     y x 0.47 mul sd 53 mul add sin am mul add end } rh.mappath end } bind def
-/rh.lilt { 4 dict begin /am exch def /ft exch def /p0 ft /P get def /w0 ft /W get def
-  ft << /P [ /dup cvx /p0 load /exec cvx /dup cvx /w0 load /exec cvx /exch cvx am /rh.tip cvx ] cvx >> end rh.derive } bind def
+/rh.lilt { 4 dict begin /am exch def /ft exch def /w0 ft /W get def
+  /mk { [ exch /dup cvx exch /exec cvx /dup cvx /w0 load /exec cvx /exch cvx am /rh.tip cvx ] cvx } def ft rh.reshaped end rh.derive } bind def
 /rh.tip { 8 dict begin /am exch def rh.namehash /sd exch def /cx exch 2 div def
   /a sd 71 mul sin am mul 5 mul def /up sd 29 mul sin am mul 40 mul def
   { 2 dict begin 350 sub /y exch def cx sub /x exch def

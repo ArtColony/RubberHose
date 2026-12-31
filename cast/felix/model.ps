@@ -53,7 +53,7 @@
 
 /felix.hand { /h exch def
   % a pale edge only where the hand crosses his own black
-  gsave gsave rh.body newpath felix.body rh.path 0 138 translate tilt 10 mul rotate felix.skull rh.path grestore clip newpath
+  gsave matrix currentmatrix rh.body newpath felix.body rh.path 0 138 translate tilt 10 mul rotate felix.skull rh.path setmatrix clip newpath
     h rh.place h 4 get 1.8 rh.mitten grestore
   gsave h rh.place h 4 get 0 rh.mitten grestore } bind def
 

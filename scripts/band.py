@@ -150,7 +150,9 @@ def play(lines, seconds, clean):
                 if c.getnchannels() != 1 or c.getsampwidth() != 2: raise SystemExit(f"band: {w[2]} must be 16-bit mono")
                 y = np.frombuffer(c.readframes(c.getnframes()), "<i2") / 32768; n = int(len(y) * SR / c.getframerate())
             y = np.interp(np.arange(n) / n * len(y), np.arange(len(y)), y)
-            ev.append((float(w[1]), float(w[3]) * y / (np.sqrt((y[np.abs(y) > .02] ** 2).mean()) + 1e-9) * .2))
+            loud = y[np.abs(y) > .02]
+            if len(loud): ev.append((float(w[1]), float(w[3]) * y / np.sqrt((loud ** 2).mean()) * .2))
+            else: print(f"band: {w[2]} is silent", file=sys.stderr)
         else: raise SystemExit(f"band: cannot read {ln!r}")
     if not ev: raise SystemExit("band: an empty score")
     end = seconds or max(t + len(y) / SR for t, y in ev) + .3
@@ -165,7 +167,8 @@ def play(lines, seconds, clean):
         hiss = band(noise(len(x)), 300, 4500) * .0045
         ticks = np.zeros(len(x)); at = R.integers(0, len(x), int(end * 7)); ticks[at] = R.standard_normal(len(at)) * .35
         x = x + hiss + band(ticks, 500, 5000)
-    x = x * min(.12 / np.sqrt((x ** 2).mean()), .84 / np.abs(x).max()); f = min(int(.02 * SR), len(x)); x[-f:] *= np.linspace(1, 0, f)
+    if not np.isfinite(x).all(): raise SystemExit("band: the mix is not a number somewhere")
+    x = x * min(.12 / (np.sqrt((x ** 2).mean()) + 1e-9), .84 / (np.abs(x).max() + 1e-9)); f = min(int(.02 * SR), len(x)); x[-f:] *= np.linspace(1, 0, f)
     return x
 
 def main():

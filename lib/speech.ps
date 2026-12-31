@@ -19,7 +19,8 @@
   /sh { dup 0 lt { pop /rest } { cues exch get 1 get } ifelse rh.shapes exch get } def
   /a i sh def /v a def
   i 1 add cues length lt {
-    /nx i 1 add def /tn cues nx get 0 get def /ld cues nx get 1 get /MBP eq { .055 } { .085 } ifelse def
+    /nx i 1 add def /tn cues nx get 0 get def /ld cues nx get 1 get /MBP eq { .055 } { .085 } ifelse
+      i 0 ge { tn cues i get 0 get sub 1e-4 add 2 copy gt { exch } if pop } if def      % never before the last sound has had its moment
     t tn ld sub ge { /u t tn ld sub sub ld div def /u u dup mul 3 2 u mul sub mul def /b nx sh def
       /v [ 0 1 5 { /k exch def a k get b k get a k get sub u mul add } for ] def } if } if
   /jw v 0 get def
