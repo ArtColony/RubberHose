@@ -8,13 +8,15 @@ lettering and key-pose acting. It runs on [PSCat](https://github.com/PSCatLabs/p
 **Work in progress.** Three original characters: Inkwell, a bottle of drawing ink who paints; Lucky, a die
 who runs the game on the corner; and Professor Hoot, an owl who has read about it. Two classic ones, drawn
 new from public domain films: Felix the Cat (1928) and Bimbo (1930). Two shorts with their own music:
-*Wet Paint* (22 s) and *A Sure Thing* (54 s).
+*Wet Paint* (22 s) and *A Sure Thing* (54 s), and a fifty-second reel of walks, takes, fifteen moods
+and two characters talking.
 
 ![Inkwell paints a modest likeness](reviews/candidates/04/wet-paint.png)
 
 ```sh
 scripts/bootstrap.sh     # pinned pscat 0.8.0 and psanim 0.4.0, checksummed, into .tools/
 scripts/render.sh        # every piece into build/
+scripts/studio.sh        # talk to them: a window with a microphone and voices (Apple Silicon)
 ```
 
 Run from the project root; programs load `lib/` by relative path, and psanim reads from stdin.
@@ -24,9 +26,10 @@ Run from the project root; programs load `lib/` by relative path, and psanim rea
 | `lib/` | The library. [docs/design.md](docs/design.md) lists each file and why it is so |
 | `cast/inkwell`, `cast/lucky`, `cast/hoot`, `cast/letters` | Original characters, and an alphabet with arms and legs |
 | `cast/felix`, `cast/bimbo` | Classic characters; read [docs/rights.md](docs/rights.md) before using them |
-| `gallery/` | Model sheets, the two films, and pages for the brushes, print stocks and lettering |
+| `gallery/` | Model sheets, the films, and pages for the brushes, print stocks, lettering and motion |
 | `score/` | The music and effects for the films, played by `scripts/band.py` |
-| `skills/rubberhose-character` | How to build a new character, for an agent or a person |
+| [`skills/`](skills/README.md) | Six guides for an agent or a person: characters, acting, painting, lettering, packaging, review. [docs/tutorial.md](docs/tutorial.md) uses them all once |
+| `adapters/psavatar` | Lets psavatar's live performances drive our figures |
 
 Each file's header documents its words. [INIT.md](INIT.md) is the brief; [reviews/](reviews/) holds the
 rubric, candidates and findings.

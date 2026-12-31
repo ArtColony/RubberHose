@@ -40,8 +40,7 @@
   /bend << /handR [ 60 26 -120 -1 /fist ] /squash .72 /hip [ 0 58 ] /blink 1 >> have A def
   [ [0 0 Q /cut] [.4 .55 up /snap] [.9 1.1 try /over] [1.4 1.6 up /ease] [1.8 2.05 anti /ease] [2.15 2.25 got /over] [2.8 2.95 tug /over] [3.3 3.4 got /over] [3.7 3.85 tug /over] [4.4 4.5 bend /drop] [4.62 4.85 have /over] ] u rh.play end } bind def
 /fivepoint { % size: the star itself
-  8 dict begin /z exch def [ 0 1 9 { /i exch def /r i 2 mod 0 eq { z } { z .46 mul } ifelse def /c i 36 mul sin r mul i 36 mul cos r mul } for ] true rh.form 1 4.4 {
-    rh.ink rh.tone [ -5 4 1.8 -5 -3 1.8 ] rh.brush [ 5 4 1.8 5 -3 1.8 ] rh.brush } rh.celwith end } bind def
+  8 dict begin /z exch def [ 0 1 9 { /i exch def /r i 2 mod 0 eq { z } { z .46 mul } ifelse def /c i 36 mul sin r mul i 36 mul cos r mul } for ] true rh.form 1 4.4 rh.cel end } bind def
 % ---- moods
 /Moods [ /idle /greet /listen /think /speak /laugh /smile /surprise /confusion /frustration /sadness /agree /disagree /celebrate /farewell ] def
 /slot .96 def

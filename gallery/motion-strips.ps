@@ -18,7 +18,7 @@ B 8 rh.inflate 30 .05 rh.outline 52 -62 .05 rh.block .8 rh.lilt 96 scalefont set
 [ 40 1246 1 900 1245 2.6 1760 1246 1 ] .3 .8 rh.pencil
 0 1 11 { /i exch def /t i .0833 mul def walks 4 get t walk pop /p exch def i 142 mul 116 add 1250 translate gsave .72 dup scale p lucky.draw grestore i 142 mul 116 add neg -1250 translate } for
 900 .62 (The take: sees it, sinks, shoots up, shivers, settles) [ .7 1.4 1.62 1.79 1.87 2.3 3.8 ] { inkwell.rest exch take } { inkwell.draw } strip
-500 .5 (Reach: a hose has a length, and does not mind being asked for more) [ .3 1.1 1.7 2.05 2.25 2.95 3.4 3.85 4.5 4.85 ] { reach } { gsave t 4.4 lt { star } { handR aload pop pop pop pop 40 add } ifelse translate 26 fivepoint grestore inkwell.draw } strip
+500 .5 (Reach: a hose has a length, and does not mind being asked for more) [ .3 1.1 1.7 2.05 2.25 2.95 3.4 3.85 4.5 4.85 ] { reach } { gsave t 4.4 lt { star aload pop } { p /handR get aload pop pop pop pop 40 add } ifelse translate 26 fivepoint grestore inkwell.draw } strip
 100 .78 (Contact: one hand never moves) [ 0 .3 .6 .9 1.2 1.5 1.8 2.1 ] { leanpost } { bimbo.draw } strip
 0 1 7 { /i exch def rh.ink rh.tone gsave i 212.5 mul 60 add 106.25 add 100 translate .78 dup scale [ -94 0 6 -94 180 5 -94 290 4 ] rh.brush grestore } for
 showpage

@@ -15,6 +15,11 @@ score() { for s in wet-paint sure-thing motion-lab; do $B/pscat --headless score
 band()  { python3 tests/band.py; }
 # every character, packed on its own, draws from inside its own folder
 packages() { rm -rf build/packages; python3 scripts/package.py all build/packages >/dev/null && echo "packages: ok"; }
-pids=(); for t in words still frame filma filmb filmc score band packages; do $t & pids+=($!); done
+# every page of the gallery draws without an error
+page() { local out; out=$($B/pscat --headless gallery/$1.ps 2>&1) && ! grep Error <<<"$out"; }
+pages() { local p=() f; for f in $(grep -L '>> animation' gallery/*.ps | xargs grep -l setpagedevice | xargs -n1 basename | sed 's/\.ps$//'); do page $f & p+=($!); done
+  for f in "${p[@]}"; do wait $f || return 1; done; echo "pages: ok (${#p[@]})"; }
+guides() { python3 scripts/check_guides.py; }
+pids=(); for t in words still frame filma filmb filmc score band packages pages guides; do $t & pids+=($!); done
 bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] && echo "all: ok"; exit $bad

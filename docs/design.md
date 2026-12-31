@@ -12,7 +12,9 @@ and these files are PostScript that runs in either.
 | `lib/parts.ps` | poses, limbs, gloves, shoes, eyes, brows, mouths | ink |
 | `lib/rig.ps` | a body with hanging limbs, and hands that hold things | parts |
 | `lib/motion.ps` | acting from key poses, overlap, blinks, bounce | parts |
-| `lib/scene.ps` | wash backgrounds, pencil, glow | ink |
+| `lib/acting.ps` | fifteen moods, a director for cues that interrupt each other, swinging arms | motion |
+| `lib/speech.ps` | mouth shapes from timed cues | parts |
+| `lib/scene.ps` | wash backgrounds, pencil, glow | ink, parts |
 | `lib/brushes.ps` | ink, pencil, rough and hatching brushes in PaintKit's calling style | ink, scene |
 | `lib/fx.ps` | dust, cracks, sweat, bursts, speed lines, music notes | ink, scene |
 | `lib/letter.ps` | the Ballyhoo face and font functors | ink |
@@ -50,23 +52,34 @@ to colour underneath the drawing, so nothing is drawn twice and the clean versio
 **Film damage is optional and last.** `/filmprint false` gives the clean cels, which are what to
 judge a drawing by. Nothing shakes the picture.
 
+**Moods are functions of time over a rest pose.** `rh.mood` takes how long the mood has lasted. `rh.direct`
+folds a cue list from the start, each cue blending from wherever the one before had got to, so an
+interruption cannot jump and any frame can still be drawn alone. A mood places hands by the figure's own
+`/shoulder` and `/head`, which is why one set of moods fits a bottle, a die and an owl.
+
+**Live talk belongs to psavatar.** It already listens, speaks and times mouths. `adapters/psavatar` reads its
+fourteen face numbers and picks the matching mood for the whole body. psavatar is fetched at a pinned
+revision by `scripts/studio.sh`; none of its code is here.
+
 **A new character needs no change to the library.** Professor Hoot was built by an agent that had only
 the guide in `skills/rubberhose-character/`. What it could not find there is in `docs/authoring-gaps.md`.
 
 **The score is PostScript; the band is Python.** Notes and effects sit in `score/` on the same
 clock as the picture. psanim's built-in voices are effects, not instruments, so
-`scripts/band.py` synthesises the parts with numpy. No recording is used anywhere.
+`scripts/band.py` synthesises the parts with numpy. The only recordings are five spoken lines in
+`fixtures/speech/`, made with the Flite synthesiser.
 
 ## Engines
 
 pscat 0.8.0 and psanim 0.4.0, pinned by checksum in `scripts/bootstrap.sh`. Films need FFmpeg;
-sound needs Python 3 with numpy.
+sound needs Python 3 with numpy. Costs are in [performance.md](performance.md).
 
 ## Tests
 
 `tests/run.sh`, under fifteen seconds. Every public word leaves the stacks and the page as it found
 them. Every number in every character's rest pose draws at −1, 0 and 1. The same still and the same frame
-come out byte for byte the same twice. psanim's own check passes on each film. The band is in
+come out byte for byte the same twice. Every mood draws on every figure, and an interrupted hand does
+not jump. Every gallery page and every example in the guides runs. Every package draws from its own folder. psanim's own check passes on each film. The band is in
 tune and on time. `scripts/stills.sh` makes fixed pictures to compare before and after a change
 that should alter nothing.
 
