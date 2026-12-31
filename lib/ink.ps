@@ -13,6 +13,8 @@
 %   [x y w ...]   rh.brush    -        one open brush mark, half-width w at each knot, current colour
 %   [ marks ]     rh.marks    -        several of them
 %   parts tone weight rh.fuse -        a union of brush marks sharing one outline (fingers, limbs)
+%   parts tone weight rh.tuft -        the same with the outline thinning at sharp tips (feathers, fur)
+%   [x y w ...] plus rh.mark -         a brush mark added to the path, each half-width grown by plus
 %
 % tone is a grey 0..1 or [r g b]. Ink comes from rh.ink. Nothing here keeps state
 % between calls except the tunables rh.ink, rh.lamp, rh.fine, rh.hand and rh.boil.
@@ -188,6 +190,12 @@
 /rh.brush { gsave newpath 0 rh.mark fill grestore } bind def
 /rh.marks { gsave newpath { 0 rh.mark } forall fill grestore } bind def
 
+/rh.tuft {
+  gsave 6 dict begin /wt exch def /tn exch def /ps exch def
+  rh.ink rh.tone newpath ps { /q exch def
+    [ 0 1 q length 1 sub { /i exch def q i get i 3 mod 2 eq { dup wt div .25 add dup 1 gt { pop 1 } if wt mul add } if } for ] 0 rh.mark } forall fill
+  tn rh.tone newpath ps { 0 rh.mark } forall fill end grestore
+} bind def
 /rh.fuse {
   gsave 4 dict begin /wt exch def /tn exch def /ps exch def
   rh.ink rh.tone

@@ -1,0 +1,180 @@
+%!PS
+% Professor Hoot: a scholarly owl who has mislaid his spectacles, which are on his head.
+% His wings are his gown, his tufts are his eyebrows, and his head goes on turning after his
+% body has stopped. Slow, stooped, short in the leg. Needs lib/ink.ps, lib/parts.ps, lib/rig.ps.
+%
+% Channels over /hoot.rest, besides those of lib/rig.ps:
+%   /swivel deg     -270..270   the head turned on the neck, added to turn. Past 100 he shows his nape
+%   /crane u          -1..1     the neck: below 0 sunk in the shoulders, above 0 stretched, and wrung by swivel
+%   /tufts u          -1..1     drooping .. on end
+%   /specs u           0..1     pushed up and forgotten .. down on the bill
+%   /ruffle u          0..1     feathers on end
+% /hatup throws the spectacles in the air. /brow and /asym move the tufts' inner ends. /lid is
+% half shut at rest. Hands are /relax /open /splay /point /fist /hold, as gloves are.
+% {hoot.head} rh.perform draws the head alone. {handL 3 get hoot.book} is a thing to hold.
+/hoot.rest << rh.stand { } forall
+  /hip [0 74] /smile 0.3 /lid -0.42 /gy -.12 /iris .9
+  /handL [-68 94 164 1 /relax] /handR [34 108 62 -1 /relax] /armL -.5 /armR .8
+  /footL [-26 20 0 -1] /footR [26 20 0 1] /legL .15 /legR -.15
+  /underlid .97 /swivel 0 /crane 0 /tufts 0 /specs 0 /ruffle 0 >> def
+/hoot.grey 0.46 def
+
+% ---- feathers for fingers: wrist at 0 0, fingers up, thumb to +x
+/hoot.hands <<
+  /relax [ [8 4 5 21 16 7 22 32 2] [6 0 7 12 24 9 11 43 2] [0 0 8 1 30 10.4 2 53 2.2] [-6 0 7 -12 24 9.6 -8 46 2.2] ]
+  /open  [ [6 2 6 25 13 8.4 42 15 2] [4 2 7 15 29 10 26 56 2] [0 2 8 -3 33 11 -5 64 2] [-4 2 7 -22 26 10 -35 47 2] ]
+  /splay [ [6 2 6 28 8 8.4 49 4 2] [3 2 7 14 32 10 28 62 2] [-1 2 8 -12 33 10.4 -21 64 2] [-4 2 7 -28 19 10 -50 28 2] ]
+  /point [ [2 2 9 5 28 9 3 52 8.4 8 78 1.4] [4 2 9 6 14 11 4 22 8] ]
+  /fist  [ [2 2 9 3 14 12 2 24 9] ] /hold [ [2 2 9 4 14 12 3 24 9] ] >> def
+/hoot.folds <<                             % the vanes of a closed hand, folded across it, one over the next
+  /point [ [15 23 5 2 26 6.4 -19 20 1] [16 13 5 2 15 6.4 -17 9 1] ]
+  /fist  [ [14 31 4.6 1 34 6.4 -20 28 1] [16 22 5 2 24 6.6 -21 17 1] [15 12 5 3 13 6.2 -16 6 1] ]
+  /hold  [ [16 31 4.6 3 35 6.4 -19 31 1] [18 22 5 3 25 6.6 -21 20 1] [16 12 5 3 14 6.2 -17 9 1] ] >> def
+/hoot.quills { % feather quills - : a line down each long feather
+  rh.ink rh.tone { aload pop pop /qty exch def /qtx exch def pop /qmy exch def /qmx exch def pop pop pop
+    [ qmx qmy 0.5  qmx qtx add 2 div qmy qty add 2 div 1.1  qtx qmx .15 mul qtx .85 mul add exch pop qmy .2 mul qty .8 mul add .4 ] rh.brush } forall } bind def
+/hoot.hand { % /name
+  /hn exch def hoot.hands hn get dup 0.97 4 rh.tuft
+  hoot.folds hn known { pop hoot.folds hn get { 1 array astore .97 3.2 rh.tuft } forall } { hoot.quills } ifelse } bind def
+
+% ---- the wing: a hose with a gown sleeve of feathers hanging from it
+/hoot.wing { % hand bow side
+  16 dict begin /ws exch def /wb exch def /wh exch def
+  ws 45 mul 70 rh.onbody /wy exch def /wx exch def
+  /hx wh 0 get def /hy wh 1 get def
+  wx wy hx hy 96 wb rh.bend /my exch def /mx exch def
+  /q { /t exch def /u 1 t sub def % a point of the arm
+    wx u mul u mul mx 2 mul wx hx add 2 div sub 2 mul u mul t mul add hx t mul t mul add
+    wy u mul u mul my 2 mul wy hy add 2 div sub 2 mul u mul t mul add hy t mul t mul add } def
+  /dx hx wx sub def /dy hy wy sub def /dd dx dup mul dy dup mul add sqrt 1 add def
+  /fx dx dd div -.3 mul ws .3 mul add def /fy dy dd div -.3 mul .9 sub def
+  /fe [ [ wx wy 9 mx my 9 hx hy 8 ]
+    [[.1 40 -16] [.26 50 -10] [.42 57 -4] [.58 58 2] [.74 52 8] [.9 40 14]] { aload pop ws mul /fa exch def /fl exch def q /py exch def /px exch def
+      /gx1 fx fa cos mul fy fa sin mul sub def /gy1 fx fa sin mul fy fa cos mul add def
+      [ px py 11 px gx1 fl .55 mul mul add py gy1 fl .55 mul mul add 12.5 px gx1 fl mul add py gy1 fl mul add 2.5 ] } forall ] def
+  /web { newpath wx wy moveto [ .2 .35 .5 .65 .8 1 ] { q lineto } forall closepath } def   % no daylight inside a bent elbow
+  gsave matrix currentmatrix rh.body newpath hoot.gown rh.path clip setmatrix newpath 0.93 rh.tone fe 0 get 2.6 rh.mark fill web 5 setlinewidth 1 setlinejoin stroke grestore
+  rh.ink rh.tone fe rh.marks web fill
+  0.74 rh.tone [ 2 1 5 { fe exch get /k5 exch def   % the vanes of the long feathers
+    /ux { k5 0 get 1 index 1 exch sub mul exch k5 6 get mul add } def /uy { k5 1 get 1 index 1 exch sub mul exch k5 7 get mul add } def
+    [ .5 ux .5 uy .3 .68 ux .68 uy 1.2 .86 ux .86 uy .3 ] } for ] rh.marks
+  end } bind def
+
+% ---- body, in its own space
+/hoot.gown { % his back is round: it swells on the side he has turned from
+  /hr turn 0 lt { turn -9 mul } { 0 } ifelse def /hl turn 0 gt { turn 9 mul } { 0 } ifelse def
+  [ turn 6 mul 108 36 hr add 100 53 hr 1.3 mul add 68 58 hr .5 mul add 22 44 -8 0 -18 -44 -8 -58 hl .5 mul sub 22 -53 hl 1.3 mul sub 68 -36 hl sub 100 ] true rh.form } bind def
+/hoot.belly [ 0 92 26 82 37 46 38 14 24 -10 0 -16 -24 -10 -38 14 -37 46 -26 82 ] true rh.form def
+/hoot.body {
+  hoot.neck hoot.bristle hoot.gown rh.ink 5 rh.cel
+  gsave hoot.gown rh.path clip newpath turn 14 mul 0 translate hoot.belly 0.76 3 rh.cel
+    rh.ink rh.tone [ [-16 44] [0 40] [16 44] [-23 22] [-8 18] [8 18] [23 22] [-14 -1] [0 -4] [14 -1] ] { aload pop
+      gsave translate [ -5 4 .6 0 -3 2.4 5 4 .6 ] rh.brush grestore } forall
+  grestore
+  gsave turn 12 mul 92 translate [ [-6 0 7 -9 -20 8 -8 -34 4] [6 0 7 9 -20 8 8 -34 4] ] .97 3.4 rh.fuse grestore
+} bind def
+
+% ---- the head: features sit on a drum of radius 80 and slide round it
+/hoot.skull { [ 0 57 40 55 70 39 82 8 74 -29 44 -54 jx sub 0 -61 jx sub -44 -54 jx sub -74 -29 -82 8 -70 39 -40 55 ] true rh.form } bind def
+/hoot.on { exch aim add dup 90 gt { pop 90 } if dup -90 lt { pop -90 } if sin 80 mul exch } bind def   % angle y -> x y
+/hoot.tuft { % side near?
+  /nr exch def /ts exch def
+  /ra ts 50 mul aim add def /up brow asym ts mul add def
+  ra cos 0 ge nr eq { rh.ink rh.tone
+    /rx1 ra sin 66 mul def /ty 47 def
+    /ta 90 ra sin 46 tufts 24 mul sub mul sub def
+    /tl 58 tufts 8 mul add def
+    [ nr aim ts 26 mul add cos 0 gt and { ts 5 mul 37 up 9 mul add hoot.on 1.6 ts 26 mul 50 up 6 mul add hoot.on 6.5 } if
+      rx1 ty 11 rx1 ta cos tl .5 mul mul add ty ta sin tl .5 mul mul add 8.5 rx1 ta cos tl mul add ra sin 5 mul add ty ta sin tl mul add .8 ] rh.brush
+    [ rx1 ty 9 rx1 ta ra sin 24 mul sub cos 22 mul add ty ta ra sin 24 mul sub sin 22 mul add 7 rx1 ta ra sin 30 mul sub cos 42 mul add ty ta ra sin 30 mul sub sin 42 mul add .8 ] rh.brush
+  } if } bind def
+/hoot.gape { gsave aim sin 80 mul -33 translate 33 4.2 rh.mouth grestore } bind def   % the bill goes on top, the facial disc clips it
+/hoot.bill {
+  /sk aim sin def
+  [ sk -4 mul 17 sk 5 mul 10 add 10 sk 7 mul 13 add 0 sk 10 mul 6 add -7 /c sk 15 mul -15 sk 8 mul 6 sub -7 sk 5 mul 13 sub 0 sk 5 mul 10 sub 10 ] true rh.form .62 3.6 rh.cel
+  rh.ink rh.tone sk 6 mul 4 sub 6 1.3 2.4 rh.disc sk 6 mul 4 add 6 1.3 2.4 rh.disc
+} bind def
+/hoot.nape { % the back of the head: two false eyes, as pygmy owls have, and nobody is told
+  /bk aim 180 add def bk 180 gt { /bk bk 360 sub def } if
+  [ -1 1 ] { 21 mul bk add /eb exch def eb cos .1 gt {
+    gsave eb sin 80 mul 6 translate eb cos 1 scale .97 rh.tone 0 0 17 23 rh.disc rh.ink rh.tone 0 -2 11 16 rh.disc grestore } if } forall
+  rh.ink rh.tone [ [-46 24] [46 24] [-50 -8] [50 -8] [0 -26] [-26 -32] [26 -32] [0 38] ] { aload pop /yb exch def bk add /eb exch def eb abs 84 lt {
+    gsave eb sin 80 mul yb translate eb cos 1 scale [ -8 5 .5 0 -4 2.6 8 5 .5 ] rh.brush grestore } if } forall } bind def
+/hoot.crest { % feathers on end
+  ruffle .04 gt { [ 0 1 13 { /ic exch def /ac ic 6 le { ic 14 mul 30 sub } { ic 7 sub 14 mul 126 add } ifelse def   % none between the tufts: it made a crown
+      /lc ic 2 mod 0 eq { 46 } { 30 } ifelse ruffle mul def
+      [ ac cos 60 mul ac sin 40 mul 17 ac cos 76 mul ac sin 50 mul 13 ac cos 82 lc add mul ac sin 58 lc add mul .5 ] } for ]
+    dup rh.ink rh.tone rh.marks
+    hoot.grey rh.tone { /cq exch def [ cq 0 get cq 1 get 12 cq 3 get cq 4 get 8 cq 3 get .35 mul cq 6 get .65 mul add cq 4 get .35 mul cq 7 get .65 mul add .4 ] rh.brush } forall } if } bind def
+/hoot.lenses { % his spectacles: 0 pushed up and forgotten, 1 on the beak
+  /sr specs 6 mul 15 add def /sy 60 specs 66 mul sub hatup add def
+  gsave specs 1 sub 7 mul rotate
+  /sa specs 4 mul 13.5 add def
+  sa neg aim add cos .1 gt sa aim add cos .1 gt and {       % the bridge
+    rh.ink rh.tone [ sa neg aim add sin 80 mul sr .8 mul add sy 2 add 1.7 aim sin 80 mul sy 6 add 1.7 sa aim add sin 80 mul sr .8 mul sub sy 2 add 1.7 ] rh.brush } if
+  [ -1 1 ] { /es exch def /ea es specs 4 mul 13.5 add mul aim add def ea cos .1 gt {
+    /sx ea sin 80 mul def /sq sr ea cos mul def
+    rh.ink rh.tone [ sx es sq mul add sy 1.8 es 60 mul sy specs 8 mul sub 8 sub hoot.on 1.8 ] rh.brush
+    specs .6 lt { .9 rh.tone sx sy sq sr rh.disc 1 rh.tone [ sx sq .45 mul sub sy sr .1 mul sub 1.8 sx sq .1 mul add sy sr .55 mul add 1.8 ] rh.brush } if
+    rh.ink rh.tone sx sy sq 1.6 add sr 1.6 add rh.oval sx sy sq 1.8 sub sr 1.8 sub rh.addoval eofill } if } forall
+  grestore } bind def
+/hoot.neck { % up out of his collar, wrung like a dishcloth when he looks behind him
+  /nl crane 0 gt { crane 66 mul } { crane 40 mul } ifelse def
+  crane .06 gt {
+    [ [ 0 88 22 turn 8 mul 96 nl .5 mul add 15 turn 14 mul 104 nl add 22 ] ] hoot.grey 5 rh.fuse
+    rh.ink rh.tone 0 1 3 { /in exch def /ny 104 in nl .27 mul mul add def /tw swivel 12 div def
+      [ -19 ny tw sub .6 0 ny 3 sub 2.4 19 ny tw add .6 ] rh.brush } for } if } bind def
+/hoot.bristle { ruffle .04 gt { rh.ink rh.tone [ 0 1 13 { /ic exch def /ac ic 20 mul 40 sub def /lc ic 2 mod 0 eq { 30 } { 20 } ifelse ruffle mul def
+    [ ac cos 40 mul 40 ac sin 44 mul add 14 ac cos 54 mul 44 ac sin 54 mul add 11 ac cos 56 lc add mul 46 ac sin 58 lc add mul add .8 ] } for ] rh.marks } if } bind def
+/hoot.head {
+  /jx jaw 0 lt { 0 } { jaw 13 mul } ifelse def   % the chin gives when the bill drops
+  /aim turn 34 mul swivel add def { aim 180 gt { /aim aim 360 sub def } { aim -180 le { /aim aim 360 add def } { exit } ifelse } ifelse } loop
+  -1 false hoot.tuft 1 false hoot.tuft
+  hoot.crest hoot.skull hoot.grey 5 {
+    
+    aim abs 145 lt {
+      [ 0 34 hoot.on 20 45 hoot.on 46 40 hoot.on 64 10 hoot.on 54 -30 hoot.on 22 -52 jx sub hoot.on -22 -52 jx sub hoot.on -54 -30 hoot.on -64 10 hoot.on -46 40 hoot.on -20 45 hoot.on ] true rh.form .97 3.4 { aim abs 100 lt { hoot.gape } if } rh.celwith } if
+    aim abs 78 gt { hoot.nape } if
+  } rh.celwith
+  [ -1 1 ] { /es exch def /ea es 17 mul aim add def ea cos .12 gt {
+    gsave ea sin 80 mul 11 translate 24 ea cos .3 mul .7 add mul ea cos sqrt mul 32 es hoot.grey .2 add 4 rh.eye grestore } if } forall
+  specs .5 gt aim cos .05 gt and { hoot.lenses } if
+  aim cos -.15 gt { gsave aim sin 84 mul -24 jx .45 mul add translate hoot.bill grestore } if
+  -1 true hoot.tuft 1 true hoot.tuft
+  specs .5 le aim cos .05 gt and { hoot.lenses } if
+} bind def
+
+% ---- what he carries: WHO'S WHO, in a hand held upright. flip hoot.book -   (the hand's flip, so the title reads)
+/hoot.type [ [-23 9 1.5 -20 -5 1.5] [-20 -5 1.5 -17 5 1.4] [-17 5 1.4 -14 -5 1.5] [-14 -5 1.5 -11 9 1.5]  [-6 9 1.5 -6 -5 1.5] [1 9 1.5 1 -5 1.5] [-6 2 1.3 1 2 1.3]
+  [9 9 1.4 5.4 2 1.6 9 -5 1.4 12.6 2 1.6 9 9 1.4] ] def
+/hoot.ess [ 23 7 1.3 19 9 1.4 17 5 1.4 23 -1 1.4 20 -5 1.4 16 -3 1.2 ] def
+/hoot.book {
+  gsave 1 scale 0 58 translate -5 rotate
+  [ /c -36 38 /c 30 40 /c 38 34 /c 38 -34 /c 32 -40 /c -36 -38 ] .97 3.6 rh.cel
+  rh.ink rh.tone [ [32 36 .7 33 0 .9 33 -35 .7] [35.4 33 .6 36 0 .8 35.6 -33 .6] ] rh.marks
+  [ /c -38 37 /c 27 38 /c 28 -38 /c -38 -40 ] .3 4 rh.cel
+  .97 rh.tone gsave -4 21 translate hoot.type rh.marks hoot.ess rh.brush [15 13 1.6 14 9 .6] rh.brush grestore
+  gsave 2 -3 translate hoot.type rh.marks grestore
+  grestore } bind def
+
+/hoot.leg { % foot bow dx
+  8 dict begin /lx exch def /lb exch def /lf exch def
+  lf lb lx 64 5.5 5 rh.leg
+  /ax hip 0 get lx add def /ay hip 1 get def
+  [ [ ax ay 17 ax lf 0 get add 2 div ay .62 mul lf 1 get .38 mul add 16 ax .4 mul lf 0 get .6 mul add ay .42 mul lf 1 get .58 mul add 9 ] ] hoot.grey 4 rh.fuse
+  gsave lf rh.place
+    rh.ink rh.tone [ [36 -10 6.4 50 -9 5 60 -20 .5] [-20 -10 6 -31 -10 4.4 -38 -20 .5] ] rh.marks
+    [ [0 6 5.5 16 -2 7 37 -10 9.4] [0 6 5.5 -8 -4 6 -20 -11 8] ] .97 3.8 rh.fuse
+    [ [0 5 5.5 5 -3 7 9 -11 10.4] ] .97 3.8 rh.fuse
+    rh.ink rh.tone [ [8 -8 .5 10 -14 4 13 -23 .5] ] rh.marks
+  grestore end } bind def
+/hoot.armL { handL armL -1 hoot.wing handL /holdL load /overL load { hoot.hand } rh.grip } bind def
+/hoot.armR { handR armR 1 hoot.wing handR /holdR load /overR load { hoot.hand } rh.grip } bind def
+/hoot.draw { {
+  gsave rh.body turn -16 mul 0 translate rh.ink rh.tone [ [-10 10 14 -20 -20 12 -26 -44 3] [0 10 14 0 -24 13 0 -52 3] [10 10 14 20 -20 12 26 -44 3] ] rh.marks grestore
+  backL { hoot.armL } if backR { hoot.armR } if
+  footL legL -20 hoot.leg footR legR 20 hoot.leg
+  gsave rh.body hoot.body grestore
+  gsave turn 14 mul 137 nl add rh.onbody translate lean .5 mul tilt 14 mul add rotate hoot.head grestore
+  backL not { hoot.armL } if backR not { hoot.armR } if
+} rh.perform } bind def

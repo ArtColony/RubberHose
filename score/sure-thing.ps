@@ -1,0 +1,92 @@
+%!PS
+% The music and effects of A SURE THING: "Heads You Lose", an original tune for this film. CC0.
+% The picture's tt is 3.4 seconds later here; a beat is half a second. s, across the street, is tt - 31.
+(lib/score.ps) run
+/at { 3.4 add } def
+/rh.bar0 3.4 def
+% play a phrase from a second of the picture:  tt /voice gain [...] go
+/go { 4 -1 roll rh.beat div 4 1 roll rh.tune pop } def
+% the Professor's walk: a step every so often, low clarinet and a plucked bass
+/walk { % tt0 n step
+  8 dict begin /st exch def /n exch def /t0 exch def
+  0 1 n 1 sub { /i exch def /t t0 i st mul add def
+    t /clarinet .55 [ [ (F3) (A3) (C4) (A3) (Bb3) (D4) (C4) (E3) ] i 8 mod get st rh.beat div .55 mul ] go
+    t /pizz .7 [ i 2 mod 0 eq { (F2) } { (C3) } ifelse .5 ] go
+  } for end } def
+% he talks through a mute; so many syllables, going up or down at the end
+/talk { % tt0 [ notes ]
+  6 dict begin /ns exch def /t0 exch def
+  0 1 ns length 1 sub { /i exch def t0 i .155 mul add /muted .7 [ ns i get [ .28 .2 .3 .22 ] i 4 mod get ] go } for end } def
+
+% ---- the card
+/rh.bar0 0 def
+.1 /trumpet .7 [ (F5) .33 (D5) .33 (Bb4) .34 (C5) .67 (D5) .33 (Bb4) 1 (-) .5 (A4) .17 (Bb4) .33 (B4) .33 (C5) .67 (F4) .33 (Bb4) 1 ] go
+.1 /tuba .8 [ (Bb2) .7 (-) .3 (F2) .7 (-) .3 (Bb2) .7 (-) .3 (G2) .7 (-) .3 (C3) .7 (-) .3 (F2) .7 (-) .3 (Bb2) .5 ] go
+.1 /banjo .5 [ (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 B4) .5 (-) .5 (Eb4 G4 C5) .5 (-) .5 (Eb4 F4 A4) .5 (D4 F4 Bb4) .5 ] go
+[ .95 1.2 1.45 1.7 ] { /rattle .5 [ ] rh.hit } forall 1.9 /thud .7 [ ] rh.hit 1.9 /cymbal .3 [ .6 ] rh.hit
+/rh.bar0 3.4 def
+
+% ---- Lucky cries his wares
+0 /trumpet .7 [ (Bb4) .33 (D5) .67 (F5) .5 (D5) .5 (Bb4) .4 ] go
+0 /tuba .7 [ (Bb2) .7 (-) .3 (F2) .7 (-) .3 (Bb2) .7 ] go  0 /banjo .45 [ (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 ] go
+1.2 7 .42 walk
+3.0 at /pop .5 [ 600 ] rh.hit  3.4 /muted .6 [ (F4>Bb4) .6 (A4) .5 ] go
+4.3 at /thud .8 [ ] rh.hit [ 4.34 4.42 4.5 4.6 4.7 ] { at /rattle .35 [ ] rh.hit } forall 4.32 at /hoot .6 [ 420 .16 ] rh.hit
+5.3 [ (D5) (D5) (F5) (D5) (C5) (Bb4) ] talk
+6.35 [ (Bb4) (D5) (D5) (C5) (D5) (F5) (F5) (D5) (Bb4) (C5) (Eb5) (D5) (C5) ] talk
+5.3 /tuba .6 [ (Bb2) .6 (-) .4 (F2) .6 (-) .4 (Bb2) .6 (-) .4 (F2) .6 (-) .4 (C3) .6 (-) .4 (F2) .6 (-) .4 ] go
+5.3 /banjo .35 [ (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 (-) .5 (Eb4 G4 C5) .5 (-) .5 (Eb4 F4 A4) .5 ] go
+
+% ---- the Professor turns it over in his mind
+[ 9.45 9.65 9.85 10.0 10.15 10.3 10.45 10.62 10.82 ] { at /creak .4 [ .14 ] rh.hit } forall
+9.4 at /slide .28 [ 420 840 1.5 ] rh.hit
+8.75 /pizz .5 [ (A3) .5 (-) .5 (B3) .5 (-) .5 (C4) .5 ] go
+11.2 at /bell .7 [ 1320 ] rh.hit
+11.65 at /hoot .8 [ 310 .4 ] rh.hit
+
+% ---- easy money
+12.7 /pizz .6 [ (D3) .33 (F3) .33 (A3) .34 (D3) .33 (F3) .33 (G#3) .34 ] go
+/uphegoes { % tt0 tt1 : up he goes
+  4 dict begin /b exch def /a exch def a at /slide .55 [ 320 1500 b a sub .55 mul ] rh.hit
+  0 1 b a sub .06 div cvi { .06 mul a add at /snare .16 [ .03 ] rh.hit } for end } def
+/lands { dup at /rattle .7 [ ] rh.hit at /thud .6 [ ] rh.hit } def
+13.95 14.75 uphegoes 14.75 lands 15.3 lands 15.4 /brass .55 [ (Bb3 D4 F4 Bb4) .8 ] go 15.4 at /cymbal .4 [ .7 ] rh.hit
+15.5 at /bell .6 [ 1175 ] rh.hit
+15.95 /muted .7 [ (F4>D4) .5 (E4>C#4) .7 ] go
+16.5 at /xylo .4 [ 1568 ] rh.hit 16.56 at /xylo .4 [ 2093 ] rh.hit
+17.35 18.0 uphegoes 18.0 lands 18.1 at /bell .6 [ 1318 ] rh.hit  18.3 at /hoot .55 [ 310 .2 ] rh.hit  18.4 /muted .6 [ (F#4>D#4) .5 ] go
+18.95 19.55 uphegoes 19.55 lands 19.6 at /bell .6 [ 1480 ] rh.hit 19.72 at /hoot .55 [ 310 .2 ] rh.hit
+20.05 20.6 uphegoes 20.6 lands 20.65 at /bell .6 [ 1760 ] rh.hit 20.8 at /hoot .55 [ 310 .2 ] rh.hit
+
+% ---- he boils over
+21.4 /brass .6 [ (C3 Eb3 F#3) .8 (C#3 E3 G3) .8 (D3 F3 G#3) .8 (Eb3 F#3 A3) .7 ] go
+[ 21.55 21.95 22.35 ] { at /zip .5 [ .3 ] rh.hit } forall
+22.75 at /slide .5 [ 900 240 .33 ] rh.hit
+23.1 at /slide .7 [ 300 1900 .25 ] rh.hit 23.35 at /bell .9 [ 622 ] rh.hit 23.35 at /thud .5 [ ] rh.hit
+23.37 at /slide .6 [ 1700 500 .55 ] rh.hit 23.95 at /honk .8 [ ] rh.hit 23.95 at /rattle .8 [ ] rh.hit 24.3 at /thud .7 [ ] rh.hit 24.32 at /slide .6 [ 1500 200 .4 ] rh.hit
+24.75 at /thud 1 [ ] rh.hit 24.75 at /cymbal .8 [ 1.4 ] rh.hit 24.77 at /snare .8 [ .14 ] rh.hit
+% six!
+25.25 /trumpet .8 [ (F4) .2 (Bb4) .2 (D5) .2 (F5) 1.0 ] go 25.45 /brass .5 [ (Bb3 D4 F4) 1.2 ] go 25.3 at /bell .6 [ 1864 ] rh.hit
+25.75 [ (F5) (F5) (D5) (F5) (F5) (D5) ] talk
+26.8 /trumpet .7 [ (Bb4) .33 (D5) .67 (F5) .67 (G5) .33 (F5) .67 (D5) .33 (Bb4) 1 ] go
+26.8 /tuba .7 [ (Bb2) .7 (-) .3 (F2) .7 (-) .3 (Bb2) .7 (-) .3 (F2) .5 ] go 26.8 /banjo .45 [ (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 (-) .5 (D4 F4 Bb4) .5 ] go
+28.6 6 .46 walk
+
+% ---- it depends where you stand
+31.2 5 .41 walk
+33.4 at /slide .25 [ 500 900 .3 ] rh.hit
+33.85 at /bell .9 [ 1175 ] rh.hit
+34.75 at /hoot .8 [ 310 .4 ] rh.hit
+35.7 /brass .7 [ (F4) .5 (-) .1 (E4) .5 (-) .1 (Eb4) .5 (-) .1 (D4>C#4) 1.5 ] go
+35.7 /tuba .7 [ (Bb2) .5 (-) .1 (A2) .5 (-) .1 (G#2) .5 (-) .1 (G2) 1.3 ] go
+37.2 at /pop .7 [ 380 ] rh.hit [ 37.8 37.86 37.93 38.0 38.08 38.16 ] { at /xylo .3 [ 2637 ] rh.hit } forall
+37.95 7 .43 walk
+38.75 at /slide .5 [ 700 1500 .42 ] rh.hit 39.18 at /slide .5 [ 1500 700 .42 ] rh.hit 39.6 at /tok .7 [ ] rh.hit 39.6 at /bell .4 [ 2093 ] rh.hit
+40.55 /muted .7 [ (A4>C5) .4 (Bb4) .33 (D5) .5 ] go
+40.95 [ (Bb4) (D5) (C5) (F5) ] talk
+43.5 44.2 uphegoes 44.2 lands 44.7 lands 44.8 at /bell .8 [ 1175 ] rh.hit
+45.4 /tuba .8 [ (F2) .4 (-) .4 (Bb1) .8 ] go
+% the band goes home
+47.6 /trumpet .7 [ (F5) .33 (D5) .33 (Bb4) .34 (C5) .33 (A4) .34 (Bb4) 1.4 ] go
+47.6 /clarinet .5 [ (D5) .33 (Bb4) .33 (F4) .34 (Eb4) .33 (Eb4) .34 (D4) 1.4 ] go
+47.6 /tuba .8 [ (Bb2) .7 (-) .3 (F2) .5 (-) .17 (Bb2) 1.2 ] go 47.6 /banjo .5 [ (-) .5 (D4 F4 Bb4) .5 (Eb4 F4 A4) .5 (-) .17 (D4 F4 Bb4) 1 ] go 48.45 at /cymbal .4 [ 1.2 ] rh.hit

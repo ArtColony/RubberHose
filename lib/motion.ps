@@ -80,3 +80,20 @@
   ps /drag ps /drag known { ps /drag get } { 0 } ifelse t pd div 360 mul 70 sub sin dp mul 0.5 mul add put
   ps end
 } bind def
+
+% pose t period stride lift dir rh.strut pose     a walk on the spot, dir 1 to the right, -1 left
+%   Each foot is flat on the ground half the time, going back 2 x stride. Move the figure
+%   4 x stride / period a second and it will not slide.
+/rh.strut {
+  16 dict begin /dr exch def /lf exch def /st exch def /pd exch def /t exch def /ps exch 60 dict copy def
+  /fr t pd div dup floor sub def
+  [ [ /footL fr ] [ /footR fr .5 add dup floor sub ] ] { aload pop /f exch def /k exch def
+    /y0 ps k get 1 get def /hx ps /hip get 0 get def
+    ps k f .5 lt { [ hx st 1 f 4 mul sub mul dr mul add y0 0 dr ] }
+      { /u f .5 sub 2 mul def /e u dup mul 3 2 u mul sub mul def   % slow to leave, slow to land
+        [ hx st e 2 mul 1 sub mul dr mul add y0 u 180 mul sin lf mul add u 360 mul sin -26 mul u .5 lt { 1 } { .7 } ifelse mul dr mul dr ] } ifelse put } forall
+  /b fr 720 mul cos def   % down as each heel lands, up as the legs pass
+  ps /hip [ ps /hip get aload pop b lf .22 mul mul sub ] put
+  ps /squash ps /squash get 1 b .035 mul sub mul put
+  ps end
+} bind def

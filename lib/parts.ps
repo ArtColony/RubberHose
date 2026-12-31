@@ -9,7 +9,8 @@
 /rh.rest << /smile 0.35 /brow 0 /asym 0 /lid 0 /gx 0 /gy 0 /tilt 0 /turn 0
             /jaw 0 /roundness 0 /blink 0 /tongue 0.5
             /press 0 /bite 0 /lick 0     % lips shut tight, teeth on lip, tongue out: all 0..1
-            /pie true /iris 1 >> def     % a notch in the pupil or none; the pupil's size
+            /pie true /iris 1            % a notch in the pupil or none; the pupil's size
+            /underlid null >> def        % tone of the lower lid, when it is not the skin round the eye
 
 % <<changes>> base rh.pose pose    a new pose; the base is left alone
 /rh.pose { dup length 40 add dict copy exch { 2 index 3 1 roll put } forall } bind def
@@ -136,6 +137,7 @@
 } bind def
 
 % ---- eyes ------------------------------------------------------------------------
+% x y rx ry rh.oval -     an oval as the path;  rh.addoval adds one to it (a ring is two and eofill)
 /rh.oval { newpath rh.addoval } bind def
 /rh.addoval { matrix currentmatrix 5 1 roll 4 2 roll translate scale 1 0 moveto 0 0 1 0 360 arc closepath setmatrix } bind def
 /rh.disc { rh.oval fill } bind def   % x y rx ry, current colour
@@ -165,7 +167,7 @@
         rh.ink rh.tone [ rx -1.1 mul ly sl side mul sub wt 0.3 mul 0 ly ey 0.1 mul add wt 0.6 mul rx 1.1 mul ly sl side mul add wt 0.3 mul ] rh.brush } if
       % a real smile pushes the lower lid up
       smile 0.45 gt { /pu smile 0.45 sub ry mul 0.5 mul def
-        skin rh.tone 0 ey neg ry 0.5 mul sub pu add rx 1.35 mul ry 0.5 mul rh.disc
+        underlid null eq { skin } { underlid } ifelse rh.tone 0 ey neg ry 0.5 mul sub pu add rx 1.35 mul ry 0.5 mul rh.disc
         rh.ink rh.tone [ rx side mul 0.1 mul ey neg pu add 0.3 rx side mul 0.62 mul ey neg pu add ry 0.03 mul sub wt 0.4 mul rx side mul 1.05 mul ey neg pu add ry 0.16 mul sub 0.3 ] rh.brush } if
     grestore
     % a lid the colour of ink must leave no pale rim round the eye it covers

@@ -50,6 +50,9 @@ to colour underneath the drawing, so nothing is drawn twice and the clean versio
 **Film damage is optional and last.** `/filmprint false` gives the clean cels, which are what to
 judge a drawing by. Nothing shakes the picture.
 
+**A new character needs no change to the library.** Professor Hoot was built by an agent that had only
+the guide in `skills/rubberhose-character/`. What it could not find there is in `docs/authoring-gaps.md`.
+
 **The score is PostScript; the band is Python.** Notes and effects sit in `score/` on the same
 clock as the picture. psanim's built-in voices are effects, not instruments, so
 `scripts/band.py` synthesises the parts with numpy. No recording is used anywhere.
@@ -61,8 +64,8 @@ sound needs Python 3 with numpy.
 
 ## Tests
 
-`tests/run.sh`, about ten seconds. Every public word leaves the stacks and the page as it found
-them. Every face channel of every character draws at −1, 0 and 1. The same still and the same frame
+`tests/run.sh`, under fifteen seconds. Every public word leaves the stacks and the page as it found
+them. Every number in every character's rest pose draws at −1, 0 and 1. The same still and the same frame
 come out byte for byte the same twice. psanim's own check passes on each film. The band is in
 tune and on time. `scripts/stills.sh` makes fixed pictures to compare before and after a change
 that should alter nothing.

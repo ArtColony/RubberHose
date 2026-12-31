@@ -1,7 +1,7 @@
 %!PS
 % Every public word leaves the operand, dictionary and graphics stacks as documented.
 << /PageSize [400 400] >> setpagedevice
-(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/bijou.ps) run (cast/letters/model.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (cast/lucky/model.ps) run (gallery/garret.ps) run
+(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/bijou.ps) run (cast/letters/model.ps) run (lib/motion.ps) run (cast/inkwell/model.ps) run (cast/felix/model.ps) run (cast/bimbo/model.ps) run (cast/lucky/model.ps) run (cast/hoot/model.ps) run (gallery/garret.ps) run
 /fails 0 def
 /expect { % name results proc
   /pr exch def /rs exch def /nm exch def
@@ -18,6 +18,7 @@
 (brush) 0 { [0 0 3 40 40 6] rh.brush } expect
 (brush dot) 0 { [9 9 6] rh.brush } expect
 (fuse) 0 { [[0 0 3 40 40 6]] 1 3 rh.fuse } expect
+(tuft) 0 { [[0 0 3 40 40 .5] [9 9 6]] 1 3 rh.tuft } expect
 (hose) 0 { 0 0 50 50 90 1 5 5 rh.hose } expect
 (hose overstretched) 0 { 0 0 150 50 90 1 5 5 rh.hose } expect
 (hose of no length) 0 { 5 5 5 5 90 1 5 5 rh.hose } expect
@@ -46,21 +47,27 @@ rh.stocks { pop /st exch def (stock) 0 { st rh.stock .5 setgray S 1 4 rh.cel } e
 [ -1 0 1.4 9 ] { /t exch def (act) 1 { T t rh.act } expect (play) 1 { T t rh.play } expect } forall
 rh.eases { pop /e exch def (ease) 2 { 0 rh.eases e get exec 1 rh.eases e get exec } expect
   0 rh.eases e get exec abs .001 gt e /cut ne and 1 rh.eases e get exec 1 sub abs .001 gt or { (FAIL ease ends ) print e = /fails fails 1 add def } if } forall
-% every figure in the cast: add yours here
-/Cast [ [inkwell.rest {inkwell.draw}] [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] [lucky.rest {lucky.draw}] [letter.rest {letter.draw}] ] def
+% every figure in the cast: load yours above and add it here
+/Cast [ [inkwell.rest {inkwell.draw}] [felix.rest {felix.draw}] [bimbo.rest {bimbo.draw}] [lucky.rest {lucky.draw}] [hoot.rest {hoot.draw}] [letter.rest {letter.draw}] ] def
 Cast { aload pop /dr exch def /Q exch def
   /T [ [0 0 Q /cut] [1 2 << /hip [40 90] >> Q rh.pose /over .2] ] def
   (acts and draws) 0 { T 1.5 rh.play 1.5 .5 6 rh.bounce [1.5] 1.5 rh.blinks dr } expect } forall
+[ 0 .2 .7 5 ] { /t exch def (strut) 1 { R t .8 26 16 -1 rh.strut } expect } forall
 (a figure with no limbs) 1 { [ [0 0 << /hip [0 0] /squash 1 >> /cut] [1 2 << /hip [9 9] /squash 1 >> /over .2] ] 1.5 rh.play 1 .5 5 rh.bounce } expect
 [ [50 34 34] [-50 34 -34] [-50 9 -9] [3 9 3] ] { aload pop /w exch def rh.reach w ne { (FAIL reach) = /fails fails 1 add def } if } forall
 % extremes of every face channel, alone
 [ /smile /brow /asym /lid /gx /gy /tilt /turn /jaw /roundness /blink /stache ] { /ch exch def [ -1 0 1 ] { /v exch def
   ch 20 string cvs 0 { << ch v >> R rh.pose inkwell.draw } expect } forall } forall
 Cast { aload pop /dr exch def /Q exch def
-  [ /smile /brow /asym /lid /gx /gy /tilt /turn /jaw /roundness /blink /ears /lean /drag ] { /ch exch def [ -1 0 1 ] { /v exch def
-    ch 20 string cvs 0 { << ch v >> Q rh.pose dr } expect } forall } forall } forall
+  % every number and switch in its rest pose, its own channels included, at each end and then half way to another pose
+  Q { rh.isnum { [ -1 0 1 ] } { [ ] } ifelse /vs exch def /ch exch def vs { /v exch def
+    ch /squash eq v 0 le and not { ch 20 string cvs 0 { << ch v >> Q rh.pose dr } expect } if } forall } forall
+  Q { type /booleantype eq { /ch exch def [ true false ] { /v exch def ch 20 string cvs 0 { << ch v >> Q rh.pose dr } expect } forall } { pop } ifelse } forall
+  (blends) 0 { Q << Q { dup rh.isnum { pop 1 } if } forall >> .5 rh.mix dr } expect } forall
 [ 2 -2 ] { /v exch def (inkwell in profile) 0 { << /turn v >> R rh.pose inkwell.draw } expect } forall
 [ 0 45 90 135 180 270 ] { /v exch def (lucky rolls) 0 { << /tumble v /spin v /grin 1 >> lucky.rest rh.pose lucky.draw } expect } forall
+[ -360 -270 -181 -180 -91 -90 -45 45 90 91 180 270 360 ] { /v exch def (hoot looks round) 0 { << /swivel v /jaw .6 /specs 1 >> hoot.rest rh.pose hoot.draw } expect } forall
+hoot.hands { pop /h exch def (hoot hand) 0 { << /handL [-90 90 20 1 h] /holdL { 1 hoot.book } >> hoot.rest rh.pose hoot.draw } expect } forall
 letter.seats { pop /g exch def (a letter) 0 { << /glyph g >> letter.rest rh.pose letter.draw } expect } forall
 (moon) 0 { 0 garret.moon 1 garret.moon } expect
 (felix without his tail) 0 { << /tail null >> felix.rest rh.pose felix.draw } expect

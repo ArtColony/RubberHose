@@ -1,0 +1,223 @@
+%!PS
+% A SURE THING, the picture. 960 x 720, 24 frames a second, drawn on twos. 54 seconds.
+%   psanim render - -o sure-thing.mp4 < gallery/sure-thing-film.ps
+% Define /filmprint false first for the clean cels.
+/filmprint where { pop } { /filmprint true def } ifelse
+<< /Size [960 720] /Duration 54 /FPS 24 /Background [0.03 0.03 0.03] /Bleed [0 54] >> animation
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/film.ps) run
+(lib/letter.ps) run (lib/bijou.ps) run (lib/motion.ps) run
+(cast/inkwell/model.ps) run (cast/lucky/model.ps) run (cast/hoot/model.ps) run
+(gallery/garret.ps) run (gallery/corner.ps) run (gallery/cards.ps) run
+/P { rh.pose } bind def
+/B1 /Ballyhoo rh.font def
+/NUM /Bijou rh.bijou 16 rh.inflate 34 .05 rh.outline 50 -58 .05 rh.block def
+
+% ---- Lucky. /at is where he stands ------------------------------------------------------
+/l0 << /at [262 86] /cane 1 >> lucky.rest P def
+/bark1 << /turn .5 /gx .4 /jaw .7 /smile .9 /brow .5 /lean -9 /handL [-100 176 26 1 /open] /armL 1
+  /handR [98 100 -90 1 /hold] /holdR { lucky.cane } /armR .7 >> l0 P def
+/bark2 << /turn -.4 /gx -.4 /jaw .15 /lean 5 /handL [-122 132 62 1 /open] >> bark1 P def
+/bored << /turn .2 /gx -.2 /gy .1 /jaw 0 /smile -.1 /lid -.5 /brow .1 /asym .3 /lean 6 /hip [-4 100] /handL [-92 86 186 1 /relax] /armL -1 >> bark1 P def
+/spots << /turn 1 /gx 1 /gy .1 /lid .6 /brow .8 /jaw .1 /smile .3 /lean -4 /squash 1.06 /hip [0 108] /handL [-108 120 170 1 /open] >> bored P def
+/sly << /grin 1 /lid -.25 /brow .3 /asym .6 /lean -13 /squash 1 /hip [6 102] /handL [-66 92 -84 1 /fist] /armL -1 >> spots P def
+/pitch1 << /grin 0 /jaw .7 /smile .8 /lid .1 /brow .7 /asym 0 /lean -7 /handL [-26 112 -52 1 /point] /armL -1 >> sly P def
+/pitch2 << /jaw .2 /lean -14 /handL [-96 150 -50 1 /open] /armL 1 /brow .4 >> pitch1 P def
+/waits << /grin 0 /jaw 0 /smile .6 /lid -.1 /brow .3 /lean -6 /handL [-66 92 -84 1 /fist] /armL -1 >> pitch1 P def
+/rub << /cane 0 /turn .6 /gx .8 /grin 1 /lid -.35 /brow .2 /asym .5 /lean -10 /hip [4 98] /handR [66 84 74 -1 /fist] /handL [6 76 -74 1 /fist] /armR 1 /holdR null >> waits P def
+/anti << /turn .3 /gx 0 /grin 0 /press .8 /smile .2 /blink 1 /lean 0 /squash .7 /hip [0 72] /handL [-96 70 150 1 /fist] /handR [96 70 -150 -1 /fist] >> rub P def
+/ta << /turn .15 /gx .2 /blink 0 /press 0 /jaw .7 /smile 1 /lid .3 /brow .6 /lean 0 /squash 1.06 /hip [0 108] /handL [-116 168 40 1 /splay] /handR [116 168 -40 -1 /splay] /armL .9 /armR -.9 >> anti P def
+/nose << /gx 0 /gy -1 /jaw .1 /smile -.1 /lid .4 /brow .7 /squash 1 /hip [0 102] /handL [-104 118 150 1 /open] /handR [104 118 -150 -1 /open] /armL -.7 /armR .7 >> ta P def
+/again << /gx .9 /gy .2 /lid -.3 /brow -.4 /smile -.3 /jaw .2 /lean -8 /handL [-66 92 -84 1 /fist] /handR [104 160 -20 -1 /point] /armL -1 /armR -1 >> nose P def
+/boil1 << /turn .3 /gx .3 /gy 0 /lid -.6 /brow -1 /smile -.9 /press .6 /lean -3 /squash .92 /hip [0 92] /handL [-72 88 -80 1 /fist] /handR [72 88 80 -1 /fist] /armL -1 /armR 1 >> nose P def
+/boil2 << /squash 1.1 /hip [0 112] /brow -1 /jaw .4 /press 0 >> boil1 P def
+/wind << /turn -.6 /gx -.4 /lean 16 /squash .78 /hip [-10 76] /handL [-108 60 150 1 /fist] /handR [40 78 -90 -1 /fist] /jaw 0 /press .8 >> boil1 P def
+/six << /at [330 86] /spin 180 /turn 0 /grin 1 /press 0 /brow .8 /lid .1 /gx 0 /lean 5 /squash 1.05 /hip [0 108] /handL [-96 208 18 1 /open] /handR [96 208 -18 -1 /open] /armL .7 /armR -.7 >> boil1 P def
+/six2 << /lean -5 /hip [0 100] /squash .97 /handL [-112 186 32 1 /open] /handR [112 186 -32 -1 /open] >> six P def
+/hero [ [0 0 bark1 /cut] [.5 .65 bark2 /ease .2] [1.05 1.2 bark1 /snap .2] [1.6 1.75 bark2 /ease .2] [2.2 2.6 bored /ease] [3.0 3.15 spots /over .2] [3.9 4.1 sly /over .2]
+  [5.3 5.5 pitch1 /snap .2] [5.75 5.9 pitch2 /ease .2] [6.1 6.2 pitch1 /snap .2] [8.6 8.7 waits /snap]
+  [12.7 12.85 rub /over] [13.7 13.95 anti /ease] [15.3 15.4 ta /over] [15.95 16.1 nose /snap] [16.75 16.9 again /snap .2] [17.2 17.35 anti /ease]
+  [18.0 18.1 ta /over] [18.4 18.5 nose /snap] [18.8 18.95 anti /ease] [19.55 19.6 nose /over] [19.95 20.05 anti /ease] [20.6 20.65 nose /over]
+  [21.2 21.5 boil1 /ease] [21.9 22.0 boil2 /snap] [22.1 22.2 boil1 /drop] [22.3 22.4 boil2 /snap] [22.5 22.6 boil1 /drop] [22.75 23.1 wind /ease .3]
+  [23.3 23.35 six /cut] [26.6 26.75 six2 /ease] [27.0 27.15 six /snap] [27.4 27.55 six2 /ease] [27.8 27.95 six /snap] [28.2 28.35 six2 /ease] [28.6 28.75 six /snap] [29.0 29.15 six2 /ease] [29.4 29.55 six /snap] ] def
+
+% ---- the Professor ---------------------------------------------------------------------------
+/h0 << /at [668 86] /turn -.9 >> hoot.rest P def
+/reads << /at [1060 86] /specs 1 /gx -.3 /gy -.55 /lid -.45 /tilt -.2 /holdL { handL 3 get hoot.book } /handL [-66 100 6 1 /hold] /armL .6 /handR [20 96 80 -1 /relax] /lean 5 >> h0 P def
+/there << /at [650 86] >> reads P def
+/bump << /squash .84 /lean -8 /ruffle .5 /lid .8 /tufts 1 /at [672 86] /hatup 14 /handL [-84 128 20 1 /hold] >> there P def
+/looks << /ruffle 0 /squash 1 /lean 6 /lid -.3 /tufts 0 /hatup 0 /gx -.6 /gy .15 /tilt -.1 /handL [-62 66 170 1 /hold] /armL -.6 /at [668 86] >> bump P def
+/polite << /tilt .5 /brow .4 /lid -.1 /smile .1 >> looks P def
+/thinks << /turn -.4 /gy .8 /gx .2 /tilt .2 /lid 0 /brow .5 /asym -.5 /crane .1 /handR [26 122 40 -1 /point] /lean -4 >> polite P def
+/round1 << /swivel -360 /crane .5 >> thinks P def
+/round2 << /swivel 0 /crane 0 >> thinks P def
+/says << /turn -.8 /gx -.6 /gy .1 /lid -.35 /brow .3 /asym 0 /tilt 0 /crane .15 /lean 2 /handR [58 190 -4 -1 /point] /armR -1 /jaw .3 /roundness .5 /smile .1 >> thinks P def
+/back << /at [668 86] /jaw 0 /roundness 0 >> there P def
+/one << /handR [72 186 -4 -1 /point] /armR -1 >> back P def
+/duck << /squash .62 /hip [0 52] /crane -1 /tufts -1 /lean 3 >> back P def
+/what << /specs 1 /turn -1 /gx -.7 /gy .2 /lid -.1 /brow .5 /asym .6 /tilt .6 /lean 8 /handL [-62 66 170 1 /hold] /armL -.6 >> back P def
+/what2 << /tilt -.6 /asym -.6 /lean 3 >> what P def
+/go << /turn -1 /tilt 0 /lean 5 /asym 0 /brow 0 /lid -.4 >> what P def
+/gone << /at [250 104] >> go P def
+/prof [ [0 0 reads /cut] [1.2 4.3 there /line] [4.3 4.4 bump /snap] [4.75 5.2 looks /ease] [6.0 6.25 polite /ease]
+  [8.75 9.1 thinks /ease .2] [9.4 11.0 round1 /ease] [11.0 11.0 round2 /cut] [11.2 11.4 says /over .2]
+  [12.7 13.3 back /ease] [16.3 16.5 one /over .2] [17.6 17.9 back /ease] [18.1 18.3 one /over .2] [19.0 19.2 back /ease] [19.3 19.45 one /over .2]
+  [21.4 21.8 back /ease] [23.95 24.05 duck /snap] [24.4 24.7 back /ease] [25.7 26.1 what /ease] [27.0 27.4 what2 /ease] [27.75 28.0 go /ease] [28.0 31.0 gone /line] ] def
+
+% ---- the other side of the street ------------------------------------------------------------
+/f0 << /at [500 86] /turn 0 /spin 0 /grin 1 /gx 0 /lid .1 /brow .8 /lean -5 /squash 1.05 /hip [0 108] /handL [-96 208 18 1 /open] /handR [96 208 -18 -1 /open] /armL .7 /armR -.7 >> lucky.rest P def
+/f1 << /lean 5 /hip [0 100] /squash .97 /handL [-112 186 32 1 /open] /handR [112 186 -32 -1 /open] >> f0 P def
+/f2 << /turn -.5 /gx -.9 /lean 3 /lid .2 /handL [-104 150 40 1 /relax] >> f0 P def
+/f3 << /turn -.1 /gx 0 /gy -1 /grin 0 /jaw .25 /smile -.2 /lid .7 /brow 1 /lean 0 /squash 1.08 /handL [-108 124 150 1 /open] /handR [108 124 -150 -1 /open] /armL -.7 /armR .7 >> f2 P def
+/f4 << /turn .1 /gy -.7 /jaw 0 /smile -.9 /lid -.7 /brow .8 /squash .8 /hip [0 76] /lean 4 /tilt -.5 /handL [-84 56 184 1 /relax] /handR [84 56 -184 -1 /relax] >> f3 P def
+/f5 << /hat false /squash .86 /hip [0 82] /turn .5 /gx .8 /gy .3 /tilt 0 >> f4 P def
+/f6 << /turn .3 /gx .7 /gy .2 /lid .5 /brow .7 /smile -.1 /squash 1 /hip [0 102] /handR [96 150 -20 -1 /open] /armR -.9 >> f5 P def
+/f7 << /gx .8 /gy .1 /lid 0 /brow .4 /smile .2 /handR [82 128 6 -1 /hold] >> f6 P def
+/f8 << /turn 0 /gx 0 /gy 0 /grin 1 /lid -.2 /brow .7 /asym .7 /lean -8 /handR [98 168 -10 -1 /hold] >> f7 P def
+/f9 << /grin 0 /press .7 /smile .2 /blink 1 /squash .7 /hip [0 72] /lean 0 /handL [-96 70 150 1 /fist] /handR [96 70 -150 -1 /fist] >> f8 P def
+/f10 << /blink 0 /press 0 /gy -1 /squash 1 /hip [0 102] /smile -.05 /lid .3 /brow .5 /armL -.7 /armR .7 /handL [-96 90 170 1 /open] /handR [96 90 -170 -1 /open] >> f9 P def
+/f11 << /gy 0 /lid -.6 /smile -.3 /brow .1 /asym .4 /squash .95 /hip [0 96] /handL [-90 76 184 1 /relax] /handR [90 76 -184 -1 /relax] >> f10 P def
+/front [ [0 0 f0 /cut] [.3 .45 f1 /ease] [.7 .85 f0 /snap] [1.1 1.25 f1 /ease] [1.5 1.65 f0 /snap] [2.0 2.15 f2 /snap] [2.75 2.85 f3 /over .2]
+  [4.7 5.3 f4 /ease] [6.15 6.3 f5 /snap] [8.1 8.25 f6 /over .2] [8.6 8.7 f7 /snap] [9.5 9.7 f8 /over .2]
+  [12.3 12.5 f9 /ease] [13.7 13.8 f10 /over] [14.35 14.5 f11 /ease] ] def
+/k0 << /at [40 86] /turn .9 /specs 1 /gx .5 /lid -.4 /armL .5 /handL [-40 84 170 1 /relax] /handR [58 70 -170 -1 /relax] /lean -4 >> hoot.rest P def
+/k1 << /at [292 86] >> k0 P def
+/k2 << /lean -13 /crane .3 /gx .7 /lid -.1 /brow .3 /handR [112 132 -72 1 /point] /armR -.6 >> k1 P def
+/k3 << /lean 2 /crane .1 /turn .5 /gx 0 /lid -.4 /handR [58 178 -2 -1 /point] /armR -1 /jaw .3 /roundness .5 >> k2 P def
+/k4 << /jaw 0 /roundness 0 /turn .8 /gx .5 /gy .3 /crane .4 /lean -6 /handR [150 262 -40 1 /open] /armR -.7 >> k3 P def   % reaches for the hat
+/k5 << /crane 0 /lean 0 /handR [62 118 0 -1 /open] /holdR { gsave 0 64 translate 180 rotate 1.1 dup scale lucky.boater grestore } /armR .7 /gy -.4 >> k4 P def
+/k6 << /armR .7 /turn -.9 /gx -.4 /gy 0 /smile .4 /handL [-74 72 0 1 /open] /holdL { hoot.winnings } /holdR null /handR [30 96 80 -1 /relax] /lean 5 >> k5 P def
+/k7 << /at [-120 86] >> k6 P def
+/hoot.winnings { gsave 0 72 translate .9 dup scale gsave -14 0 translate 5 corner.coins grestore gsave 12 -2 translate 4 corner.coins grestore 0 -10 translate 180 rotate 1.05 dup scale lucky.boater grestore } bind def
+/visit [ [0 0 k0 /cut] [.2 2.2 k1 /line] [2.45 2.7 k2 /over .2] [3.35 3.6 k3 /ease] [5.4 5.8 k4 /ease .2] [6.1 6.4 k5 /ease .2] [6.75 6.95 k6 /ease] [6.95 10.4 k7 /line] ] def
+
+% ---- his rolling, which no pose can hold: [from to  x0 y0 x1 y1  height turns] --------------------
+/rolls [
+  [13.95 14.75 262 86 262 86 250 2] [14.75 15.3 262 86 262 86 96 1]
+  [17.35 18.0 262 86 262 86 190 2] [18.95 19.55 262 86 262 86 170 2] [20.05 20.6 262 86 262 86 150 2]
+] def
+/wild [ [23.1 23.35 262 90 92 300 40 1] [23.35 23.95 92 300 890 390 60 2] [23.95 24.3 890 390 500 520 20 1] [24.3 24.75 500 520 330 86 40 1.5] ] def
+/bestof [ [12.5 13.2 500 86 500 86 200 2] [13.2 13.7 500 86 500 86 80 1] ] def
+/rolling { % t list -> bool ; sets rx ry ra
+  /rl exch def /t_ exch def /hit false def rl { aload pop /tn exch def /ht exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def /b exch def /a exch def
+    t_ a ge t_ b lt and { /u t_ a sub b a sub div def /rx x0 x1 x0 sub u mul add def /ry y0 y1 y0 sub u mul add u 1 u sub mul 4 mul ht mul add def /ra tn 360 mul u mul def /hit true def } if } forall hit } bind def
+/cube { % at rx ry, turned ra
+  gsave rx ry 6 add translate << /limbs false /hat false /hip [0 0] /tumble ra /spin ra .5 mul /lean ra .12 mul sin 14 mul /blink 1 /grin 1 /squash u .5 sub abs 2 mul dup mul .16 mul 1.08 exch sub >> l0 P lucky.draw grestore } bind def
+/pop1 { % x y t0 string : a number, popping up
+  /ns exch def /t0 exch def /ny exch def /nx exch def
+  tt t0 ge tt t0 .75 add lt and { gsave nx ny translate tt t0 sub .16 div dup 1 gt { pop 1 } if rh.eases /over get exec dup .05 lt { pop .05 } if dup scale NUM 120 scalefont setfont 1 setgray ns 0 0 rh.cshow grestore } if } bind def
+/crackat { /t0 exch def /cy exch def /cx exch def tt t0 ge tt t0 .3 add le and { gsave cx cy translate tt t0 sub .3 div 86 rh.crack grestore } if } bind def
+/puffat { /sd_ exch def /sz_ exch def /t0 exch def /cy exch def /cx exch def tt t0 ge tt t0 .7 add le and { gsave cx cy translate tt t0 sub .7 div sz_ sd_ rh.puff grestore } if } bind def
+
+/still_ { 2 dict begin /rh.boil 0 def } bind def   % painted scenery does not breathe with the ink
+/stand { % pose: shadow, then him
+  /ps exch def gsave ps /at get aload pop translate 0 -4 64 ps /hip get 1 get 104 sub 0 max_ .2 mul sub rh.bar ps lucky.draw grestore } bind def
+/max_ { 2 copy lt { exch } if pop } bind def
+/hstand { /ps exch def gsave ps /at get aload pop translate 0 -4 58 rh.bar ps hoot.draw grestore } bind def
+
+% cx cy k lens -     a closer shot: k times the size, centred there
+/lens { /lk exch def 480 360 translate lk dup scale neg exch neg exch translate } bind def
+/shot1 { % the corner
+  gsave
+  tt 9.05 ge tt 11.15 lt and { 640 262 1.5 lens } if
+  tt 15.9 ge tt 16.7 lt and { 268 232 1.75 lens } if
+  /set { still_ corner.set end } cachedlayer
+  tt 23.1 ge tt 26 lt and { gsave 812 640 translate -303 -556 translate 1 garret.moon grestore } if
+  gsave 128 100 translate corner.lamp grestore
+  % his cane, propped on the lamp when his hands are busy
+  /him hero tt rh.play [ 1.4 4.6 9.3 10.4 12.2 16.4 ] tt rh.blinks def
+  /it prof tt rh.play [ 5.35 5.6 6.1 11.55 25.4 26.7 ] tt rh.blinks def
+  him /cane get .5 lt { gsave 176 92 translate -80 rotate -94 -27 translate lucky.cane grestore } if
+  tt 1.2 ge tt 4.3 lt and { /it it tt .84 26 16 -1 rh.strut def } if
+  tt 28.0 ge { /it it tt .92 32 16 -1 rh.strut def } if
+  tt 4.3 lt tt 8.7 ge tt 13 lt and or { /him him tt .5 6 rh.bounce def } if
+  tt 12.85 ge tt 13.7 lt and { /q dr 2 mod 0 eq { 6 } { -6 } ifelse def him /handL [ 6 q add 76 q .5 mul sub -74 1 /fist ] put him /handR [ 66 q sub 84 q .5 mul add 74 -1 /fist ] put } if
+  /passing tt 28 ge def
+  passing { gsave it hstand grestore } if
+  % the crate; the coins jump when he walks into it
+  gsave 486 92 translate /j tt 4.3 sub dup 0 ge exch .5 lt and { tt 4.3 sub 26 mul 57.3 mul sin 5 mul 1 tt 4.3 sub 2 mul sub mul } { 0 } ifelse def j .5 mul rotate corner.crate
+    /paid tt 16.5 lt { 0 } { tt 18.3 lt { 2 } { tt 19.45 lt { 4 } { tt 20.7 lt { 6 } { 8 } ifelse } ifelse } ifelse } ifelse def
+    paid 8 lt { gsave -26 106 j abs add translate 8 paid sub corner.coins grestore } if
+    paid 0 gt { gsave 26 106 j abs add translate paid corner.coins grestore } if
+    % a pair of coins slides across
+    [ 16.5 18.3 19.45 20.7 ] { /pt_ exch def tt pt_ .25 sub ge tt pt_ lt and { gsave tt pt_ .25 sub sub .25 div 52 mul 26 sub 106 translate 2 corner.coins grestore } if } forall
+  grestore
+  % Lucky, or the die he is when he rolls
+  tt rolls rolling { cube } {
+    tt wild rolling { gsave cube grestore } {
+      tt 23.1 ge tt 24.75 lt and not { him stand } if } ifelse } ifelse
+  passing not { it hstand } if
+  % his hat waits in the air
+  [ [13.95 15.3 150] [17.35 18.0 110] [18.95 19.55 90] [20.05 20.6 80] ] { aload pop /ht exch def /b exch def /a exch def
+    tt a ge tt b lt and { /u tt a sub b a sub div def gsave 262 304 u 1 u sub mul 4 mul ht 150 add mul add translate u 720 mul 180 mul 180 div 10 add u .9 gt { pop 9 } if rotate 1.12 dup scale lucky.boater grestore } if } forall
+  262 84 14.75 30 3 puffat 262 84 15.3 34 4 puffat 262 84 18.0 30 5 puffat 262 84 19.55 30 6 puffat 262 84 20.6 30 7 puffat
+  [ 15.5 18.1 19.6 20.65 ] { /q exch def 262 470 q (1) pop1 } forall
+  [ 15.4 18.05 19.55 20.6 ] { /q exch def tt q ge tt q .35 add lt and { gsave 264 256 translate tt q sub .35 div 104 156 12 rh.burst grestore } if } forall
+  % steam
+  tt 21.5 ge tt 23 lt and { [ 21.55 21.95 22.35 ] { /q exch def 196 286 q 22 2 puffat 330 290 q .1 add 22 4 puffat } forall } if
+  110 330 23.35 crackat 896 420 23.95 crackat 500 560 24.3 crackat
+  330 110 24.75 70 8 puffat 250 90 24.8 44 9 puffat 420 92 24.85 44 5 puffat
+  tt 24.7 ge tt 24.95 lt and { gsave 330 90 translate tt 24.7 sub .25 div 60 150 12 rh.burst grestore } if
+  330 480 25.3 (6) pop1 grestore
+} bind def
+
+/shot2 { % the other side
+  /s tt 31.0 sub def gsave
+  s 2.35 ge s 3.75 lt and { 420 240 1.6 lens } if
+  s 13.75 ge { 500 236 1.6 lens } if
+  /across { still_ corner.across end } cachedlayer
+  gsave 830 100 translate corner.lamp grestore
+  /him front s rh.play [ 3.6 4.4 7.0 9.1 14.8 ] s rh.blinks def
+  /it visit s rh.play [ 1.0 3.2 4.9 7.2 ] s rh.blinks def
+  s .2 ge s 2.2 lt and { /it it tt .82 26 16 1 rh.strut def } if
+  s 6.95 ge { /it it tt .86 26 16 -1 rh.strut def } if
+  s bestof rolling { cube gsave rx pop 500 304 s 12.5 sub 1.2 div dup 1 exch sub mul 440 mul add translate s 12.5 sub 600 mul rotate grestore } { him stand } ifelse
+  s 10.5 lt { it hstand } if
+  % one coin, for his trouble
+  s 7.75 ge s 8.6 lt and { /u s 7.75 sub .85 div def gsave 250 332 u mul add 240 u 1 u sub mul 520 mul add 30 u mul add translate u 900 mul rotate 0 0 13 13 u 720 mul cos abs .7 mul .3 add mul rh.oval gsave 1 setgray fill grestore rh.ink rh.tone 2.6 setlinewidth stroke grestore } if
+  s 8.6 ge s 12.4 lt and { gsave him /at get aload pop translate him /handR get dup 0 get exch 1 get translate him /handR get 2 get rotate 0 50 translate 0 0 12 13 rh.oval gsave 1 setgray fill grestore rh.ink rh.tone 2.6 setlinewidth stroke [ 0 -5 1 0 5 1 ] rh.brush grestore } if
+  s 2.85 ge s 3.2 lt and { gsave 500 256 translate s 2.85 sub .35 div 104 156 12 rh.burst grestore } if
+  s 13.75 ge s 14.1 lt and { gsave 500 256 translate s 13.75 sub .35 div 104 156 12 rh.burst grestore } if
+  500 84 s 13.2 sub tt exch sub 30 3 puffat 500 84 s 13.7 sub tt exch sub 34 4 puffat
+  500 470 tt s sub 13.85 add (1) pop1 grestore
+} bind def
+
+/speech { % lines n  /who
+  /who exch def /ground { still_ card.ground end } cachedlayer card.lines
+  gsave 480 520 translate .72 dup scale who /lucky eq { << /turn .3 /jaw now 8 mul floor cvi 2 mod .6 mul .1 add /smile .8 /brow .5 >> lucky.rest P { lucky.cube 0 64 translate 8 rotate lucky.boater } rh.perform }
+    { << /specs 1 /turn -.3 /jaw now 6 mul floor cvi 2 mod .3 mul .05 add /roundness .6 /smile .1 >> hoot.rest P { hoot.head } rh.perform } ifelse grestore } bind def
+
+/titlecard {
+  /tground { still_ card.ground end } cachedlayer /t2 now 12 rh.on def
+  /J1 /Bijou rh.bijou def
+  J1 6 rh.inflate 40 scalefont setfont .9 setgray (Lucky and Professor Hoot) 480 584 rh.cshow J1 26 scalefont setfont .8 setgray (in) 480 542 rh.cshow
+  B1 8 rh.inflate 30 .05 rh.outline 58 -70 .05 rh.block .9 rh.lilt 112 scalefont setfont 1 setgray
+  now .5 ge { (A SURE) 480 426 rh.cshow } if now .75 ge { (THING) 480 306 rh.cshow } if
+  B1 34 scalefont setfont .9 setgray (A RubberHose Picture) 480 96 rh.cshow
+  % he is thrown in along the bottom, and lands on his feet
+  /u t2 .9 sub 1.0 div def u 0 ge { u 1 lt
+    { gsave 1000 u 760 mul sub 150 u 540 mul sin abs 90 1 u sub mul mul add translate .62 dup scale << /limbs false /hat false /hip [0 0] /tumble 0 /spin 1 u sub 540 mul /lean 1 u sub 500 mul /grin 1 >> l0 P lucky.draw grestore }
+    { gsave 240 146 translate .62 dup scale << /turn .4 /gx .4 /grin 1 /brow .7 /lean -8 /handL [-100 176 26 1 /open] /armL 1 /handR [70 96 80 -1 /fist] >> l0 P t2 .5 6 rh.bounce [2.4] t2 rh.blinks lucky.draw grestore } ifelse } if
+  gsave 740 146 translate .62 dup scale << /turn -.6 /gx -.5 /specs 1 /holdL { handL 3 get hoot.book } /handL [-66 100 6 1 /hold] /armL .6 >> hoot.rest P [2.0] t2 rh.blinks hoot.draw grestore
+} bind def
+/endcard { /eground { still_ card.ground end } cachedlayer
+  B1 8 rh.inflate 30 .05 rh.outline 58 -70 .05 rh.block .9 rh.lilt 128 scalefont setfont 1 setgray (THE END) 480 340 rh.cshow
+  /Bijou rh.bijou 4 rh.inflate 28 scalefont setfont .85 setgray (Drawn in PostScript) 480 220 rh.cshow } bind def
+
+/scene {
+  /tt now 3.4 sub 12 rh.on def /dr now 12 mul floor cvi def /rh.boil dr 2 idiv 3 mod def
+  0 3.4 { titlecard now 3.0 ge { 0 0 960 720 480 360 3.0 3.4 /cubic-in tween 1 exch sub 640 mul rh.iris } if } during
+  3.4 9.6 { shot1 now .5 lt { 0 0 960 720 262 260 0 .5 /cubic-out tween 820 mul rh.iris } if } during
+  9.6 12.0 { (Call the side that faces you) (and the pot is yours, Professor!) 2 /lucky speech } during
+  12.0 14.9 { shot1 } during
+  14.9 16.1 { (One.) 1 /hoot speech } during
+  16.1 29.0 { shot1 } during
+  29.0 30.2 { (Six! Six!) (I win!) 2 /lucky speech } during
+  30.2 34.4 { shot1 } during
+  34.4 38.1 { shot2 } during
+  38.1 39.1 { (One.) 1 /hoot speech } during
+  39.1 44.3 { shot2 } during
+  44.3 45.5 { (Best of three?) 1 /lucky speech } during
+  45.5 51 { shot2 now 4.7 ge { 0 0 960 720 480 390 4.7 5.4 /cubic-inout tween 1 exch sub 640 mul rh.iris } if } during
+  51 54 { endcard now .3 lt { 0 0 960 720 480 360 0 .3 /cubic-out tween 640 mul rh.iris } if now 2.5 ge { 0 setgray 2.5 2.95 /linear tween setalpha 0 0 960 720 rectfill } if } during
+  filmprint { /fr now 12 mul floor def 0 0 960 720 .55 rh.vignette 0 0 960 720 .5 fr rh.grain 0 0 960 720 .6 fr rh.wear 0 0 960 720 rh.gate } if
+} def

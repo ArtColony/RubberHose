@@ -1,0 +1,39 @@
+%!PS
+% Professor Hoot's model sheet. 1700 x 1760. Render from the repository root.
+<< /PageSize [1700 1760] >> setpagedevice
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (cast/hoot/model.ps) run
+[ /c -10 -10 /c -10 1770 /c 1710 1770 /c 1710 -10 ] 0.88 33 rh.wash
+/B /Ballyhoo rh.font def
+/cap { gsave B 20 scalefont setfont 0.25 setgray rh.cshow grestore } def
+B 6 rh.inflate 24 0.06 rh.outline 40 -48 0.06 rh.block 1 rh.lilt 92 scalefont setfont 1 setgray (PROFESSOR HOOT) 850 1648 rh.cshow
+B 22 scalefont setfont .3 setgray (He knows everything except where he put it) 850 1600 rh.cshow
+/fig { 6 dict begin /nm exch def /p exch def /y exch def /x exch def
+  gsave x y translate 1.02 dup scale 0 -2 62 rh.bar p hoot.draw grestore nm x y 42 sub cap end } def
+/P { hoot.rest rh.pose } def
+% ---- turns, a thought, and a walk
+180 1196 << /turn -1 /gx -.4 /lean 5 /backR true /handR [16 112 -150 -1 /fist] /handL [-22 100 -40 1 /relax] /armL -1 /footL [-30 20 0 -1] /footR [16 23 0 -1] >> P (Three-quarter left) fig
+515 1196 << >> P (Front) fig
+850 1196 << /turn 1 /gx .4 /lean -6 /backL true /handL [-16 112 150 1 /fist] /handR [80 88 -164 -1 /relax] /armR .5 /footR [30 20 0 1] /footL [-16 23 0 1] >> P (Three-quarter right) fig
+1185 1196 << /turn .5 /gx .5 /gy .8 /brow .5 /asym -.6 /tilt .4 /lid 0 /smile -.1 /lean -4 /handR [48 120 34 -1 /point] /armR .8 /handL [-70 92 160 1 /relax] >> P (Now, let me think) fig
+1510 1196 << /turn -1 /swivel 72 /gx .3 /gy -.3 /specs 1 /lean 8 /smile .5 /holdR { handR 3 get hoot.book } /handR [92 112 -12 -1 /hold] /armR -.8
+  /handL [-86 96 130 1 /relax] /footL [-52 27 -14 -1] /footR [36 32 28 -1] >> P (Going one way, reading the other) fig
+% ---- attitudes
+180 746 << /turn .7 /gx .5 /gy -.8 /lean -12 /tilt -.3 /lid .2 /brow .6 /smile -.2 /handL [-52 236 -34 1 /point] /armL 1 /handR [96 88 -120 -1 /open] /armR .8 /footL [-40 24 0 1] /footR [22 20 0 1] >> P (Where are my spectacles?) fig
+515 746 << /turn .4 /gx .4 /jaw .5 /smile .5 /lid -.1 /brow .4 /holdL { handL 3 get hoot.book } /handL [-74 90 14 1 /hold] /armL 1 /handR [96 176 -10 -1 /point] /armR -1 /lean 4 >> P (It is a well-known fact) fig
+850 746 << /ruffle 1 /hatup 34 /lid 1 /brow 1 /jaw .8 /roundness .8 /tufts 1 /squash 1.08 /hip [4 100] /lean 7 /tilt -.3 /turn .25 /gx .3 /handL [-112 178 52 1 /splay] /handR [98 208 -20 -1 /splay] /armL 1 /armR -1
+  /footL [-46 52 34 -1] /footR [22 26 -8 1] >> P (WHO?!) fig
+1185 746 << /turn -.4 /blink 1 /smile .1 /jaw .15 /roundness .8 /tilt .9 /tufts -.8 /crane -.25 /lean 7 /holdL { handL 3 get hoot.book } /handL [-76 84 168 1 /hold] /armL -.6
+  /handR [30 100 60 -1 /relax] /footL [-4 20 0 -1] /footR [34 54 -8 1] >> P (Office hours) fig
+1510 746 << /turn .3 /swivel -190 /crane .8 /lean -4 /handR [92 110 -100 -1 /open] /handL [-72 92 160 1 /relax] /armR -.6 /footR [34 20 0 1] >> P (Eyes in the back of his head) fig
+% ---- heads: once round, then the mouths
+/heads { /yy exch def /k 0 def { aload pop /nm exch def /ps exch def /xx 130 k 206 mul add def
+  gsave xx yy translate .94 dup scale ps P { hoot.head } rh.perform grestore nm xx yy 92 sub cap /k k 1 add def } forall } def
+[ [ << /swivel -180 >> (Behind) ] [ << /swivel -135 >> (Going) ] [ << /swivel -90 >> (Quarter left) ] [ << /swivel -45 >> (Coming) ]
+  [ << /swivel 45 >> (Going again) ] [ << /swivel 90 >> (Quarter right) ] [ << /swivel 135 >> (Nearly there) ] [ << /swivel 180 >> (Behind, again) ] ] 548 heads
+[ [ << /jaw 0 /smile .1 >> (Rest) ] [ << /jaw 0 /smile -.05 /press 1 >> (M B P) ] [ << /jaw .85 /smile .3 >> (AH) ] [ << /jaw .34 /smile 1 >> (EE) ]
+  [ << /jaw .6 /roundness .9 /smile 0 >> (OH) ] [ << /jaw .28 /roundness 1 /smile 0 >> (OO) ] [ << /jaw 0 /smile .1 /bite 1 >> (F V) ] [ << /smile 1 /blink 1 >> (Pleased) ] ] 324 heads
+% ---- feathers for hands
+/k 0 def
+[ /relax /open /splay /point /fist /hold ] { /g exch def /xx 275 k 230 mul add def
+  gsave xx 88 translate 1.2 dup scale g hoot.hand grestore g 20 string cvs xx 48 cap /k k 1 add def } forall
+showpage
