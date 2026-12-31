@@ -10,8 +10,11 @@ film()  { $B/psanim check - < gallery/$1-film.ps > build/check-$1.txt && ! grep 
 filma() { film wet-paint; }
 filmb() { film sure-thing; }
 filmc() { film motion-lab; }
+filmd() { film type-reel; }
 # a score that stops at an error still prints what came before it, so ask pscat
-score() { for s in wet-paint sure-thing motion-lab den; do $B/pscat --headless score/$s.ps > build/$s.notes || return 1; ! grep -q 'Error' build/$s.notes || return 1; done; echo "scores: ok"; }
+score() { local p=() s; for s in wet-paint sure-thing motion-lab type-reel den; do   # written without an error, and the band can play it
+    { $B/pscat --headless score/$s.ps > build/$s.notes && ! grep Error build/$s.notes && python3 scripts/band.py - build/test-$s.wav < build/$s.notes >/dev/null; } & p+=($!); done
+  for s in "${p[@]}"; do wait $s || return 1; done; echo "scores: ok (${#p[@]})"; }
 band()  { python3 tests/band.py; }
 # every character, packed on its own, draws from inside its own folder
 packages() { rm -rf build/packages; python3 scripts/package.py all build/packages >/dev/null && echo "packages: ok"; }
@@ -23,6 +26,6 @@ pages() { local p=() f; for f in $(grep -L '>> animation' gallery/*.ps | xargs g
 den() { [ -d build/gamingden ] || { echo "den: SKIPPED (run: python3 scripts/den.py setup)"; return; }
   python3 scripts/den.py check >/dev/null && (cd build/gamingden && sed 's/(orbit)/(orbit) (lucky) (hoot)/' tests/personas/check.ps | "$OLDPWD/$B/pscat" --read-root . --headless - | grep "personas: 8 passed, 0 failed" >/dev/null) && echo "den: ok"; }
 guides() { python3 scripts/check_guides.py; }
-pids=(); for t in words still frame filma filmb filmc score band packages pages guides den; do $t & pids+=($!); done
+pids=(); for t in words still frame filma filmb filmc filmd score band packages pages guides den; do $t & pids+=($!); done
 bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] && echo "all: ok"; exit $bad

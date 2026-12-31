@@ -1,0 +1,74 @@
+%!PS
+% THE TYPE REEL: thirty seconds of two faces, their functors and some letters with opinions. 960 x 720.
+%   psanim render - -o type-reel.mp4 --audio type-reel.wav < gallery/type-reel-film.ps
+<< /Size [960 720] /Duration 30 /FPS 24 /Background [.2 .2 .2] /Bleed [0 30] >> animation
+(lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/brushes.ps) run (lib/fx.ps) run (lib/film.ps) run (lib/letter.ps) run (lib/bijou.ps) run
+(lib/motion.ps) run (lib/acting.ps) run (cast/letters/model.ps) run (gallery/picturehouse.ps) run (gallery/cards.ps) run
+/B /Ballyhoo rh.font def /J /Bijou rh.bijou def
+/still_ { 2 dict begin /rh.boil 0 def } bind def
+/dark { /darkstill { still_ [ /c -20 -20 /c -20 740 /c 980 740 /c 980 -20 ] .27 40 rh.wash end } cachedlayer } bind def
+/pale { /palestill { still_ [ /c -20 -20 /c -20 740 /c 980 740 /c 980 -20 ] .86 41 rh.wash [ 20 132 1 480 130 2.6 940 133 1 ] .3 .8 rh.pencil end } cachedlayer } bind def
+/clamp01 { dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if } bind def
+
+% ---- 1. letters fall, one to a beat, and land
+/T1 B 8 rh.inflate 30 .05 rh.outline 58 -70 .05 rh.block .9 rh.lilt def
+/dropped { % (word) y size start step
+  8 dict begin /st exch def /t0 exch def /sz exch def /y0 exch def /wd exch def
+  T1 sz scalefont setfont /x0 480 wd stringwidth pop 2 div sub def
+  0 1 wd length 1 sub { /i exch def /ch wd i 1 getinterval def /u t2 t0 sub i st mul sub def
+    /x x0 wd 0 i getinterval stringwidth pop add def /w ch stringwidth pop def
+    u 0 ge { /h u .28 lt { 1 u .28 div dup mul sub 560 mul } { 0 } ifelse def
+      /q u .28 lt { 1.12 } { 1 u .28 sub -7 mul 2.718 exch exp u .28 sub 1500 mul cos mul .34 mul sub } ifelse def
+      gsave x w 2 div add y0 h add translate 1 q div q scale 1 setgray w -2 div 0 moveto ch show grestore
+      u .28 ge u .7 lt and { gsave x w 2 div add y0 8 sub translate u .28 sub .42 div 26 i 3 add rh.puff grestore } if } if } for end } bind def
+/falling { dark (LETTERS) 400 150 .15 .22 dropped (THAT MOVE) 240 110 1.95 .1 dropped } bind def
+
+% ---- 2. one word, dressed a layer at a time
+/label { J 6 rh.inflate 58 scalefont setfont .95 setgray 480 118 rh.cshow } bind def
+/u_ { t2 exch sub .45 div clamp01 rh.eases /over get exec } bind def    % start -> 0..1
+/dressing { dark
+  /f B def  /n .8 u_ 16 mul def /o 1.8 u_ 30 mul def /d 2.8 u_ def
+  n .5 gt { /f f n rh.inflate def } if
+  o .5 gt { /f f o .04 rh.outline def } if
+  d .02 gt { /f f 74 d mul -84 d mul .04 rh.block def } if
+  t2 3.8 gt { /f f 3.8 u_ 1.6 mul rh.lilt def } if
+  t2 4.8 gt { /f f 16 dr 2 idiv 3 mod 5 add rh.wobble def } if
+  f 210 scalefont setfont 1 setgray (HOT INK) 480 330 rh.cshow
+  t2 4.8 gt { (wobble) } { t2 3.8 gt { (lilt) } { t2 2.8 gt { (block) } { t2 1.8 gt { (outline) } { t2 .8 gt { (inflate) } { (as drawn) } ifelse } ifelse } ifelse } ifelse } ifelse label } bind def
+
+% ---- 3. any bend you can write
+/bending { pale
+  /ph t2 200 mul def
+  /g J 16 rh.inflate 22 .05 rh.outline def
+  1 setgray g { 1 index .5 mul ph add sin 60 mul add } rh.warp 150 scalefont setfont (SEASICK) 480 526 rh.cshow
+  /k t2 220 mul sin def
+  g { exch 1 index 700 div dup mul 300 k mul mul add exch } rh.warp 150 scalefont setfont (TIPSY) 480 352 rh.cshow
+  /s1 t2 260 mul sin .3 mul 1 add def
+  g { s1 mul } rh.warp 136 scalefont setfont (BREATHE) 480 168 rh.cshow
+  B 27 scalefont setfont .25 setgray (each line is one procedure: x y in, x y out) 480 72 rh.cshow } bind def
+
+% ---- 4. the picture house, with the lights going round
+/bill { t2 1.6 lt { (LETTERS) (that move) } { t2 3.2 lt { (WET PAINT) (this week) } { (A SURE THING) (next week) } ifelse } ifelse } bind def
+/lights {
+  /housestill { still_ gsave 0 150 translate 960 1440 div dup scale .16 setgray -10 -240 1460 900 rectfill house.wall
+    [ /c -20 -240 /c -20 -8 /c 1460 -8 /c 1460 -240 ] .5 98 rh.wash grestore end } cachedlayer
+  gsave 0 150 translate 960 1440 div dup scale bill dr house.sign grestore
+  gsave 1 setgray .1 setalpha 480 118 420 26 rh.disc 480 118 300 17 rh.disc grestore } bind def
+
+% ---- 5. letters on their feet
+/chorus { pale
+  0 1 6 { /i exch def (SO LONG) i get dup 32 eq { pop } { /c_ exch def
+    /u t2 i .1 mul sub def u 0 gt {
+    gsave i 130 mul 90 add i 1 gt { 34 sub } if u .5 lt { 1 u .5 div sub dup mul 500 mul add } if 132 translate .72 dup scale 0 -4 54 rh.bar
+      << /glyph 1 string dup 0 c_ put cvn /gx i 3 sub -.2 mul >> letter.rest rh.pose
+      [ [0 /idle] [.6 i .08 mul add /celebrate .25] [3.4 i .12 mul add /farewell .3] ] u rh.direct [ 1.2 i .37 mul add 4.6 ] u rh.blinks letter.draw grestore } if } ifelse } for
+  B 26 scalefont setfont .25 setgray (Two faces, cut for RubberHose. Help yourself.) 480 630 rh.cshow } bind def
+
+/scene {
+  /dr now 12 mul floor cvi def /rh.boil dr 2 idiv 3 mod def /t2 now 12 rh.on def
+  0 4.8 { /t2 now 12 rh.on def falling } during
+  4.8 11.2 { /t2 now 12 rh.on def dressing } during
+  11.2 17.2 { /t2 now 12 rh.on def bending } during
+  17.2 22.4 { /t2 now 12 rh.on def lights } during
+  22.4 30 { /t2 now 12 rh.on def chorus now 6.7 ge { 0 0 960 720 480 270 6.7 7.4 /cubic-in tween 1 exch sub 740 mul rh.iris } if } during
+} def
