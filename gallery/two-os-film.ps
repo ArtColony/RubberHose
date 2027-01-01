@@ -1,0 +1,63 @@
+%!PS
+% TWO O'S, the picture: black card, coloured tissue and an owl. 960 x 720, 24 frames a second, moved on twos
+% as card is, and still whenever nobody is doing anything.
+%   psanim render - -o two-os.mp4 --audio build/two-os.wav < gallery/two-os-film.ps
+<< /Size [960 720] /Duration 20 /FPS 24 /Background [0.03 0.03 0.03] /Bleed [0 20] >> animation
+/twoos true def (gallery/two-os.ps) run (lib/rig.ps) run (lib/motion.ps) run (lib/film.ps) run
+/threestrip rh.process
+/P { rh.pose } bind def
+% ---- the clock: two good notes and an accident
+/N1 4.6 def /A1 6.3 def  /N2 7.7 def /A2 9.3 def  /HC 12.1 def /A3 13.7 def
+% ---- his poses
+/wait_ << /eye 1 /head -4 >> hootcard.rest P def
+/look_ << /eye 1 /head 10 /neck .5 /lean 3 >> wait_ P def
+/peer_ << /eye 1 /head -14 /neck .7 /lean 6 /wing -62 >> wait_ P def
+/breath_ << /eye 0 /head 22 /neck .2 /swell 1 /lean -7 /wing -50 /tip 10 /back -56 /backtip 8 >> wait_ P def
+/hoot_ << /eye 0 /head 12 /neck .8 /swell .5 /gape 1 /lean 2 /wing -12 /tip 24 /back 6 /backtip 26 >> wait_ P def
+/held_ << /gape .8 /neck .6 /swell .1 /wing -4 /tip 30 /back 14 /backtip 30 >> hoot_ P def
+/watch_ << /eye 1 /head 0 /neck .2 /gape 0 /wing -58 /tip -4 /back -66 /backtip 0 >> wait_ P def
+/pleased_ << /eye 0 /head 16 /swell .8 /lean -5 /wing -66 /tip -16 /back -70 >> wait_ P def
+/bow_ << /eye 0 /head -34 /neck .3 /lean 15 /wing -38 /tip -50 /back 4 /backtip 20 >> wait_ P def
+/uhoh_ << /eye 1 /head 6 /neck .1 /swell .9 /lean -3 /wing -60 >> wait_ P def
+/hic_ << /eye 1 /head 24 /neck 1 /swell 0 /gape .9 /hop 15 /lean -2 /wing 4 /tip 30 /back 12 /backtip 30 >> wait_ P def
+/caught_ << /eye 1 /head -8 /neck 0 /gape 0 /hop 0 /lean -4 /wing 42 /tip 62 /back -60 >> wait_ P def    % a wing clapped over his bill, too late
+/slink_ << /eye 1 /head -20 /neck 0 /swell 0 /lean 2 /wing -70 /tip -12 /back -78 >> wait_ P def
+/Acts [ [0 0 wait_ /cut] [1.5 1.9 look_ /ease] [2.5 2.9 peer_ /ease] [3.5 4.2 breath_ /ease]
+  [N1 N1 .2 add hoot_ /snap] [5.0 5.9 held_ /ease] [6.0 6.4 watch_ /ease] [6.9 7.5 breath_ /ease]
+  [N2 N2 .2 add hoot_ /snap] [8.1 8.9 held_ /ease] [9.0 9.4 watch_ /ease] [9.8 10.2 pleased_ /ease] [10.5 10.9 bow_ /ease] [11.3 11.7 pleased_ /ease]
+  [11.8 12.0 uhoh_ /snap] [HC HC .09 add hic_ /snap] [12.35 12.6 caught_ /drop] [14.2 14.9 watch_ /ease] [15.9 16.5 slink_ /ease] ] def
+% ---- the letters. Each takes to the air at the bill and comes down on the sign from above
+/his.x 248 def /his.y 170 def /his.s .9 def
+/cubic_ { % u a b c d -> point of a cubic
+  6 dict begin /d exch def /c exch def /b exch def /a exch def /u exch def /v 1 u sub def
+  a v mul v mul v mul b 3 mul v mul v mul u mul add c 3 mul v mul u mul u mul add d u mul u mul u mul add end } bind def
+/smooth_ { dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if dup dup mul exch 2 mul 3 exch sub mul } bind def
+/between_ { 3 dict begin /b exch def /a exch def a sub b a sub div smooth_ end } bind def        % t a b -> 0..1
+/flight { % leaves lands slot turns squeeze flight -     an O, from the bill to its place
+  12 dict begin /sq_ exch def /tn exch def /sx exch def /tb exch def /ta exch def
+  tq ta gt { /u tq ta sub tb ta sub div dup 1 gt { pop 1 } if def /e u dup 2 exch sub mul .35 mul u smooth_ .65 mul add def
+    /x e 322 372 sx 20 sub sx cubic_ def /y e 366 560 tn 0 gt { 520 } { 600 } ifelse 158 cubic_ def
+    /g u .3 div dup 1 gt { pop 1 } if dup 2 exch sub mul .9 mul .1 add def
+    /w tq tb sub def      % it rocks as it settles, then is still
+    /rk w 0 gt w 1 lt and { w 620 mul cos 9 mul 1 w sub dup mul mul } { 0 } ifelse def
+    /bn w 0 gt w .25 lt and { w .25 div 180 mul sin 9 mul } { 0 } ifelse def
+    gsave x y bn add translate g sq_ mul g scale 0 50 translate 1 u smooth_ sub tn 360 mul mul rk add rotate 0 -50 translate -4 tos.o grestore } if end } bind def
+/scene {
+  /tq now 12 rh.on def
+  /sky1 { tos.sky tos.town } cachedlayer  /roofs1 { tos.roofs } cachedlayer
+  % room for two; then for three, and the T takes its time about it
+  /part tq A3 .5 sub A3 between_ def /late tq A3 .55 add A3 1.15 add between_ def
+  /hx 524 part 20 mul sub def /tx 882 part 10 mul add late 20 mul add def
+  tq A3 .5 add gt tq A3 1.2 add lt and { /tr tq 18 mul cvi 2 mod 0 eq { 1.6 } { -1.6 } ifelse def } { /tr 0 def } ifelse
+  gsave hx 150 translate (H) tos.letter grestore  gsave tx 150 translate tr rotate (T) tos.letter grestore
+  /sq1 1 part .16 mul sub def
+  N1 .1 add A1 646 part 34 mul sub -1 sq1 flight
+  N2 .1 add A2 766 part 56 mul sub 1 sq1 flight
+  HC .05 add A3 798 late 10 mul add -2 sq1 flight
+  gsave his.x his.y translate his.s dup scale Acts tq rh.act hootcard.draw grestore
+  now 3.1 lt { /a_ now .2 sub .5 div smooth_ 1 now 2.4 sub .6 div smooth_ sub mul def         % the title, on the sky
+    a_ 0 gt { gsave a_ setalpha [1 .93 .76] rh.tone /Bijou rh.bijou 20 rh.inflate 104 scalefont setfont (TWO O'S) 636 560 rh.cshow
+      /Bijou rh.bijou 6 rh.inflate 30 scalefont setfont (A RubberHose Shadow) 636 506 rh.cshow grestore } if } if
+  now .7 lt { 0 0 960 720 262 400 now .7 div smooth_ 760 mul rh.iris } if
+  now 18 gt { 0 0 960 720 806 212 1 now 18 sub 1.1 div smooth_ sub 640 mul now 19.1 lt now 18.9 gt and { 0 add } if rh.iris } if
+} def

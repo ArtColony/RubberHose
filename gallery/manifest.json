@@ -198,10 +198,12 @@
    "id": "two-os",
    "section": "colour",
    "title": "Two O's",
-   "image": "two-os.png",
-   "source": "gallery/two-os.ps",
-   "alt": "An owl in silhouette on a chimney hoots a letter O toward a rooftop sign that reads H O T",
-   "text": "The sign has lost its letters and the Professor can supply them. Black card and coloured tissue, after the silhouette films of the 1920s."
+   "source": "gallery/two-os-film.ps",
+   "alt": "An owl in silhouette on a chimney has hooted a letter O, which floats toward a rooftop sign with a gap between H and T",
+   "text": "The sign has lost two letters and the Professor can supply them. Then he hiccups. Black card and coloured tissue, after the silhouette films of the 1920s. 20 seconds.",
+   "video": true,
+   "poster": 5.0,
+   "score": "score/two-os.ps"
   },
   {
    "id": "spillproof",
