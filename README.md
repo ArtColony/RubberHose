@@ -5,14 +5,18 @@ cartoons: brush contours, boneless limbs, pie-cut eyes, gloves, grey wash sets, 
 lettering and key-pose acting. It runs on [PSCat](https://github.com/PSCatLabs/pscat) and
 [psanim](https://github.com/PSCatLabs/psanim).
 
-**Work in progress.** Three original characters: Inkwell, a bottle of drawing ink who paints; Lucky, a die
+**[See the gallery](https://artcolony.github.io/RubberHose/)**, or take a character from the
+[0.1.0-rc.1 release](https://github.com/ArtColony/RubberHose/releases/tag/v0.1.0-rc.1). This is a release candidate: see
+[what is in it and its known limits](CHANGELOG.md).
+
+Three original characters: Inkwell, a bottle of drawing ink who paints; Lucky, a die
 who runs the game on the corner; and Professor Hoot, an owl who has read about it. Two classic ones, drawn
 new from public domain films: Felix the Cat (1928) and Bimbo (1930). Two shorts with their own music:
 *Wet Paint* (22 s) and *A Sure Thing* (57 s), a type reel, a fifty-second reel of walks, takes, fifteen moods
 and two characters talking, and *A Night at the Den*, in which Lucky and Hoot play backgammon in
 [GamingDen](https://github.com/ArtColony/GamingDen).
 
-![Inkwell paints a modest likeness](reviews/candidates/04/wet-paint.png)
+![Inkwell paints a modest likeness](reviews/candidates/11/wet-paint.png)
 
 ```sh
 scripts/bootstrap.sh     # pinned pscat 0.8.0 and psanim 0.4.0, checksummed, into .tools/
