@@ -88,11 +88,26 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def owned(record):
+    """What our record says we left: {path: [hashes]}. A file has two hashes only if an install was killed half way."""
+    if not record.exists():
+        return {}
+    try:
+        d = json.loads(record.read_text())
+        if set(d) == {"made by", "files"} and d["made by"] == MAKER and all(
+                isinstance(h, list) and h and all(isinstance(x, str) and len(x) == 64 for x in h) for h in d["files"].values()):
+            return d["files"]
+    except (ValueError, TypeError, AttributeError):
+        pass
+    raise SystemExit(f"not installed: {record} is not our record")
+
+
 def install(home, targets, work, also=()):
     """Make everything beside the checkout first, then put it in place, or put back what was there.
 
     We replace only files that are not there yet, or are exactly what we left last time. `also` names files that belong to
-    the checkout and that work() edits."""
+    the checkout and that work() edits. What was there is copied aside and looked at before it is replaced, and is put
+    back if anything goes wrong. Should even that fail, the folder with the copies is kept, and named."""
     record = home / RECORD
     for t in [*targets, *also, RECORD]:
         at = home
@@ -100,42 +115,49 @@ def install(home, targets, work, also=()):
             at /= part
             if at.is_symlink():
                 raise SystemExit(f"not installed: {at} is a link, and we write only inside the checkout")
-    ours = {}
-    if record.exists():
-        try:
-            d = json.loads(record.read_text())
-            assert d["made by"] == MAKER
-            ours = {t: list(h) for t, h in d["files"].items()}      # a file may be the old or the new one, if we were stopped half way
-        except (ValueError, KeyError, TypeError, AttributeError, AssertionError):
-            raise SystemExit(f"not installed: {record} is not our record")
-    foreign = [t for t in targets if (home / t).exists() and sha(home / t) not in ours.get(t, [])]
+    now = lambda t: sha(home / t) if (home / t).exists() else None
+    ours, found = owned(record), {t: now(t) for t in [*targets, *also, RECORD]}
+    foreign = [t for t in targets if found[t] and found[t] not in ours.get(t, [])]
     if foreign:
         raise SystemExit(f"not installed: these files in {home} are not ours, or were edited since:\n  " + "\n  ".join(foreign))
-    with tempfile.TemporaryDirectory(prefix=".rubberhose-", dir=home) as tmp:
-        stage = Path(tmp)
+    tmp = Path(tempfile.mkdtemp(prefix=".rubberhose-", dir=home)); stage, old, moved = tmp / "new", tmp / "old", []
+    try:
         shutil.copytree(home / "lib", stage / "lib", ignore=lambda d, names: [n for n in names if (Path(d) / n).is_symlink()])
-        for t in [*also, *targets]:
+        for t in [*also, *targets, RECORD]:
             (stage / t).parent.mkdir(parents=True, exist_ok=True)
+            (old / t).parent.mkdir(parents=True, exist_ok=True)
         for t in also:
             shutil.copy(home / t, stage / t)
         work(stage)                                             # nothing in the checkout has changed yet
         new = {t: sha(stage / t) for t in targets}              # and every file must have been made
+        say = lambda f, files: f.write_text(json.dumps({"made by": MAKER, "files": {**ours, **files}}, indent=2) + "\n")
+        say(stage / RECORD, {t: [h] for t, h in new.items()})    # files we no longer install stay on the record: they are still ours
+        say(tmp / "between", {t: [*ours.get(t, []), h] for t, h in new.items()})
 
-        def note(files):                                        # files we no longer install stay on the record: they are still ours
-            (stage / "record").write_text(json.dumps({"made by": MAKER, "files": {**ours, **files}}, indent=2) + "\n")
-            os.replace(stage / "record", record)
-        note({t: [*ours.get(t, []), h] for t, h in new.items()})
-        was = {}
+        def place(t, src):
+            (home / t).parent.mkdir(parents=True, exist_ok=True)
+            if found[t] and (home / t).exists():
+                shutil.copy2(home / t, old / t)
+            if (sha(old / t) if (old / t).exists() else None) != found[t] or now(t) != found[t]:
+                raise SystemExit(f"not installed: {home / t} was changed while we worked")
+            moved.append(t)
+            os.replace(src, home / t)                            # in one step: there is never a moment without the file
+        place(RECORD, tmp / "between")                          # so that a killed install can be run again
+        for t in [*targets, *also]:
+            place(t, stage / t)
+        os.replace(stage / RECORD, record)
+    except BaseException:
         try:
-            for t in [*targets, *also]:
-                (home / t).parent.mkdir(parents=True, exist_ok=True)
-                was[t] = (home / t).read_bytes() if (home / t).exists() else None
-                os.replace(stage / t, home / t)
-        except BaseException:
-            for t, b in was.items():
-                (home / t).unlink(missing_ok=True) if b is None else (home / t).write_bytes(b)
-            raise
-        note({t: [h] for t, h in new.items()})
+            for t in reversed(moved):
+                if (old / t).exists():
+                    os.replace(old / t, home / t)
+                elif found[t] is None:
+                    (home / t).unlink(missing_ok=True)
+        except OSError as e:
+            raise SystemExit(f"not installed, and not all put back ({e}): what was there is in {old}")
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
+    shutil.rmtree(tmp, ignore_errors=True)
 
 
 def talkers():

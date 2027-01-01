@@ -142,7 +142,8 @@
 /lucky.sx { /yw_ turn 33 mul spin add def yw_ cos abs yw_ sin abs add lucky.r mul 1.11 mul 3 sub } bind def
 /lucky.armL { handL armL lucky.sx neg 50 104 6.6 6 rh.arm handL /holdL load /overL load { 4.6 rh.glove } rh.grip } bind def
 % /doff: from 0 to .36 the right hand travels to the brim; from there hand and boater come down together, and the left hand
-% meets them, until he holds it before him by the brim. hx_ hy_ ha_ is where it sits on his head.
+% meets them, until he holds it before him by the brim. Both arms are then in front, and a hand that has gone to the hat
+% has let go of anything else. hx_ hy_ ha_ is where it sits on his head.
 /lucky.ease { dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if dup dup mul exch 2 mul 3 exch sub mul } bind def
 /lucky.doffed { % hand side share lucky.doffed hand'     the hand, that share of the way to its end of the brim
   /k_ exch def /g_ exch def /H_ exch def
@@ -154,17 +155,18 @@
   /handR handR 1 doff .36 div lucky.ease lucky.doffed def /handL handL -1 doff .74 sub .26 div lucky.ease lucky.doffed def
   handL armL lucky.sx neg 50 104 6.6 6 rh.arm handR armR lucky.sx 50 104 6.6 6 rh.arm
   doff .36 ge { gsave px_ py_ translate pa_ rotate 1.12 dup scale lucky.boater grestore } if
-  handL null null { 4.6 rh.glove } rh.grip handR null null { 4.6 rh.glove } rh.grip } bind def
+  handL doff .74 lt { /holdL load /overL load } { null null } ifelse { 4.6 rh.glove } rh.grip handR null null { 4.6 rh.glove } rh.grip } bind def
 /lucky.armR { handR armR lucky.sx 50 104 6.6 6 rh.arm handR /holdR load /overR load { 4.6 rh.glove } rh.grip } bind def
 
 % pose lucky.draw -
 /lucky.draw { {
   /fig_ matrix currentmatrix def /hx_ 0 def /hy_ 0 def /ha_ 0 def
+  /doffing limbs hat and doff .02 gt and def      % without arms, or a hat, there is nothing to take off
   limbs { footL legL -20 lucky.leg footR legR 20 lucky.leg
-    backL { lucky.armL } if backR { lucky.armR } if } if
+    doffing not { backL { lucky.armL } if backR { lucky.armR } if } if } if
   gsave rh.body tilt 5 mul rotate 0 66 translate lucky.cube
     hat { gsave turn 6 mul 12 sub 62 hatup add translate drag 9 add rotate
       0 0 transform fig_ itransform /hy_ exch store /hx_ exch store /ha_ drag 9 add tilt 5 mul add lean add store
-      doff .36 lt { 1.12 dup scale lucky.boater } if grestore } if grestore
-  limbs { doff .02 gt hat and { lucky.doff } { backL not { lucky.armL } if backR not { lucky.armR } if } ifelse } if
+      doffing not doff .36 lt or { 1.12 dup scale lucky.boater } if grestore } if grestore
+  limbs { doffing { lucky.doff } { backL not { lucky.armL } if backR not { lucky.armR } if } ifelse } if
 } rh.perform } bind def

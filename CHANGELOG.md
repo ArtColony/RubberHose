@@ -2,7 +2,8 @@
 
 ## 0.1.0-rc.1
 
-The first release candidate.
+The first release candidate. Two reviewers from different families approved the same pictures; see
+[the decision](reviews/final-decision.md).
 
 - **Library.** Ink, limbs, gloves, faces, rigs, posing, fifteen moods, takes, walks, lip shapes, washes and brushes that work
   with paintkit, two typefaces with functors, film wear, and effects. PostScript only, for PSCat 0.8.0.

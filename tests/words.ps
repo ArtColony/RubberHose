@@ -94,6 +94,10 @@ Q 1 /nudge rh.mood pop (a mood wrote on the rest pose) Q 1 /nudge rh.mood /handL
 % a head that goes right round can be interrupted at any moment
 /far_ 0 def [ 2.5 2.64 2.9 5.4 ] { /c0_ exch def /pv_ null def 0 1 180 { 24 div /tq_ exch def /sw_ hoot.rest [ [0 /celebrate] [c0_ /idle .32] ] tq_ rh.direct /swivel get def
   pv_ null ne { sw_ pv_ sub abs dup far_ gt { /far_ exch def } { pop } ifelse } if /pv_ sw_ def } for } forall (his head snaps round) far_ 130 lt say
+% taking off his hat, Lucky has two arms, whatever layer they were on, and keeps what the other hand holds
+/arms_ 0 def /held_ 0 def 3 dict begin /rh.arm0 /rh.arm load def /rh.arm { /arms_ arms_ 1 add store rh.arm0 } def
+  [ .03 .4 .9 1 ] { /d_ exch def << /doff d_ /backL true /backR true /holdL { /held_ held_ 1 add store } >> lucky.rest rh.pose lucky.draw } forall
+end (an arm too many) arms_ 8 eq say (his other hand dropped it) held_ 2 eq say
 % a caller's names are his own
 /w .5 def /t 9 def (brush) 0 { newpath 0 0 moveto 90 0 lineto << /Pressure { pop w } >> rhink } expect
 /seen 0 def newpath 0 0 moveto 90 0 lineto << /Pressure { pop userdict /seen w put 1 } >> rhink (a pressure sees our names) seen .5 eq say

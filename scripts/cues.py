@@ -7,7 +7,7 @@ Each CLIPDIR is what `psavatar movie ID OUT.mp4 --save-clip` leaves behind. Writ
 adds /NAME [ [seconds /shape] ... ] to fixtures/speech/cues.ps, so a performance can be replayed without
 any speech engine.
 """
-import json, re, sys
+import json, os, re, shutil, sys, tempfile, wave
 from pathlib import Path
 if len(sys.argv) < 3: raise SystemExit(__doc__)
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
@@ -30,8 +30,17 @@ for a in sys.argv[2:]:
     if not cues: raise SystemExit(f"cues: {clip} says nothing: it has no visemes")
     if last != "rest": cues.append(f"[{end / 1e6:.3f} /rest]")
     rows[name] = "[ " + " ".join(cues) + " ]"
-    wavs.append(((clip / "voice.wav").read_bytes(), out / f"{name}.wav"))
-for b, to in wavs: to.write_bytes(b)        # only now: a bad clip leaves everything as it was
-f.write_text("%!PS\n% Mouth cues made by scripts/cues.py from psavatar performances: seconds from the start of NAME.wav.\n"
-             "% The voices are Flite's, synthetic, reading lines written for this project.\n" + "".join(f"/{k} {v} def\n" for k, v in sorted(rows.items())))
+    try:
+        with wave.open(str(clip / "voice.wav")) as w:
+            if not w.getnframes(): raise EOFError
+    except (wave.Error, EOFError):
+        sys.exit(f"{clip}: voice.wav has no sound in it")
+    wavs.append((clip / "voice.wav", out / f"{name}.wav"))
+cues = "%!PS\n% Mouth cues made by scripts/cues.py from psavatar performances: seconds from the start of NAME.wav.\n" \
+       "% The voices are Flite's, synthetic, reading lines written for this project.\n" + "".join(f"/{k} {v} def\n" for k, v in sorted(rows.items()))
+with tempfile.TemporaryDirectory(prefix=".cues-", dir=out) as tmp:      # all of it is written before any of it takes its place
+    for n, (src, to) in enumerate(wavs): shutil.copy(src, Path(tmp) / str(n))
+    (Path(tmp) / "cues").write_text(cues)
+    for n, (src, to) in enumerate(wavs): os.replace(Path(tmp) / str(n), to)
+    os.replace(Path(tmp) / "cues", f)
 print("wrote", f, *sorted(rows))
