@@ -7,8 +7,8 @@
 /BF /Ballyhoo rh.font def
 /three { % the three of them, standing on a line at y = 0
   gsave 190 0 translate << /turn .5 /gx .5 /smile .8 /jaw .25 /brow .3 /handR [110 176 -20 1 /hold] /armR -1 /holdR { inkwell.brush } /handL [-118 100 24 -1 /relax] /armL -1 /overL { inkwell.palette } >> inkwell.rest rh.pose inkwell.draw grestore
-  gsave 540 0 translate << /turn .45 /grin 1 /handL [-116 92 180 1 /hold] /holdL { -80 rotate -20 -30 translate lucky.cane } /handR [120 190 -24 1 /open] /armR -.8 >> lucky.rest rh.pose lucky.draw grestore
-  gsave 880 0 translate << /turn -.4 /gx -.4 /specs 1 /handR [96 128 -14 1 /hold] /overR { handR 3 get hoot.book } >> hoot.rest rh.pose 1.02 dup scale hoot.draw grestore } def
+  gsave 572 0 translate << /turn .45 /grin 1 /handL [-116 92 180 1 /hold] /holdL { -80 rotate -20 -30 translate lucky.cane } /handR [120 190 -24 1 /open] /armR -.8 >> lucky.rest rh.pose lucky.draw grestore
+  gsave 896 0 translate << /turn -.4 /gx -.4 /specs 1 /handR [96 128 -14 1 /hold] /overR { handR 3 get hoot.book } >> hoot.rest rh.pose 1.02 dup scale hoot.draw grestore } def
 % y /process (name) (what it cannot do) row
 /row { /nt_ exch def /nm_ exch def /pr_ exch def /y_ exch def
   pr_ rh.process
@@ -20,7 +20,7 @@
   0 [ /red /orange /yellow /green /blue /violet ] { /c_ exch def /k_ exch def
     [ [ 1130 k_ 76 mul add 300 30 1131 k_ 76 mul add 306 30 ] ] rh.wheel c_ get 4 rh.fuse k_ 1 add } forall pop
   [.98 .96 .9] rh.tone BF 40 scalefont setfont nm_ 1100 376 moveto show
-  [.08 .08 .08] rh.tone BF 19 scalefont setfont 0 nt_ { 1100 2 index 30 mul 220 exch sub moveto show 1 add } forall pop grestore } def
+  [.08 .08 .08] rh.tone BF 22.5 scalefont setfont 0 nt_ { 1100 2 index 32 mul 220 exch sub moveto show 1 add } forall pop grestore } def
 /wheel_ null def
 [.93 .90 .82] rh.tone 0 0 1640 1560 rectfill
 /threestrip rh.process BF 6 rh.inflate 22 [.1 .1 .12] rh.outline 40 -46 [.1 .1 .12] rh.block 1 rh.lilt 78 scalefont setfont [.86 .30 .2] rh.tone (PAINTED ONCE, PRINTED THREE WAYS) 820 1462 rh.cshow

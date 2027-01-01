@@ -54,6 +54,7 @@
   N1 .1 add A1 646 part 34 mul sub -1 sq1 flight
   N2 .1 add A2 766 part 56 mul sub 1 sq1 flight
   HC .05 add A3 798 late 10 mul add -2 sq1 flight
+  [ N1 N2 ] { /n_ exch def gsave 340 366 translate tq n_ sub .05 sub 1.1 div tos.puffs grestore } forall
   gsave his.x his.y translate his.s dup scale Acts tq rh.act hootcard.draw grestore
   now 3.1 lt { /a_ now .2 sub .5 div smooth_ 1 now 2.4 sub .6 div smooth_ sub mul def         % the title, on the sky
     a_ 0 gt { gsave a_ setalpha [1 .93 .76] rh.tone /Bijou rh.bijou 20 rh.inflate 104 scalefont setfont (TWO O'S) 636 560 rh.cshow

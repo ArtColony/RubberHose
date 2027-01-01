@@ -10,18 +10,18 @@
   gsave 21 25 scale 1 21 div dup scale
   [ -21 0 0 21 21 0 0 -21 ] [.98 .26 .06] 4.4 { [1 .66 .46] rh.tone [ -14 4 .8 -9 13 2.6 4 17 .8 ] rh.brush } rh.celwith
   rotate rh.ink rh.tone [ [ 0 -9 1 0 0 2.4 0 9 1 ] [ -4 5 .8 0 9 2 1 9 1 ] ] rh.marks grestore } bind def
-/putter { [ [ 128 150 2.6 158 86 3.2 184 32 3.8 200 8 3.8 222 4 3.8 236 18 3.2 ] ] /lucky:cane .8 rh.paint 3.2 rh.fuse
-  rh.ink rh.tone [ 127 153 3.6 129.6 145 3.6 ] rh.brush } bind def
+/putter { [ [ 140 150 3.6 166 86 4.4 188 32 5 203 9 5 224 5 5 238 20 4.2 ] ] /lucky:cane .8 rh.paint 4.2 rh.fuse
+  rh.ink rh.tone [ 139 154 4.6 141.6 146 4.6 ] rh.brush } bind def
 /stroke_ << /turn .95 /gx .8 /gy -.75 /smile .55 /brow .35 /asym -.2 /lid -.25 /tilt -.5 /lean -13 /hip [-6 100]
-  /handL [108 122 -67 1 /hold] /armL -.5 /backL true /handR [125 86 -67 1 /hold] /armR -.9 /holdL { gsave here_ setmatrix putter grestore }
+  /handL [120 122 -67 1 /hold] /armL -.5 /backL true /handR [136 84 -67 1 /hold] /armR -.3 /holdL { gsave here_ setmatrix putter grestore }
   /footL [-58 21 0 1] /footR [22 21 0 1] /legL .3 /legR -.4 /drag 6 >> lucky.rest rh.pose def
 hatter.set
 [ [ 90 62 1 200 52 9 330 62 1 ] [ 770 40 1 860 32 8 960 42 1 ] ] { hp.dark .6 rh.pencil } forall
-gsave 812 42 translate busker.draw grestore
-gsave 690 44 translate -3 rotate busker.hat grestore
+gsave 764 42 translate busker.draw grestore
+gsave 646 42 translate -3 rotate busker.hat grestore
 gsave 196 58 translate 1.12 dup scale /here_ matrix currentmatrix def stroke_ lucky.draw grestore
 [ [ 478 66 .5 496 62 3.6 530 66 .5 ] ] { hp.dark .7 rh.pencil } forall
 [ [ 438 76 .5 458 77 1.8 474 78 .5 ] [ 430 92 .5 452 93 2 470 94 .5 ] [ 440 107 .5 458 108 1.6 473 108 .5 ] ] { rh.ink rh.tone rh.brush } forall
-gsave 504 91 translate -24 penny grestore
+gsave 500 91 translate -24 penny grestore
 7 hatter.rain
 showpage

@@ -3,7 +3,7 @@
 % scene, letter, bijou. Everything here is cold blue-green or warm stone, and nothing in it is red: the
 % one red thing in the picture is the penny.
 /hp.cold [.27 .47 .48] def /hp.deep [.17 .33 .35] def /hp.dark [.10 .20 .22] def /hp.stone [.66 .55 .46] def /hp.shade [.45 .41 .36] def
-/hp.glow [.97 .90 .74] def /hp.pale [.78 .84 .74] def
+/hp.glow [.97 .90 .74] def /hp.pale [.78 .84 .74] def /hp.felt [.60 .68 .62] def
 /hatter.hats <<   % three good hats, on stands, each a shape against the light
   /topper { [ /c -30 20 -27 52 /c -33 88 0 92 /c 33 88 27 52 /c 30 20 0 15 ] hp.dark 3 rh.cel [ -54 24 -30 14 0 11 30 14 54 24 32 20 0 18 -32 20 ] hp.dark 3 rh.cel [ -28 30 4 0 26 5 28 30 4 ] hp.stone hp.brush }
   /cloche { [ -46 18 -40 54 -18 78 10 80 36 58 44 22 30 10 0 6 -32 8 ] hp.stone 3.4 rh.cel [ -44 26 4 -4 18 6 42 28 4 ] hp.deep hp.brush [ 24 30 3 42 52 8 40 74 .6 ] hp.deep hp.brush }
@@ -55,16 +55,16 @@
 % ---- the busker, as much of him as the picture needs; origin at the heel of his near shoe
 /busker.hat { % upturned on the pavement, patched; origin under the crown
   [ [ -60 2 .8 0 -4 5 60 2 .8 ] ] { hp.dark .7 rh.pencil } forall
-  [ /c -46 56 -45 26 -24 5 0 1 24 5 45 26 /c 46 56 ] true rh.form hp.shade 4.6 {
+  [ /c -46 56 -45 26 -24 5 0 1 24 5 45 26 /c 46 56 ] true rh.form hp.felt 4.6 {
     hp.dark rh.tone [ -50 50 5 0 38 6 50 50 5 ] rh.brush
     [ /c 4 10 /c 8 32 /c 32 34 /c 34 14 ] hp.stone 2.6 rh.cel
     rh.ink rh.tone [ [ 2 16 .5 7 17 1.5 11 17 .5 ] [ 4 26 .5 8 26 1.5 12 26 .5 ] [ 14 30 .5 14 34 1.5 14 38 .5 ] [ 24 31 .5 24 35 1.5 25 39 .5 ] [ 14 8 .5 14 12 1.5 15 16 .5 ] ] rh.marks } rh.celwith
-  [ -72 62 -38 49 0 45 38 49 72 62 40 75 0 79 -40 75 ] hp.shade 4.6 rh.cel
+  [ -72 62 -38 49 0 45 38 49 72 62 40 75 0 79 -40 75 ] hp.felt 4.6 rh.cel
   [ -46 62 -24 54 0 52 24 54 46 62 26 70 0 72 -26 70 ] hp.dark 3 rh.cel } bind def
 /busker.leg {
-  [ [ 210 196 40 120 214 38 34 176 33 14 74 30 10 44 31 ] ] hp.cold 5 rh.fuse
-  rh.ink rh.tone [ [ -18 52 .6 4 46 2 38 50 .6 ] [ 70 186 .6 48 166 2.2 50 138 .6 ] [ 62 196 .6 34 180 2 26 156 .6 ] ] rh.marks
-  gsave 34 158 translate 24 rotate [ /c -17 -18 /c -19 16 /c 17 19 /c 18 -16 ] hp.stone 3 rh.cel
+  [ [ 250 190 42 150 200 41 62 196 37 ] [ 62 196 37 44 128 31 14 36 29 ] ] hp.cold 5 rh.fuse        % a thigh, a knee, and a shin under it
+  rh.ink rh.tone [ [ -14 52 .6 10 45 2 42 50 .6 ] [ 98 166 .6 84 154 2.2 80 132 .6 ] [ 112 176 .6 92 162 1.8 84 146 .6 ] ] rh.marks
+  gsave 44 182 translate 12 rotate [ /c -17 -18 /c -19 16 /c 17 19 /c 18 -16 ] hp.stone 3 rh.cel
     rh.ink rh.tone [ [ -24 -8 .5 -18 -8 1.6 -12 -8 .5 ] [ -24 6 .5 -18 6 1.6 -12 6 .5 ] [ -8 12 .5 -8 18 1.6 -8 24 .5 ] [ 6 12 .5 6 18 1.6 6 24 .5 ] [ 12 2 .5 18 2 1.6 24 2 .5 ] [ 0 -10 .5 0 -17 1.6 0 -23 .5 ] ] rh.marks grestore
   gsave 10 24 translate -1.22 1.22 scale hp.stone hp.dark 4.4 rh.shoe
     rh.ink rh.tone [ 46 -8 9 6 ] aload pop rh.disc [1 .93 .8] rh.tone 46 -9 6.4 4 rh.disc grestore       % the hole in it, and the toe
@@ -75,5 +75,8 @@
     hp.deep rh.tone [ 44 76 108 ] { /x_ exch def [ x_ -44 5 x_ 2 2.4 x_ 46 5 ] rh.brush } forall
     rh.ink rh.tone [ [ 30 -52 .8 29 0 1.6 30 56 .8 ] [ 60 -54 .8 59 0 1.6 60 58 .8 ] [ 92 -56 .8 91 0 1.6 92 60 .8 ] [ 124 -56 .8 123 0 1.6 124 62 .8 ] ] rh.marks } rh.celwith
   [ /c -14 -40 /c -18 0 /c -14 42 /c 12 52 /c 12 -50 ] true rh.form hp.stone 4.8 { rh.ink rh.tone [ [ -4 18 ] [ -4 0 ] [ -4 -18 ] ] { aload pop 2.6 3.4 rh.disc } forall } rh.celwith } bind def
-/busker.draw { busker.leg
-  gsave 64 268 translate -8 rotate busker.concertina gsave -38 -34 translate -52 rotate 1.06 dup scale /hold 4.6 rh.glove grestore grestore } bind def
+/busker.draw { % his coat, then the leg, then the instrument, and last the arm that comes round to it
+  [ /c 190 150 /c 176 300 186 420 /c 220 520 /c 330 540 /c 330 150 ] true rh.form hp.deep 5 { rh.ink rh.tone [ 214 180 1 206 320 2.4 222 440 1 ] rh.brush } rh.celwith
+  busker.leg
+  gsave 64 284 translate -8 rotate busker.concertina gsave -38 -34 translate -52 rotate 1.06 dup scale /hold 4.6 rh.glove grestore grestore
+  [ [ 236 450 30 130 424 27 52 372 22 24 312 17 ] ] hp.deep 5 rh.fuse  gsave 30 308 translate -22 rotate [ [ -13 1 7 0 -1 7.6 13 1 7 ] ] hp.pale 4 rh.fuse grestore } bind def

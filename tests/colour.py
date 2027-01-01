@@ -63,6 +63,6 @@ h, c = hue(blue); isblue = (c > .3) & (h > 200) & (h < 250); H, W = isblue.shape
 stray = isblue.copy(); stray[int(H * .08):int(H * .47), int(W * .11):int(W * .44)] = False; stray[int(H * .12):int(H * .72), int(W * .22):int(W * .97)] = False
 want(isblue.mean() > .08 and stray.mean() < .0005, f"A Borrowed Blue: {isblue.mean():.0%} blue, {stray.mean():.3%} of it astray")
 lum = blue @ [.2126, .7152, .0722]; want(np.percentile(lum, 1) < .2 and np.percentile(lum, 99) > .85, "A Borrowed Blue: from ink to paper")
-flat = np.round(poster[::3, ::3].reshape(-1, 3) * 255).astype(int); inks = np.array([[244, 226, 187], [217, 74, 43], [33, 74, 105], [26, 23, 26]])
+flat = np.round(poster[::3, ::3].reshape(-1, 3) * 255).astype(int); inks = np.array([[244, 226, 187], [217, 74, 43], [43, 102, 140], [26, 23, 26]])
 near = (np.abs(flat[:, None] - inks).max(2).min(1) < 26).mean(); want(near > .97, f"Spillproof: {near:.1%} of it is one of three inks or the paper")
 print("colour: " + ("ok" if not bad else f"{len(bad)} failed")); sys.exit(bool(bad))

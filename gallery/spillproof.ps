@@ -2,8 +2,8 @@
 % SPILLPROOF. A poster for a product that is not: one object, one ground, one word. Flat inks, no outline. 900 x 1260
 %   pscat --png spillproof.png gallery/spillproof.ps
 << /PageSize [900 1260] >> setpagedevice
-(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/press.ps) run (cast/inkwell/model.ps) run
-/paper [.955 .885 .735] def /verm [.85 .29 .17] def /pruss [.13 .29 .41] def /blk [.10 .09 .10] def
+(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run (lib/bijou.ps) run (lib/press.ps) run (cast/inkwell/model.ps) run
+/paper [.955 .885 .735] def /verm [.85 .29 .17] def /pruss [.17 .40 .55] def /blk [.10 .09 .10] def
 paper rh.tone 0 0 900 1260 rectfill
 % ground: vermilion to the trim, with the paper left for what is white
 verm { newpath -10 -10 920 1280 rectfill } rh.pull
@@ -18,13 +18,14 @@ blk { gsave at_
       gsave 0 0 13 22.4 rh.oval clip newpath 2 9 translate newpath 0 0 9.4 13.4 rh.addoval fill grestore grestore } forall
   paper rh.tone [ -1 1 ] { /sd exch def gsave sd 19 mul 2 add 83 translate newpath 0 0 moveto 7 15 lineto 14 9 lineto closepath fill grestore } forall blk rh.tone
   newpath 0 48 10 7.4 rh.addoval fill
-  [ -20 28 2.2 -11 23 3.4 0 28 3.4 11 33 3.4 20 27 2.2 ] rh.brush
+  [ -22 31 2.2 -12 23.5 3.6 0 21 3.8 12 23.5 3.6 22 31 2.2 ] rh.brush
   paper rh.tone [ [ -40 108 1 -28 115 3.4 -16 112 1 ] [ 16 112 1 28 115 3.4 40 108 1 ] ] rh.marks grestore } rh.pull
 % the beret has stayed on out of loyalty
-pruss { gsave at_ 4 rotate 0 4 translate inkwell.beret newpath rh.path fill [ -8 202 5.2 -4 218 4.6 ] rh.brush grestore } rh.pull
+pruss { gsave at_ 4 rotate 0 4 translate inkwell.beret newpath rh.path fill [ -8 202 5.2 -6 208 5 ] rh.brush grestore } rh.pull
 % and the evidence
 blk { [ /c 440 262 430 236 413 212 411 186 422 167 440 160 458 167 469 186 467 212 450 236 ] shape } rh.pull
 paper { [ 423 200 1 421 187 3.4 428 176 1 ] rh.brush } rh.pull
-paper rh.tone /Ballyhoo rh.font 16 rh.inflate 138 scalefont setfont (SPILLPROOF) 450 1084 rh.cshow
-paper rh.tone /Ballyhoo rh.font 44 scalefont setfont (INKWELL'S DRAWING INK) 450 48 rh.cshow
+paper rh.tone /Bijou rh.bijou 42 rh.inflate 132 scalefont setfont
+/w_ (SPILLPROOF) stringwidth pop 9 11 mul add def 450 w_ 2 div sub 5 add 1088 moveto 11 0 (SPILLPROOF) ashow
+/Bijou rh.bijou 24 rh.inflate 40 scalefont setfont /t_ (INKWELL'S DRAWING INK) def /w_ t_ stringwidth pop t_ length 1 sub 5 mul add def 450 w_ 2 div sub 52 moveto 5 0 t_ ashow
 0 0 900 1260 3 rh.stone showpage
