@@ -1,6 +1,7 @@
 %!PS
 % THREE PRINTS: the original cast in colour, painted once and printed three ways. 1640 x 1560.
 % Run from the repository root:  pscat --png colour-sheet.png gallery/colour-sheet.ps
+save      % so that a page after this one is not printed in its colours
 << /PageSize [1640 1560] >> setpagedevice
 (lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/bijou.ps) run
 (cast/inkwell/model.ps) run (cast/lucky/model.ps) run (cast/hoot/model.ps) run (lib/paints.ps) run
@@ -29,4 +30,4 @@
 970 /threestrip (Three colours) [ (Every hue there is, in the inks) (of a print: black is never) (quite black, white is ivory.) ] row
 500 /twostrip (Two: red and green) [ (Orange-red and blue-green.) (Yellow goes to peach, violet) (to brown, and blue and green) (are nearly the same.) ] row
 30 /cinecolour (Two: orange and blue) [ (The cheaper cousin.) (Blue comes back, green goes) (grey, and yellow pale.) ] row
-showpage
+showpage restore

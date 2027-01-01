@@ -9,7 +9,7 @@
 %   pts tone alpha rh.tissue -              one sheet of coloured tissue, torn soft along its edge
 %   x y r rh.pinhole -                      add a round hole to the path
 /rh.cardink [.05 .04 .07] def
-/rh.card { gsave /rh.cut_ exch def /rh.out_ exch def rh.cardink rh.tone newpath rh.out_ rh.cut_ eofill grestore } bind def
+/rh.card { gsave rh.cardink rh.tone newpath exch exec exec eofill grestore } bind def
 /rh.joint { gsave 4 1 roll 3 1 roll translate rotate exec grestore } bind def
 /rh.pinhole { 3 dict begin /r_ exch def /y_ exch def /x_ exch def x_ r_ add y_ moveto x_ y_ r_ 0 360 arc closepath end } bind def
 /rh.tissue { 4 dict begin /a_ exch def /t_ exch def /p_ exch def

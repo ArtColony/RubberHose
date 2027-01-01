@@ -1,6 +1,7 @@
 %!PS
 % TWO O'S. Professor Hoot supplies what the sign has lost. Black card and coloured tissue. 960 x 720
 %   pscat --png two-os.png gallery/two-os.ps
+/twoos where { pop } { save } ifelse
 << /PageSize [960 720] >> setpagedevice
 (lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run (lib/bijou.ps) run (lib/shadow.ps) run (cast/hoot/shadow.ps) run
 /tos.sky { % sheets of tissue over the lamp: pale round the moon, deeper upward and out
@@ -39,4 +40,4 @@
   gsave 348 366 translate .72 tos.puffs grestore
   gsave 520 400 translate .74 dup scale 16 tos.o grestore
   gsave 254 170 translate .9 dup scale << /wing -14 /tip 24 /back 8 /backtip 26 /head 14 /gape 1 /swell 1 /neck .25 /lean -3 >> hootcard.rest rh.pose hootcard.draw grestore
-  showpage } ifelse
+  showpage restore } ifelse

@@ -42,6 +42,7 @@ jobs:
           path: |
             build/*.png
             build/*.mp4
+            build/*.src
   site:
     needs: [test, render]
     runs-on: ubuntu-24.04

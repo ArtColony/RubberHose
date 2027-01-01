@@ -60,7 +60,14 @@ red = (c > .42) & ((h < 25) | (h > 350)); ys, xs = np.nonzero(red)
 want(len(xs) > 500 and np.ptp(xs) < 70 and np.ptp(ys) < 70, f"One Red Cent: one red thing, {np.ptp(xs)} by {np.ptp(ys)}")
 th, tc = hue(small(cent)); want(((tc > .35) & (th < 25)).sum() >= 8, "One Red Cent: the penny is there in a thumbnail")
 h, c = hue(blue); isblue = (c > .3) & (h > 200) & (h < 250); H, W = isblue.shape
-stray = isblue.copy(); stray[int(H * .08):int(H * .47), int(W * .11):int(W * .44)] = False; stray[int(H * .12):int(H * .72), int(W * .22):int(W * .97)] = False
+# where it may be, in the picture's own points: the window, the canvas, and the stroke between them with its curl
+yy, xx = np.mgrid[0:H, 0:W]; xx = xx * 960 / W; yy = 720 - yy * 720 / H
+may = ((xx > 108) & (xx < 416) & (yy > 298) & (yy < 664)) | ((xx > 596) & (xx < 930) & (yy > 222) & (yy < 560))
+for line in ([(262, 604, 3), (330, 596, 20), (420, 548, 30), (520, 470, 30), (590, 408, 27), (644, 368, 19), (690, 350, 9)], [(560, 424, 9), (604, 452, 7), (640, 444, 5), (648, 420, 3), (632, 410, 1)]):
+    for (x0, y0, r0), (x1, y1, r1) in zip(line, line[1:]):
+        t = np.clip(((xx - x0) * (x1 - x0) + (yy - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
+        may |= np.hypot(xx - x0 - t * (x1 - x0), yy - y0 - t * (y1 - y0)) < r0 + t * (r1 - r0) + 16
+stray = isblue & ~may
 want(isblue.mean() > .08 and stray.mean() < .0005, f"A Borrowed Blue: {isblue.mean():.0%} blue, {stray.mean():.3%} of it astray")
 lum = blue @ [.2126, .7152, .0722]; want(np.percentile(lum, 1) < .2 and np.percentile(lum, 99) > .85, "A Borrowed Blue: from ink to paper")
 flat = np.round(poster[::3, ::3].reshape(-1, 3) * 255).astype(int); inks = np.array([[244, 226, 187], [217, 74, 43], [43, 102, 140], [26, 23, 26]])

@@ -1,0 +1,10 @@
+%!PS
+% ONE RED CENT: the penny never jumps. Its place is asked for a frame at a time, from the first toss to the hat.
+/animation { pop } bind def /cachedlayer { exec } bind def /now { tt } def /tt 5 def
+(gallery/one-red-cent-film.ps) run
+/worst 0 def /was null def
+0 1 plunk 5 sub 24 mul floor cvi { 24 div 5 add /tt exch def /now_ Acts tt rh.play def
+  [ cent ] /is exch def
+  was null ne { /d is 0 get was 0 get sub dup mul is 1 get was 1 get sub dup mul add sqrt def d worst gt { /worst d def /at tt def } if } if
+  /was is def } for
+worst 75 lt { (penny: ok) = } { (penny: FAIL it jumps ) print worst =only ( points at ) print at = } ifelse

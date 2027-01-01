@@ -28,9 +28,9 @@
 /rh.boil 0 def                   % change it from drawing to drawing and the lines are re-inked
 
 % NAMED PAINTS. A figure asks for its colours by name and brings a grey for when nobody has chosen one:
-%     /inkwell.bow .62 rh.paint rh.tone
+%     /inkwell:bow .62 rh.paint rh.tone
 % so a production in colour is one dictionary, and with none everything is as it was drawn in black and white:
-%     /rh.paints << /inkwell.bow [.84 .2 .13] >> def
+%     /rh.paints << /inkwell:bow [.84 .2 .13] >> def
 /rh.paints << >> def
 /rh.paint { exch rh.paints exch 2 copy known { get exch pop } { pop pop } ifelse } bind def
 /rh.tone { dup type /arraytype eq { aload pop setrgbcolor } { setgray } ifelse } bind def

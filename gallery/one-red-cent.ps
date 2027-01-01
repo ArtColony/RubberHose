@@ -1,7 +1,7 @@
 %!PS
 % ONE RED CENT. Lucky's last penny, a worn hat, and a putt. Painted for two-colour film. 960 x 720
 %   pscat --png one-red-cent.png gallery/one-red-cent.ps
-/orc where { pop } { << /PageSize [960 720] >> setpagedevice } ifelse
+/orc where { pop } { save << /PageSize [960 720] >> setpagedevice } ifelse
 (lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run (lib/bijou.ps) run
 (lib/paints.ps) run (cast/lucky/model.ps) run (gallery/hatter.ps) run
 /twostrip rh.process
@@ -26,4 +26,4 @@ gsave 196 58 translate 1.12 dup scale /here_ matrix currentmatrix def stroke_ lu
 [ [ 438 76 .5 458 77 1.8 474 78 .5 ] [ 430 92 .5 452 93 2 470 94 .5 ] [ 440 107 .5 458 108 1.6 473 108 .5 ] ] { rh.ink rh.tone rh.brush } forall
 gsave 500 91 translate -24 penny grestore
 7 hatter.rain
-showpage } ifelse
+showpage restore } ifelse

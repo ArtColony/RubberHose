@@ -28,7 +28,9 @@ pages() { local p=() f; for f in $(grep -L '>> animation' gallery/*.ps | xargs g
 den() { [ -d build/gamingden ] || { echo "den: SKIPPED (run: python3 scripts/den.py setup)"; return; }
   python3 scripts/den.py check >/dev/null && (cd build/gamingden && sed 's/(orbit)/(orbit) (lucky) (hoot)/' tests/personas/check.ps | "$OLDPWD/$B/pscat" --read-root . --headless - | grep "personas: 8 passed, 0 failed" >/dev/null) && echo "den: ok"; }
 colour() { python3 tests/colour.py; }
+alone() { local out; out=$($B/pscat --headless tests/alone.ps 2>&1); echo "$out" | tail -3; grep -q '^alone: ok$' <<<"$out"; }
+penny() { local out; out=$($B/pscat --headless tests/penny.ps 2>&1); echo "$out" | tail -3; grep -q '^penny: ok$' <<<"$out"; }
 guides() { python3 scripts/check_guides.py; }
-pids=(); for t in words still frame filma filmb filmc filmd filme filmf score band packages pages guides den colour; do $t & pids+=($!); done
+pids=(); for t in words still frame filma filmb filmc filmd filme filmf score band packages pages guides den colour alone penny; do $t & pids+=($!); done
 bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] && echo "all: ok"; exit $bad

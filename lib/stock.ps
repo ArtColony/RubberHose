@@ -55,11 +55,13 @@
       r_ k_ 1 and 0 eq { 1 exch sub } if mul g_ k_ 2 and 0 eq { 1 exch sub } if mul b_ k_ 4 and 0 eq { 1 exch sub } if mul add } for } for end
 } bind def
 /rh.seen null def
-/rh.printrgb /setrgbcolor load def
+/rh.printrgb systemdict /setrgbcolor get def      % the page's own, however often this file is loaded
+/rh.before null def                                 % the ink and the stock a process was laid over
 /setrgbcolor { /rh.seen load null ne { rh.seen } if rh.printrgb } bind def
 /setgray { /rh.seen load null ne { dup dup setrgbcolor } { rh.develop rh.printrgb } ifelse } bind def
 /rh.process { % the ink goes back to plain black: the process colours it like everything else
-  dup null eq { pop /rh.seen null def } {
+  dup null eq { pop /rh.seen null def rh.before null ne { rh.before aload pop /rh.stops exch def /rh.ink exch def /rh.before null def } if } {
+    rh.before null eq { /rh.before [ rh.ink rh.stops ] def } if
     rh.processes exch get dup xcheck { /rh.seen exch def } { [ exch /rh.cube cvx ] cvx /rh.seen exch def } ifelse
     /rh.stops rh.stocks /silver get def /rh.ink [ .02 .02 .02 ] def } ifelse } bind def
-/rh.stock { rh.stocks exch get /rh.stops exch def /rh.seen null def /rh.ink [ 0.05 rh.develop ] def } bind def
+/rh.stock { rh.stocks exch get /rh.stops exch def /rh.seen null def /rh.before null def /rh.ink [ 0.05 rh.develop ] def } bind def

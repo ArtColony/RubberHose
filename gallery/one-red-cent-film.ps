@@ -47,8 +47,8 @@
 /hail << /jaw 0 /blink 1 /smile .8 /doff .735 /lean 14 /hip [0 98] /squash .98 /handR [110 118 -170 -1 /relax] >> joy P def
 /done_ << /blink 0 /doff 0 /handR [118 96 -176 -1 /relax] /armR .8 /gx .9 /gy .1 /lean -3 /hip [0 104] >> hail P def
 /off_ << /turn -.6 /gx -.4 /gy .4 /smile .9 /lean 5 /tilt .2 /brow .5 /handL [-100 104 176 1 /hold] /handR [104 110 -170 -1 /relax] /footL [-34 21 0 -1] /footR [32 21 0 -1] /armR .8 >> done_ P def
-% ---- the clock: /drop he misses it, /stop the crook is round it, /strike, /plunk
-/drop 6.2 def /stop 7.55 def /strike 15.5 def /plunk 16.35 def
+% ---- the clock: /drop he misses it, /caught the crook is round it, /strike, /plunk
+/drop 6.2 def /caught 7.55 def /strike 15.5 def /plunk 16.35 def
 /Acts [ [0 0 stroll /cut]
   [4.6 4.9 listen /ease] [5.0 5.15 flip /snap] [5.25 5.5 listen /ease] [5.7 5.85 flip /snap] [drop .1 sub drop .06 add fumble /over]
   [6.5 6.72 cross_ /ease] [6.74 6.88 both_ /ease] [6.96 7.34 reach /wind] [7.9 8.2 whew /ease] [8.5 9.0 drag_ /ease] [9.5 9.8 hears /ease] [10.2 10.5 sees /ease] [12.15 12.45 mine /ease] [13.2 13.6 well /ease]
@@ -66,10 +66,12 @@
   tt drop lt {
     /h_ now_ /handR get def /th tt 2.9 lt { 0 } { tt 4.5 lt { tt 2.9 sub .8 div dup floor sub hump 62 mul } { tt 5.1 ge tt 5.6 lt and { tt 5.1 sub .5 div hump 84 mul } { tt 5.8 ge { tt 5.8 sub .52 div hump 110 mul } { 0 } ifelse } ifelse } ifelse } ifelse def
     lx h_ 0 get 8 add Z mul add 58 h_ 1 get 62 add th add Z mul add }
-  { tt drop .32 add lt { /u tt drop sub .32 div def 330 u 52 mul add 262 u u mul 171 mul sub u hump 20 mul add }
+  { tt drop .32 add lt { /u tt drop sub .32 div def /h_ Acts drop rh.play /handR get def      % from where it was when he missed it
+      /x0_ h_ 0 get 8 add Z mul lx add def /y0_ h_ 1 get 62 add drop 5.8 sub .52 div hump 110 mul add Z mul 58 add def
+      x0_ 382 x0_ sub u mul add y0_ 91 y0_ sub u .6 mul u u mul .4 mul add mul add }
     { tt drop .64 add lt { /u tt drop .32 add sub .32 div def 382 u 46 mul add 91 u hump 46 mul add }
       { tt strike lt {
-          tt 8.5 lt { /u tt drop .64 add sub stop drop .64 add sub div su def 428 u 2 u sub mul 116 mul add 91 }
+          tt 8.5 lt { /u tt drop .64 add sub caught drop .64 add sub div su def 428 u 2 u sub mul 116 mul add 91 }
           { 544 tt 8.5 9.0 tw 58 mul sub 91 } ifelse }
         { /u tt strike sub plunk strike sub div su def u .5 lt { 486 u 2 mul 78 mul add 91 } { /v u .5 sub 2 mul def 564 v 82 mul add 91 v 34 mul add v hump 86 mul add } ifelse } ifelse } ifelse } ifelse } ifelse } bind def
 /scene {

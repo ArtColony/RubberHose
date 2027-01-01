@@ -5,7 +5,7 @@
 %   ink {shapes} rh.pull -        one stone: everything the shapes fill, in this ink, opaque
 %   ink {shapes} rh.overprint -   the same in transparent ink: where it crosses another the two make a third
 %   x y w h seed rh.stone -       the stone's grain, over finished work: pinholes where the ink did not take
-/rh.pull { gsave exch rh.tone exec grestore } bind def
+/rh.pull { gsave exch rh.tone 1 setalpha /Normal setblendmode exec grestore } bind def
 /rh.overprint { gsave exch rh.tone /Multiply setblendmode exec grestore } bind def
 /rh.stone { 10 dict begin /sd exch def /h exch def /w exch def /y exch def /x exch def
   gsave [ [ 1 .10 ] [ 0 .07 ] ] { aload pop setalpha dup setgray 7000 mul /t_ exch def newpath

@@ -1,6 +1,7 @@
 %!PS
 % A BORROWED BLUE. Inkwell takes the blue out of the sky and paints a sea with it. Painted for three colours. 960 x 720
 %   pscat --png borrowed-blue.png gallery/borrowed-blue.ps
+save      % so that a page after this one is not printed in its colours
 << /PageSize [960 720] >> setpagedevice
 (lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run
 (lib/paints.ps) run (cast/inkwell/model.ps) run
@@ -77,4 +78,4 @@ gsave 462 48 translate 1.16 dup scale
      /handR [136 196 16 1 /hold] /armR -1 /holdR { 18 rotate 4 -4 translate inkwell.brush }
      /handL [-126 104 24 -1 /relax] /armL -1 /overL { inkwell.palette } >> inkwell.rest rh.pose inkwell.draw
 grestore
-showpage
+showpage restore

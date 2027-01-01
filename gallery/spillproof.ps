@@ -1,6 +1,7 @@
 %!PS
 % SPILLPROOF. A poster for a product that is not: one object, one ground, one word. Flat inks, no outline. 900 x 1260
 %   pscat --png spillproof.png gallery/spillproof.ps
+save      % so that a page after this one is not printed in its colours
 << /PageSize [900 1260] >> setpagedevice
 (lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run (lib/bijou.ps) run (lib/press.ps) run (cast/inkwell/model.ps) run
 /paper [.955 .885 .735] def /verm [.85 .29 .17] def /pruss [.17 .40 .55] def /blk [.10 .09 .10] def
@@ -29,4 +30,4 @@ paper { [ 423 200 1 421 187 3.4 428 176 1 ] rh.brush } rh.pull grestore
 paper rh.tone /Bijou rh.bijou 42 rh.inflate 132 scalefont setfont
 /w_ (SPILLPROOF) stringwidth pop 9 11 mul add def 450 w_ 2 div sub 5 add 1088 moveto 11 0 (SPILLPROOF) ashow
 /Bijou rh.bijou 24 rh.inflate 40 scalefont setfont /t_ (INKWELL'S DRAWING INK) def /w_ t_ stringwidth pop t_ length 1 sub 5 mul add def 450 w_ 2 div sub 52 moveto 5 0 t_ ashow
-0 0 900 1260 3 rh.stone showpage
+0 0 900 1260 3 rh.stone showpage restore

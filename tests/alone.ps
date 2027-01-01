@@ -1,0 +1,7 @@
+%!PS
+% A page in colour leaves the next page as it found it: greys print grey, no paints are chosen, and the stack is empty.
+/bad 0 def
+[ (gallery/one-red-cent.ps) (gallery/borrowed-blue.ps) (gallery/spillproof.ps) (gallery/colour-sheet.ps) (gallery/two-os.ps) ] { /nm exch def
+  nm run count /left exch def clear .5 setgray currentrgbcolor 3 { .5 sub abs 3 1 roll } repeat add add .001 gt
+  /rh.paints where { /rh.paints get length 0 gt or } if left 0 gt or { (FAIL left behind by ) print nm = /bad bad 1 add def } if } forall
+bad 0 eq { (alone: ok) = } if
