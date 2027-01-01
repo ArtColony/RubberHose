@@ -39,8 +39,9 @@
 /back_ << /lean 4 /hip [-16 96] /squash .96 /handL 122 84 136 34 -84 upper /handR 122 84 -84 grip /tip [136 34] >> address P def
 /hit_ << /lean 14 /hip [8 100] /handL 184 102 207 10 -56 upper /handR 184 102 -46 grip /tip [207 10] >> address P def
 /follow << /handL 184 102 234 34 -50 upper /tip [234 34] /gx 1 /gy -.4 /brow .9 /lid .4 /smile .2 /lean 4 /hip [6 108] /squash 1.06 >> hit_ P def
+/gather << /gx 1 /gy -.5 /smile .7 /brow .8 /lean -2 /hip [0 106] /backL false /handL [70 84 120 1 /hold] /armL -.3 /holdL { stick } /handR [112 120 -60 1 /relax] /armR -.5 /holdR null >> follow P def      % it goes back to its own hand across him
 /joy << /gx 1 /gy 0 /smile 1 /jaw .5 /brow .7 /lid .2 /lean -6 /hip [0 110] /squash 1.05 /backL false /handL [-104 92 180 1 /hold] /armL -1 /holdL { stick } /handR [116 176 -20 1 /open] /armR -1 /holdR null >> follow P def
-/hail << /jaw 0 /blink 1 /smile .8 /doff 1 /lean 14 /hip [0 98] /squash .98 /handR [110 118 -170 -1 /relax] >> joy P def
+/hail << /jaw 0 /blink 1 /smile .8 /doff .735 /lean 14 /hip [0 98] /squash .98 /handR [110 118 -170 -1 /relax] >> joy P def
 /done_ << /blink 0 /doff 0 /gx .9 /gy .1 /lean -3 /hip [0 104] >> hail P def
 /off_ << /turn -.6 /gx -.4 /gy .4 /smile .9 /lean 5 /tilt .2 /brow .5 /handL [-100 104 176 1 /hold] /handR [104 110 -170 -1 /relax] /footL [-34 21 0 -1] /footR [32 21 0 -1] /armR .8 >> done_ P def
 % ---- the clock: /drop he misses it, /stop the crook is round it, /strike, /plunk
@@ -49,7 +50,7 @@
   [4.6 4.9 listen /ease] [5.0 5.15 flip /snap] [5.25 5.5 listen /ease] [5.7 5.85 flip /snap] [drop .1 sub drop .06 add fumble /over]
   [6.75 7.3 reach /wind] [7.9 8.2 whew /ease] [8.5 9.0 drag_ /ease] [9.5 9.8 hears /ease] [10.2 10.5 sees /ease] [12.15 12.45 mine /ease] [13.2 13.6 well /ease]
   [14.1 14.35 over_ /ease] [14.35 14.65 address /ease] [14.95 15.3 back_ /ease] [15.36 strike hit_ /drop] [strike strike .2 add follow /snap]
-  [plunk .1 add plunk .35 add joy /over] [17.2 17.9 hail /ease] [18.7 19.3 done_ /ease] [19.5 19.9 off_ /ease] ] def
+  [plunk .05 add plunk .3 add gather /ease] [plunk .3 add plunk .65 add joy /over] [17.2 17.9 hail /ease] [18.7 19.3 done_ /ease] [19.5 19.9 off_ /ease] ] def
 /su { dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if } bind def
 /sm { su dup dup mul exch 2 mul 3 exch sub mul } bind def
 /tw { 3 dict begin /b_ exch def /a_ exch def a_ sub b_ a_ sub div sm end } bind def
