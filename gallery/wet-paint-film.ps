@@ -92,6 +92,7 @@
   /rh.boil dr 2 idiv 3 mod def
   % and where neither of them moves there is one drawing, as there would have been
   [ 4.4 4.95 5.8 6.6 7.15 7.55 8.76 9.0 14.15 14.5 17.0 99 ] tt within { /rh.boil 0 def } if
+  tt 13.0 ge tt 16.3 lt and { 480 360 translate 1.27 dup scale -480 -318 translate } if      % closer, for the thing he has been given
   /set { garret.set } cachedlayer
   % the moon wakes for the rude part, and stays up for the rest
   tt 4.3 ge tt 5.0 lt and tt 7.8 ge or { 1 garret.moon } if
@@ -179,7 +180,7 @@
 
 /scene {
   0 3.2 { titlecard now 2.8 ge { 0 0 960 720 480 400 2.8 3.2 /cubic-in tween 1 exch sub 640 mul rh.iris } if } during
-  3.2 22 { picture
+  3.2 22 { gsave picture grestore
     now .5 lt { 0 0 960 720 700 340 0 .5 /cubic-out tween 760 mul rh.iris } if
     now 17.8 ge { 0 0 960 720 500 300 17.8 18.4 /cubic-inout tween 1 exch sub 640 mul rh.iris } if } during
   filmprint { /fr now 12 mul floor def

@@ -60,7 +60,7 @@
     1 1 9 { 9 div /k_ exch def gsave .034 setalpha tn_ setgray newpath      % many thin coats, each a little smaller, so no edge dries hard
       [ 0 45 315 { /a_ exch def /r_ k_ sd_ a_ add rh.hash .5 mul .75 add mul def cx_ a_ cos rx_ mul r_ mul add cy_ a_ sin ry_ mul r_ mul add } for ] true rh.form rh.path fill grestore } for } forall
   40 400 210 480 5 corner.bricks 690 210 900 270 9 corner.bricks 300 440 420 490 3 corner.bricks
-  gsave 474 312 translate 2 rotate .8 dup scale corner.poster grestore
+  gsave 504 404 translate 2 rotate .5 dup scale corner.poster grestore
   % a cellar window and a drainpipe, for something to stand near
   gsave 62 0 translate [ /c 700 330 /c 700 452 /c 846 450 /c 846 328 ] .3 38 rh.wash
   gsave .8 setgray newpath 712 340 56 48 rectfill 778 340 56 48 rectfill 712 396 56 44 rectfill 778 396 56 44 rectfill
@@ -68,6 +68,31 @@
   [ /c 690 316 /c 690 332 /c 858 330 /c 858 314 ] .62 39 rh.wash grestore
   [ 926 196 8 927 350 8 925 520 8 ] .3 .9 rh.pencil [ 921 196 2 922 350 2 920 520 2 ] .62 .7 rh.pencil
   96 corner.walk
+} bind def
+/corner.along { % the same corner looking down Main Street: the wall goes away on the left, the road and the far side on the right
+  [ /c -20 260 /c -20 740 /c 980 740 /c 980 260 ] .34 41 rh.wash
+  [ /c 520 290 /c 520 420 /c 560 422 /c 560 462 /c 610 464 /c 610 430 /c 690 432 /c 690 486 /c 716 488 /c 716 440 /c 800 440 /c 800 290 ] .25 42 rh.wash
+  .7 setgray [ [ 572 436 ] [ 588 412 ] [ 702 452 ] [ 540 396 ] ] { aload pop newpath 7 10 rectfill } forall
+  % across the road: three fronts, each lower and nearer the middle than the last, with somebody still up
+  [ /c 984 150 /c 984 668 /c 884 616 /c 884 196 ] .27 43 rh.wash [ /c 888 196 /c 888 560 /c 812 526 /c 812 228 ] .31 44 rh.wash [ /c 816 226 /c 816 494 /c 752 470 /c 752 254 ] .26 45 rh.wash
+  [ [ 872 566 .5 930 594 4 984 622 5 ] ] { .5 .8 rh.pencil } forall
+  .78 setgray [ [ 906 470 26 44 14 ] [ 944 486 26 48 15 ] [ 906 350 26 44 9 ] [ 832 428 17 32 9 ] [ 858 440 17 34 9 ] [ 774 400 12 24 6 ] ] { aload pop /rs_ exch def /wh_ exch def /ww_ exch def /wy_ exch def /wx_ exch def
+    newpath wx_ wy_ moveto ww_ rs_ .8 mul rlineto 0 wh_ rlineto ww_ neg rs_ -.8 mul rlineto closepath fill } forall
+  % the wall, all its courses running to one point behind him
+  [ /c -20 20 /c -20 704 /c 548 394 /c 548 262 ] .46 46 rh.wash
+  [ /c -20 700 /c -20 742 /c 552 402 /c 552 388 ] .60 47 rh.wash
+  /to_ { /ty_ exch def /tx_ exch def /k_ tx_ 650 sub -670 div def tx_ 300 ty_ 300 sub k_ mul add } bind def   % a point of the wall: x, and its height were it at the edge of the frame
+  [ [ 20 220 600 ] [ 40 250 556 ] [ 10 200 512 ] [ 330 470 610 ] [ 346 480 556 ] [ 400 500 500 ] ] { aload pop /hh_ exch def /xb_ exch def /xa_ exch def
+    [ xa_ hh_ to_ .6 xa_ xb_ add 2 div hh_ to_ 1.6 xb_ hh_ to_ .6 ] .2 .55 rh.pencil } forall
+  [ [ 70 600 556 ] [ 150 600 556 ] [ 110 556 512 ] [ 370 610 556 ] [ 430 610 556 ] ] { aload pop /hb_ exch def /ha_ exch def /xx_ exch def [ xx_ ha_ to_ .8 xx_ hb_ to_ 1.4 ] .2 .5 rh.pencil } forall
+  % pavement, kerb and road, to the same point
+  [ /c -20 -20 /c -20 24 /c 548 264 /c 640 296 /c 662 296 /c 940 -20 ] .56 48 rh.wash
+  gsave 640 74 translate 1.1 .8 scale [ -250 6 -190 50 -20 62 170 66 236 30 240 -20 130 -56 -40 -60 -190 -40 ] true rh.form .74 49 rh.wash
+    [ [ -120 26 .5 0 34 6 150 24 .5 ] [ -60 -26 .5 60 -32 7 170 -20 .5 ] ] { .88 .3 rh.pencil } forall grestore
+  [ /c 658 298 /c 672 298 /c 984 -20 /c 926 -20 ] .68 50 rh.wash
+  [ /c 670 298 /c 760 262 /c 984 152 /c 984 -20 /c 980 -20 ] .30 51 rh.wash
+  [ [ 548 262 .5 260 138 1.6 60 52 1.6 ] [ 330 60 .5 452 160 1.2 560 240 .5 ] [ 280 172 .5 440 166 1.3 770 170 .5 ] ] { .2 .5 rh.pencil } forall
+  gsave 928 66 translate 1.12 dup scale corner.lamp grestore
 } bind def
 /corner.crate { % the gaming table: a soap box, stood on end; origin at the middle of its foot
   [ /c -46 0 /c -48 92 /c 48 92 /c 46 0 ] true rh.form .62 4.6 { [ [ -50 30 1 0 31 2 50 30 1 ] [ -50 62 1 0 61 2 50 62 1 ] ] { .2 .8 rh.pencil } forall

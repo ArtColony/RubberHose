@@ -6,8 +6,8 @@
   ["workshop", "The workshop", "What the pictures are made with."]
  ],
  "items": [
-  {"id": "sure-thing", "section": "pictures", "title": "A Sure Thing", "video": true, "poster": 39.17, "source": "gallery/sure-thing-film.ps", "score": "score/sure-thing.ps",
-   "alt": "An owl touches the single spot on the face of a die in a straw hat, and a large 1 pops up", "text": "Lucky bets the Professor he cannot name the side that faces him. The Professor names it. 57 seconds."},
+  {"id": "sure-thing", "section": "pictures", "title": "A Sure Thing", "video": true, "poster": 31.25, "source": "gallery/sure-thing-film.ps", "score": "score/sure-thing.ps",
+   "alt": "A die in a straw hat throws up his hands over a six while an owl with a book looks him over", "text": "Lucky bets the Professor he cannot name the side that faces him. The Professor names it. 57 seconds."},
   {"id": "wet-paint", "section": "pictures", "title": "Wet Paint", "video": true, "poster": 12.85, "source": "gallery/wet-paint-film.ps", "score": "score/wet-paint.ps",
    "alt": "An ink bottle in a beret leaps in the air beside his easel", "text": "Inkwell paints a modest likeness of himself, and it has opinions. 22 seconds."},
   {"id": "den", "section": "elsewhere", "title": "A Night at the Den", "video": true, "poster": 27, "source": "gallery/den-film.ps", "score": "score/den.ps",

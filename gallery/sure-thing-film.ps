@@ -19,7 +19,9 @@
 /bark2 << /turn -.4 /gx -.4 /jaw .15 /lean 5 /handL [-122 132 62 1 /open] >> bark1 P def
 /bored << /turn .2 /gx -.2 /gy .1 /jaw 0 /smile -.1 /lid -.5 /brow .1 /asym .3 /lean 6 /hip [-4 100] /handL [-92 86 186 1 /relax] /armL -1 >> bark1 P def
 /spots << /turn 1 /gx 1 /gy .1 /lid .6 /brow .8 /jaw .1 /smile .3 /lean -4 /squash 1.06 /hip [0 108] /handL [-108 120 170 1 /open] >> bored P def
-/blinks_ << /blink 1 /squash .9 /hip [-4 94] /lean 9 >> bored P def   % down, before he goes up
+/glance << /gx 1 /gy .15 /lid -.2 >> bored P def                 % his eyes find a customer first,
+/spots0 << /handL [-98 96 180 1 /relax] /armL -.6 >> spots P def   % then he turns, and only then opens his hand
+/blinks_ << /blink 1 /squash .9 /hip [-4 94] /lean 9 >> glance P def   % down, before he goes up
 /sly << /grin 1 /lid -.25 /brow .3 /asym .6 /lean -13 /squash 1 /hip [6 102] /handL [-66 92 -84 1 /fist] /armL -1 >> spots P def
 /pitch1 << /grin 0 /jaw .7 /smile .8 /lid .1 /brow .7 /asym 0 /lean -7 /handL [-26 112 -52 1 /point] /armL -1 >> sly P def
 /pitch2 << /jaw .2 /lean -14 /handL [-96 150 -50 1 /open] /armL 1 /brow .4 >> pitch1 P def
@@ -34,7 +36,7 @@
 /wind << /turn -.6 /gx -.4 /lean 16 /squash .78 /hip [-10 76] /handL [-108 60 150 1 /fist] /handR [40 78 -90 -1 /fist] /jaw 0 /press .8 >> boil1 P def
 /six << /at [360 86] /spin 210 /turn 0 /grin 1 /press 0 /brow .8 /lid .1 /gx 0 /lean 5 /squash 1.05 /hip [0 108] /handL [-96 208 18 1 /open] /handR [96 208 -18 -1 /open] /armL .7 /armR -.7 >> boil1 P def
 /six2 << /lean -5 /hip [0 100] /squash .97 /handL [-112 186 32 1 /open] /handR [112 186 -32 -1 /open] >> six P def
-/hero [ [0 0 bark1 /cut] [.5 .65 bark2 /ease .2] [1.05 1.2 bark1 /snap .2] [1.6 1.75 bark2 /ease .2] [2.2 2.6 bored /ease] [2.82 2.98 blinks_ /ease] [2.98 3.27 spots /over .2] [3.9 4.1 sly /over .2]
+/hero [ [0 0 bark1 /cut] [.5 .65 bark2 /ease .2] [1.05 1.2 bark1 /snap .2] [1.6 1.75 bark2 /ease .2] [2.2 2.6 bored /ease] [2.66 2.72 glance /snap] [2.88 3.02 blinks_ /ease] [3.02 3.26 spots0 /over] [3.34 3.6 spots /over .2] [3.9 4.1 sly /over .2]
   [5.3 5.5 pitch1 /snap .2] [5.75 5.9 pitch2 /ease .2] [6.1 6.2 pitch1 /snap .2] [8.6 8.7 waits /snap]
   [12.7 12.85 rub /over] [13.7 13.95 anti /ease] [15.3 15.4 ta /over] [15.9 16.15 nose /ease] [16.75 16.9 again /snap .2] [17.2 17.35 anti /ease]
   [18.0 18.1 ta /over] [18.4 18.5 nose /snap] [18.8 18.95 anti /ease] [19.55 19.6 nose /over] [19.95 20.05 anti /ease] [20.6 20.65 nose /over]
@@ -77,8 +79,8 @@
 /f5b << /turn -.4 /gx -.9 /gy .1 >> f5 P def   % there it goes
 /f5c << /lean 7 /squash .84 /hip [0 80] /gx -.7 >> f5b P def        % he goes on sinking while he watches it go
 /f5d << /blink 1 /squash .74 /hip [0 70] /lean 2 /gx -.4 >> f5c P def
-/f6 << /turn -.2 /gx -.3 /gy .7 /lid .5 /brow .7 /smile -.1 /squash 1 /hip [0 102] /handR [96 150 -20 -1 /open] /armR -.9 >> f5 P def
-/f7 << /gx .8 /gy .1 /lid 0 /brow .4 /smile .2 /handR [82 128 6 -1 /hold] >> f6 P def
+/f6 << /turn -.2 /gx .1 /gy .9 /lid .5 /brow .7 /smile -.1 /squash 1 /hip [0 102] /handR [122 214 -14 -1 /open] /armR -.7 >> f5 P def
+/f7 << /gx .8 /gy .8 /lid .2 /brow .6 /smile .2 /squash .95 /hip [0 96] /handR [120 200 -8 -1 /hold] >> f6 P def
 /f8 << /turn 0 /gx 0 /gy 0 /grin 1 /lid -.2 /brow .7 /asym .7 /lean -8 /handR [98 168 -10 -1 /hold] >> f7 P def
 /f9 << /grin 0 /press .7 /smile .2 /blink 1 /squash .7 /hip [0 72] /lean 0 /handL [-96 70 150 1 /fist] /handR [96 70 -150 -1 /fist] >> f8 P def
 /f10 << /blink 0 /press 0 /gy -1 /squash 1 /hip [0 102] /smile -.05 /lid .3 /turn .35 /brow .5 /armL -.7 /armR .7 /handL [-96 90 170 1 /open] /handR [96 90 -170 -1 /open] >> f9 P def
@@ -126,6 +128,7 @@
   /rl exch def /t_ exch def /hit false def rl { aload pop /tn exch def /ht exch def /y1 exch def /x1 exch def /y0 exch def /x0 exch def /b exch def /a exch def
     t_ a ge t_ b lt and { /u t_ a sub b a sub div def /rx x0 x1 x0 sub u mul add def /ry y0 y1 y0 sub u mul add u 1 u sub mul 4 mul ht mul add def /ra tn 360 mul u mul def /hit true def exit } if } forall hit } bind def
 /tucked << /hat false /grin 1 /blink 1 /squash .84 /hip [0 0] /handL [-58 34 -100 1 /fist] /handR [58 34 100 -1 /fist] /footL [-24 -16 14 -1] /footR [24 -16 -14 1] >> l0 P def
+/aloft { rx 82 64 ry 86 sub 430 div 1 exch sub mul rh.bar } bind def     % his shadow stays on the pavement, and shrinks
 /cube { % at rx ry, turned ra; on the first drawing his arms and legs are still going in
   t_ a sub .084 lt { gsave rx ry 40 add translate tucked lucky.draw grestore } { cube1 } ifelse } bind def
 /cube1 {
@@ -175,13 +178,13 @@
     [ 16.5 18.3 19.45 20.7 ] { /pt_ exch def tt pt_ .25 sub ge tt pt_ lt and { gsave tt pt_ .25 sub sub .25 div 52 mul 26 sub 106 translate 2 corner.coins grestore } if } forall
   grestore
   % Lucky, or the die he is when he rolls
-  tt rolls rolling { cube } {
+  tt rolls rolling { aloft cube } {
     tt wild rolling { gsave cube grestore } {
       tt 23.1 ge tt 24.75 lt and not { him stand } if } ifelse } ifelse
   passing not { it hstand } if
   % his hat waits in the air
-  [ [13.95 15.3 150] [17.35 18.0 110] [18.95 19.55 90] [20.05 20.6 80] ] { aload pop /ht exch def /b exch def /a exch def
-    tt a ge tt b lt and { /u tt a sub b a sub div def gsave 262 304 u 1 u sub mul 4 mul ht 150 add mul add translate u 720 mul 180 mul 180 div 10 add u .9 gt { pop 9 } if rotate 1.12 dup scale lucky.boater grestore } if } forall
+  [ [13.95 15.3 190] [17.35 18.0 160] [18.95 19.55 140] [20.05 20.6 120] ] { aload pop /ht exch def /b exch def /a exch def
+    tt a ge tt b lt and { /u tt a sub b a sub div def gsave 262 304 1 u 2 mul 1 sub abs dup dup mul mul sub ht 150 add mul add translate u 720 mul 180 mul 180 div 10 add u .9 gt { pop 9 } if rotate 1.12 dup scale lucky.boater grestore } if } forall
   262 84 14.75 30 3 puffat 262 84 15.3 34 4 puffat 262 84 18.0 30 5 puffat 262 84 19.55 30 6 puffat 262 84 20.6 30 7 puffat
   [ 15.5 18.1 19.6 20.65 ] { /q exch def 262 408 q (1) pop1 } forall
   [ 15.4 18.05 19.55 20.6 ] { /q exch def tt q ge tt q .35 add lt and { gsave 264 256 translate tt q sub .35 div 104 156 12 rh.burst grestore } if } forall
@@ -209,7 +212,7 @@
   s .73 lt { it hstand } if
   gsave 526 92 translate still_ corner.crate end s 6.85 lt { gsave 26 106 translate 8 s 6.35 sub .06 div cvi dup 0 lt { pop 0 } if dup 7 gt { pop 7 } if sub corner.coins grestore } if grestore
   s 7.65 ge { /it it dup s 7.65 sub 1.22275 add 1.34 40 26 -1 rh.strut /footL s 7.65 sub .13 div walkin def } if
-  s bestof rolling { cube gsave 360 304 s 12.5 sub 1.2 div dup 1 exch sub mul 440 mul add translate s 12.5 sub 600 mul rotate grestore } { him stand } ifelse
+  s bestof rolling { aloft cube gsave 360 304 s 12.5 sub 1.2 div dup 1 exch sub mul 440 mul add translate s 12.5 sub 600 mul rotate grestore } { him stand } ifelse
   s .73 ge s 11.2 lt and { it hstand } if
   % his winnings come when they are called
   0 1 7 { /q exch def s 6.35 q .06 mul add ge s 6.85 q .06 mul add lt and { /u s 6.35 q .06 mul add sub .5 div def
@@ -217,7 +220,7 @@
   % the last one stands on the brim and thinks about it
   s 7.27 ge s 7.6 lt and { gsave 254 246 s 7.5 gt { 10 sub } if translate 0 0 12 12 s 7.27 sub 1400 mul cos abs .8 mul .16 add mul exch pop 12 rh.oval gsave 1 setgray fill grestore rh.ink rh.tone 2.6 setlinewidth stroke grestore } if
   % one coin, for his trouble
-  s 7.75 ge s 8.6 lt and { /u s 7.75 sub .85 div def gsave 110 332 u mul add 240 u 1 u sub mul 520 mul add 30 u mul add translate u 900 mul rotate 0 0 13 13 u 720 mul cos abs .7 mul .3 add mul rh.oval gsave 1 setgray fill grestore rh.ink rh.tone 2.6 setlinewidth stroke grestore } if
+  s 7.75 ge s 8.6 lt and { /u s 7.75 sub .85 div def gsave 110 384 u mul add 240 u 1 u sub mul 620 mul add 104 u mul add translate u 900 mul rotate 0 0 13 13 u 720 mul cos abs .7 mul .3 add mul rh.oval gsave 1 setgray fill grestore rh.ink rh.tone 2.6 setlinewidth stroke grestore } if
   s 8.6 ge s 12.4 lt and { gsave him /at get aload pop translate him /handR get dup 0 get exch 1 get translate him /handR get 2 get rotate 0 50 translate 0 0 12 13 rh.oval gsave 1 setgray fill grestore rh.ink rh.tone 2.6 setlinewidth stroke [ 0 -5 1 0 5 1 ] rh.brush grestore } if
   % the blow: the wing's smear, the smack, and the air going round after him
   s 1.45 ge s 1.62 lt and { gsave .97 setgray s 1.5 lt { 200 110 296 190 -34 26 } { 214 118 318 300 -70 30 } ifelse rh.swish grestore } if
@@ -232,10 +235,9 @@
   s 14.75 ge s 16.88 lt and { gsave -130 86 translate lastword s rh.play hoot.draw grestore } if grestore
 } bind def
 
-/reverse { % over his shoulder: the same street, and the side of Lucky that faces him. It has one spot
+/reverse { % over his shoulder, along the street, for that is the way he looks: the side of Lucky that faces him has one spot
   /u t2 def
-  /rstill { still_ 342 316 1.42 lens corner.set 92 100 translate corner.lamp end } cachedlayer
-  gsave 342 316 1.42 lens 640 92 translate still_ corner.crate end -26 106 translate 8 corner.coins grestore
+  /rstill { still_ corner.along 508 136 translate .82 dup scale corner.crate -30 106 translate 8 corner.coins end } cachedlayer
   gsave 652 60 translate 1.5 dup scale 0 -4 64 rh.bar
     /mine << /at [0 0] /spin 0 /turn 0 /lean 0 /grin 1 /blink 1 /lid 0 /handL [-108 176 22 1 /open] /handR [108 176 -22 -1 /open] >> six P def
     [ [0 0 mine /cut] [.12 .3 << /squash .97 /hip [0 100] >> mine P /ease] [.34 .42 << /grin 0 /press 1 /smile 0 /squash .92 /hip [0 94] >> mine P /ease]
