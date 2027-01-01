@@ -38,7 +38,8 @@ def probe(p):
 
 def fresh(k):
     f = B / f"{k}.src"
-    assert f.is_file() and f.read_text().strip() == NOW, f"{k} was drawn from older files: run scripts/render.sh"
+    if not f.is_file() or f.read_text().strip() != NOW:
+        raise SystemExit(f"{k} was drawn from older files: run scripts/render.sh")
 
 
 def size(png):

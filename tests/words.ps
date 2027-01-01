@@ -155,7 +155,8 @@ Cast { aload pop /dr exch def /Q exch def (in paint) 0 { /rh.paints rh.castpaint
 (the press leaves plain ink behind) 0 { [0 0 1] { currentblendmode /Multiply ne { stop } if } rh.overprint currentblendmode /Normal ne { stop } if } expect
 (a stone is opaque whatever came before) 0 { gsave .2 setalpha /Multiply setblendmode [1 0 0] { currentblendmode /Normal ne currentalpha 1 ne or { stop } if } rh.pull grestore } expect
 /seen_ 0 def { { } { /seen_ seen_ 1 add def } rh.card } { /seen_ seen_ 10 add def } rh.card (a card inside a card) seen_ 11 eq say
-rh.ink /ink_ exch def /sepia rh.stock rh.stops /st_ exch def /twostrip rh.process null rh.process (a process taken off gives the stock back) rh.stops st_ eq say /silver rh.stock /rh.ink ink_ def
+rh.ink /ink_ exch def /sepia rh.stock rh.stops /st_ exch def rh.ink /ik_ exch def /twostrip rh.process null rh.process (a process taken off gives the stock and the ink back) rh.stops st_ eq rh.ink ik_ eq and say
+/twostrip rh.process (lib/stock.ps) run null rh.process (and so it does if the file is loaded again meanwhile) rh.stops st_ eq rh.ink ik_ eq and say /silver rh.stock /rh.ink ink_ def
 (lib/stock.ps) run (lib/stock.ps) run /rh.ink ink_ def /twostrip rh.process [1 0 0] rh.tone currentrgbcolor pop pop (loading the stock twice prints once) exch .86 sub abs .01 lt say null rh.process
 (card) 0 { { S rh.path } { 20 20 5 rh.pinhole } rh.card } expect (joint) 0 { 9 9 30 { { S rh.path } { } rh.card } rh.joint } expect (tissue) 0 { S [.4 .3 .6] .4 rh.tissue } expect
 hootcard.rest { pop /ch exch def [ -1 0 1 40 ] { /v exch def (hoot in card) 0 { << ch v >> hootcard.rest rh.pose hootcard.draw } expect } forall } forall
