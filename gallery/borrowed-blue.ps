@@ -1,0 +1,81 @@
+%!PS
+% A BORROWED BLUE. Inkwell takes the blue out of the sky and paints a sea with it. Painted for three colours. 960 x 720
+%   pscat --png borrowed-blue.png gallery/borrowed-blue.ps
+<< /PageSize [960 720] >> setpagedevice
+(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run
+(lib/paints.ps) run (cast/inkwell/model.ps) run
+/threestrip rh.process
+/blue [.22 .46 .94] def /blue.deep [.13 .32 .82] def /blue.pale [.58 .76 .98] def
+/sage [.58 .69 .60] def /sage.deep [.42 .53 .47] def /apricot [.92 .68 .50] def /umber [.44 .30 .24] def /wood [.72 .48 .33] def /cream [1 .96 .85] def /butter [.99 .84 .36] def
+/rh.paints << /inkwell:beret butter /inkwell:bow [.80 .30 .20] /inkwell:wet blue /inkwell:dab1 [.99 .84 .36] /inkwell:dab2 [.50 .66 .38] /inkwell:dab3 [.80 .30 .20] /inkwell:dab4 cream /inkwell:dab5 [.92 .68 .50] /inkwell:board [.80 .58 .38] /inkwell:vane [.86 .80 .70] /inkwell:lip [.82 .86 .74] >> rh.castpaints rh.repaint def
+/cloud { [ -40 0 -44 16 -28 26 -16 40 6 42 18 28 36 26 42 8 30 -4 0 -6 ] true rh.form newpath rh.path fill } bind def
+
+% ---- the room
+[ /c -20 150 /c -20 740 /c 980 740 /c 980 150 ] sage 201 rh.wash
+gsave apricot rh.tone .34 setalpha newpath [ /c 430 240 /c 430 660 /c 980 560 /c 980 150 /c 700 150 ] true rh.form rh.path fill grestore        % the day, across the far wall
+[ /c -20 740 /c -20 600 /c 150 740 ] sage.deep 202 rh.wash
+[ /c 980 740 /c 980 626 /c 820 740 ] sage.deep 203 rh.wash
+[ /c -20 578 /c -20 604 /c 146 742 /c 176 742 ] umber 204 rh.wash  [ /c 980 604 /c 980 630 /c 824 742 /c 794 742 ] umber 205 rh.wash
+[ /c -20 -20 /c -20 206 /c 980 206 /c 980 -20 ] wood 206 rh.wash
+gsave newpath -20 -20 1000 226 rectclip
+  gsave [1 .87 .62] rh.tone .50 setalpha newpath [ [ /c 250 190 /c 352 190 /c 430 112 /c 306 112 ] [ /c 364 190 /c 466 190 /c 566 112 /c 444 112 ] [ /c 316 102 /c 440 102 /c 520 16 /c 378 16 ] [ /c 454 102 /c 578 102 /c 690 16 /c 534 16 ] ] { 63 rh.rough rh.path } forall fill grestore
+  -9 1 9 { /k exch def [ 480 k 62 mul add 206 .5 480 k 92 mul add 90 1.2 480 k 128 mul add -20 1.6 ] umber .5 rh.pencil } for grestore
+[ /c -20 200 /c -20 220 /c 980 220 /c 980 200 ] umber 207 rh.wash
+
+% ---- the window: where the brush has been there is only paper
+[ /c 104 292 /c 100 664 /c 426 670 /c 422 290 ] wood 208 rh.wash
+gsave newpath 120 306 moveto 116 650 lineto 410 656 lineto 406 304 lineto closepath clip newpath
+  [ /c 110 300 /c 110 660 /c 416 660 /c 416 300 ] cream 209 rh.wash
+  blue.pale rh.tone newpath [ 106 664 106 560 150 540 196 566 236 604 300 612 360 640 420 636 424 670 260 676 ] true rh.form rh.path fill     % the last of it, up in the corner
+  blue rh.tone newpath [ 106 664 108 604 150 590 190 618 240 640 312 646 380 664 300 676 ] true rh.form rh.path fill
+  [ [ 112 540 .5 150 520 3 214 548 6 268 586 .6 ] [ 120 512 .5 190 506 2.4 268 548 4 330 590 .5 ] [ 290 590 .5 340 604 3 408 610 .5 ] ] { blue.pale .8 rh.pencil } forall
+  % roofs across the way, with the sun on them
+  [ /c 110 300 /c 110 372 /c 150 398 /c 192 372 /c 196 348 /c 236 348 /c 236 404 /c 262 404 /c 262 364 /c 306 384 /c 352 352 /c 416 366 /c 416 300 ] [.82 .52 .38] 210 rh.wash
+  [ /c 110 300 /c 110 334 /c 170 350 /c 226 320 /c 300 342 /c 350 318 /c 416 338 /c 416 300 ] [.66 .38 .30] 211 rh.wash
+grestore
+[ [ 263 304 4.6 262 480 5.2 264 656 4.6 ] [ 118 476 4.4 264 478 4.6 408 476 4.4 ] ] { wood .95 rh.pencil } forall
+[ /c 88 274 /c 90 296 /c 438 294 /c 440 272 ] umber 212 rh.wash
+% a jam jar of sunflowers on the sill, for the yellow
+gsave 142 294 translate
+  [ [ -6 30 2 -12 76 2.2 -20 108 2 ] [ 4 30 2 12 62 2.2 24 88 2 ] ] { [.36 .50 .28] .95 rh.pencil } forall
+  [ [ -20 112 1 ] [ 26 92 .84 ] ] { aload pop /s_ exch def gsave translate s_ dup scale
+    [ 0 1 11 { /a_ exch 30 mul def [ a_ cos 11 mul a_ sin 11 mul 5 a_ cos 20 mul a_ sin 20 mul 5.4 a_ cos 30 mul a_ sin 30 mul .8 ] } for ] butter 2.6 rh.tuft umber rh.tone 0 0 11 11 rh.disc grestore } forall
+  [ /c -18 0 -20 30 /c -14 44 /c 14 44 20 30 /c 18 0 ] true rh.form [.86 .90 .80] 3.4 { [.64 .74 .66] rh.tone newpath -24 -2 48 24 rectfill 1 setgray [ -11 8 .8 -12 22 2.2 -11 36 .8 ] rh.brush } rh.celwith grestore
+
+% ---- the easel, and the sea
+/sea.canvas [ /c -116 0 /c -120 236 /c 120 244 /c 116 -6 ] true rh.form def
+gsave 764 58 translate 1.34 dup scale
+  [ [ 20 322 4 60 150 5 96 18 4.6 ] ] umber 4 rh.fuse
+  [ [ -14 394 4.4 -44 180 5.4 -84 -4 5 ] [ 10 394 4.4 36 180 5.4 72 -12 5 ] ] wood 4.4 rh.fuse
+  [ [ -112 118 6 0 114 6.4 110 116 6 ] ] wood 4.4 rh.fuse
+  gsave 0 126 translate -1.5 rotate sea.canvas cream 5 {
+      blue rh.tone newpath [ -130 -10 -130 112 -84 124 -40 108 6 120 48 104 66 84 60 50 84 30 78 -10 ] true rh.form rh.path fill
+      blue.deep rh.tone newpath [ -130 -10 -130 48 -80 62 -30 44 20 54 48 34 54 -10 ] true rh.form rh.path fill
+      [ [ -116 92 .5 -92 100 3 -62 88 .5 ] [ -52 82 .5 -24 92 3 8 82 .5 ] [ -104 30 .5 -74 40 3.4 -40 28 .5 ] [ -30 22 .5 -4 32 3 26 22 .5 ] ] { blue.pale .95 rh.pencil } forall
+      % dry bristle marks where it runs out
+      [ [ 48 100 4 76 104 2.4 98 100 .4 ] [ 56 78 4 82 80 2.2 104 76 .4 ] [ 58 54 4 88 52 2 100 50 .4 ] [ 66 30 4 86 28 2 96 28 .4 ] ] { blue .9 rh.pencil } forall
+      % the little white cloud has come along, and found work as a sail
+      gsave 2 122 translate [ /c -2 4 4 34 /c 4 66 30 34 /c 38 8 16 2 ] true rh.form 1 3.6 rh.cel  [ /c -6 8 /c -6 54 -20 30 /c -26 10 ] true rh.form 1 3.2 rh.cel
+        [ /c -30 0 0 -3 /c 42 1 30 -14 0 -18 -20 -14 ] true rh.form [.80 .30 .20] 3.6 rh.cel grestore
+    } rh.celwith grestore
+  [ [ -8 374 7 6 374 7 ] ] umber 4.4 rh.fuse
+grestore
+
+% ---- the loan itself: one long wet stroke from the sky to the canvas
+/long { [ 262 604 3 330 596 20 420 548 30 520 470 30 590 404 27 640 352 20 672 322 7 ] } def
+gsave umber rh.tone .0 setalpha grestore
+blue rh.tone long rh.brush
+[ [ 300 612 .6 400 574 5 510 494 6 606 404 .6 ] [ 330 590 .6 430 530 3 540 440 3.4 626 356 .6 ] ] { blue.pale .9 rh.pencil } forall
+[ [ 300 590 .6 400 542 3.4 500 466 4 592 378 .6 ] [ 420 566 .6 520 486 2.6 620 384 .6 ] ] { blue.deep .75 rh.pencil } forall
+[ [ 262 612 1 226 620 2.6 196 616 .4 ] [ 268 598 1 236 600 3 200 590 .4 ] [ 276 588 1 250 582 2.4 222 570 .4 ] ] { blue .9 rh.pencil } forall      % bristles leaving the sky
+[ [ 452 486 6 9 ] [ 470 462 4 6 ] [ 556 398 5 8 ] ] { aload pop blue rh.tone rh.disc } forall
+
+% ---- and the borrower
+gsave umber rh.tone .5 setalpha newpath 470 46 150 15 rh.oval fill grestore
+gsave 462 48 translate 1.16 dup scale
+  << /turn .8 /gx .75 /gy .5 /smile .9 /jaw .35 /brow .55 /tilt -.4 /lean 10 /squash 1.06 /hip [0 94] /drag 4 /plume 52
+     /footL [-46 22 0 -1] /legL .5 /footR [52 22 0 1] /legR -.5
+     /handR [136 196 16 1 /hold] /armR -1 /holdR { 18 rotate 4 -4 translate inkwell.brush }
+     /handL [-126 104 24 -1 /relax] /armL -1 /overL { inkwell.palette } >> inkwell.rest rh.pose inkwell.draw
+grestore
+showpage

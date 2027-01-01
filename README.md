@@ -32,7 +32,7 @@ Run from the project root; programs load `lib/` by relative path, and psanim rea
 | `lib/` | The library. [docs/design.md](docs/design.md) lists each file and why it is so |
 | `cast/inkwell`, `cast/lucky`, `cast/hoot`, `cast/letters` | Original characters, and an alphabet with arms and legs |
 | `cast/felix`, `cast/bimbo` | Classic characters; read [docs/rights.md](docs/rights.md) before using them |
-| `gallery/` | Model sheets, the films, and pages for the brushes, print stocks, lettering and motion |
+| `gallery/` | Model sheets, the films, the pictures in colour ([why they look so](docs/styles.md)), and pages for the brushes, print stocks, lettering and motion |
 | `score/` | The music and effects for the films, played by `scripts/band.py` |
 | [`skills/`](skills/README.md) | Six guides for an agent or a person: characters, acting, painting, lettering, packaging, review. [docs/tutorial.md](docs/tutorial.md) uses them all once |
 | `adapters/psavatar` | Lets psavatar's live performances drive our figures, there and in GamingDen |

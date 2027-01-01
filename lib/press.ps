@@ -1,0 +1,14 @@
+%!PS
+% RubberHose press: posters and cards printed from flat inks, one stone at a time. Needs lib/ink.ps, lib/scene.ps.
+% There are no outlines and no tones here: shape against shape, and white is the paper.
+%
+%   ink {shapes} rh.pull -        one stone: everything the shapes fill, in this ink, opaque
+%   ink {shapes} rh.overprint -   the same in transparent ink: where it crosses another the two make a third
+%   x y w h seed rh.stone -       the stone's grain, over finished work: pinholes where the ink did not take
+/rh.pull { gsave exch rh.tone exec grestore } bind def
+/rh.overprint { gsave exch rh.tone /Multiply setblendmode exec grestore } bind def
+/rh.stone { 10 dict begin /sd exch def /h exch def /w exch def /y exch def /x exch def
+  gsave [ [ 1 .10 ] [ 0 .07 ] ] { aload pop setalpha dup setgray 7000 mul /t_ exch def newpath
+    0 1 w h mul 150 div cvi { /q_ exch 3 mul sd 91 mul add t_ add def
+      q_ rh.hash w mul x add q_ 1 add rh.hash h mul y add moveto /r_ q_ 2 add rh.hash dup mul 2.2 mul .4 add def r_ 0 rlineto 0 r_ rlineto r_ neg 0 rlineto closepath } for fill } forall
+  grestore end } bind def

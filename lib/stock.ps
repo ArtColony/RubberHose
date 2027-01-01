@@ -7,7 +7,8 @@
 %   /name rh.stock -     /silver (as drawn)  /sepia  /night (a blue tint)  /twocolour
 % The tints follow silent practice; /twocolour is an approximation, by eye, of the orange-red
 % and blue-green processes of about 1930, not a measured reproduction of any of them.
-% Add your own to rh.stocks: stops of [grey r g b], dark to light. [r g b] tones pass untouched.
+% Add your own to rh.stocks: stops of [grey r g b], dark to light. [r g b] tones pass untouched
+% by a stock; for work painted in colour use a process, below.
 
 /rh.stocks <<
   /silver    [ [0 0 0 0] [1 1 1 1] ]
@@ -23,5 +24,42 @@
   /u b 0 get a 0 get sub dup 0 eq { pop 0 } { g a 0 get sub exch div } ifelse def
   1 1 3 { dup a exch get exch b exch get 1 index sub u mul add } for end
 } bind def
-/setgray { rh.develop setrgbcolor } bind def
-/rh.stock { rh.stocks exch get /rh.stops exch def /rh.ink [ 0.05 rh.develop ] def } bind def
+
+% COLOUR. Paint in colour ([r g b] tones, or named paints: see rh.paints in lib/ink.ps), then choose how
+% the negative was made and printed:
+%   /name rh.process -     null (off)  /threestrip  /twostrip  /cinecolour
+% A process is the print's colour at the eight corners of what the lens can see, in the order
+% [ black  red  green  yellow  blue  magenta  cyan  white ], with everything between them mixed.
+% /threestrip keeps every hue, with a print's ink and ivory for black and white. The two-colour
+% processes saw only two things, a red record and a green one, so yellow and white differ only as
+% far as the green filter let blue through: that is why they have no yellow, violet or leaf green to give.
+% All of them are approximations by eye and not measurements of any print.
+/rh.processes <<
+  /threestrip [ [.105 .10 .125] [.89 .15 .09] [.12 .57 .19] [1 .84 .16] [.07 .19 .74] [.70 .18 .52] [.15 .69 .87] [1 .965 .88] ]
+  /twostrip   { .72 .28 [ [.095 .105 .10] [.86 .33 .21] [.09 .56 .54] [1 .957 .87] ] rh.twocolour }
+  /cinecolour { .58 .42 [ [.085 .11 .13] [.88 .35 .18] [.15 .50 .62] [.985 .955 .90] ] rh.twocolour }
+>> def
+% r g b gshare bshare [ink red cool white] rh.twocolour r g b
+/rh.twocolour {
+  10 dict begin /q_ exch def /kb_ exch def /kg_ exch def
+  kb_ mul exch kg_ mul add /v_ exch def /u_ exch def      % the two records: u through red glass, v through green
+  0 1 2 { /i_ exch def
+    q_ 0 get i_ get 1 u_ sub mul q_ 1 get i_ get u_ mul add 1 v_ sub mul
+    q_ 2 get i_ get 1 u_ sub mul q_ 3 get i_ get u_ mul add v_ mul add } for end
+} bind def
+% r g b [eight corners] rh.cube r g b
+/rh.cube {
+  10 dict begin /q_ exch def /b_ exch def /g_ exch def /r_ exch def
+  0 1 2 { /i_ exch def 0
+    0 1 7 { /k_ exch def q_ k_ get i_ get
+      r_ k_ 1 and 0 eq { 1 exch sub } if mul g_ k_ 2 and 0 eq { 1 exch sub } if mul b_ k_ 4 and 0 eq { 1 exch sub } if mul add } for } for end
+} bind def
+/rh.seen null def
+/rh.printrgb /setrgbcolor load def
+/setrgbcolor { /rh.seen load null ne { rh.seen } if rh.printrgb } bind def
+/setgray { /rh.seen load null ne { dup dup setrgbcolor } { rh.develop rh.printrgb } ifelse } bind def
+/rh.process { % the ink goes back to plain black: the process colours it like everything else
+  dup null eq { pop /rh.seen null def } {
+    rh.processes exch get dup xcheck { /rh.seen exch def } { [ exch /rh.cube cvx ] cvx /rh.seen exch def } ifelse
+    /rh.stops rh.stocks /silver get def /rh.ink [ .02 .02 .02 ] def } ifelse } bind def
+/rh.stock { rh.stocks exch get /rh.stops exch def /rh.seen null def /rh.ink [ 0.05 rh.develop ] def } bind def

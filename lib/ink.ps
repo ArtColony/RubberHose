@@ -16,6 +16,8 @@
 %   parts tone weight rh.tuft -        the same with the outline thinning at sharp tips (feathers, fur)
 %   [x y w ...] plus rh.mark -         a brush mark added to the path, each half-width grown by plus
 %
+%   /name tone     rh.paint    tone     that name's paint in this production, or the tone given
+%
 % tone is a grey 0..1 or [r g b]. Ink comes from rh.ink. Nothing here keeps state
 % between calls except the tunables rh.ink, rh.lamp, rh.fine, rh.hand and rh.boil.
 
@@ -25,6 +27,12 @@
 /rh.hand 0.17 def                % unevenness of a contour, as a part of its weight; 0 is a machine
 /rh.boil 0 def                   % change it from drawing to drawing and the lines are re-inked
 
+% NAMED PAINTS. A figure asks for its colours by name and brings a grey for when nobody has chosen one:
+%     /inkwell.bow .62 rh.paint rh.tone
+% so a production in colour is one dictionary, and with none everything is as it was drawn in black and white:
+%     /rh.paints << /inkwell.bow [.84 .2 .13] >> def
+/rh.paints << >> def
+/rh.paint { exch rh.paints exch 2 copy known { get exch pop } { pop pop } ifelse } bind def
 /rh.tone { dup type /arraytype eq { aload pop setrgbcolor } { setgray } ifelse } bind def
 
 % pts closed rh.form form
