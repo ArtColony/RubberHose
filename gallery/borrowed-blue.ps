@@ -7,7 +7,7 @@
 /threestrip rh.process
 /blue [.22 .46 .94] def /blue.deep [.13 .32 .82] def /blue.pale [.58 .76 .98] def
 /sage [.58 .69 .60] def /sage.deep [.42 .53 .47] def /apricot [.92 .68 .50] def /umber [.44 .30 .24] def /wood [.72 .48 .33] def /cream [1 .96 .85] def /butter [.99 .84 .36] def
-/rh.paints << /inkwell:beret butter /inkwell:bow [.80 .30 .20] /inkwell:wet blue /inkwell:dab1 [.99 .84 .36] /inkwell:dab2 [.50 .66 .38] /inkwell:dab3 [.80 .30 .20] /inkwell:dab4 cream /inkwell:dab5 [.92 .68 .50] /inkwell:board [.80 .58 .38] /inkwell:vane [.86 .80 .70] /inkwell:lip [.82 .86 .74] >> rh.castpaints rh.repaint def
+/rh.paints << /inkwell:beret butter /inkwell:bow [.80 .30 .20] /inkwell:wet blue.deep /inkwell:dab1 [.99 .84 .36] /inkwell:dab2 [.50 .66 .38] /inkwell:dab3 [.80 .30 .20] /inkwell:dab4 cream /inkwell:dab5 [.92 .68 .50] /inkwell:board [.80 .58 .38] /inkwell:vane [.86 .80 .70] /inkwell:lip [.82 .86 .74] >> rh.castpaints rh.repaint def
 /cloud { [ -40 0 -44 16 -28 26 -16 40 6 42 18 28 36 26 42 8 30 -4 0 -6 ] true rh.form newpath rh.path fill } bind def
 
 % ---- the room
@@ -66,6 +66,7 @@ blue rh.tone long rh.brush
 [ [ 300 612 .6 400 574 5 510 494 6 620 394 .6 ] [ 330 590 .6 430 530 3 540 440 3.4 640 366 .6 ] ] { blue.pale .9 rh.pencil } forall
 [ [ 300 590 .6 400 542 3.4 500 466 4 600 388 .6 ] [ 420 566 .6 520 486 2.6 650 378 .6 ] ] { blue.deep .75 rh.pencil } forall
 [ [ 262 612 1 226 620 2.6 196 616 .4 ] [ 268 598 1 236 600 3 200 590 .4 ] [ 276 588 1 250 582 2.4 222 570 .4 ] ] { blue .9 rh.pencil } forall      % bristles leaving the sky
+[ [ 560 424 9 604 452 7 640 444 5 648 420 3.4 632 410 1 ] ] { rh.brush } forall      % it is paint: it curls where it leaves the stream
 [ [ 452 486 6 9 ] [ 470 462 4 6 ] [ 556 398 5 8 ] ] { aload pop blue rh.tone rh.disc } forall
 
 % ---- and the borrower

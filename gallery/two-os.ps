@@ -7,8 +7,8 @@
   [.94 .76 .84] rh.tone 0 0 960 720 rectfill
   [ [ [ /c -20 740 /c -20 330 160 420 420 520 700 470 /c 980 360 /c 980 740 ] .34 ] [ [ /c -20 740 /c -20 450 180 540 460 610 720 560 /c 980 460 /c 980 740 ] .40 ] [ [ /c -20 740 /c -20 570 200 650 480 686 740 640 /c 980 560 /c 980 740 ] .46 ] ] { aload pop [.30 .16 .60] exch rh.tissue } forall
   [ [ /c -20 -20 /c -20 250 240 216 520 236 760 210 /c 980 240 /c 980 -20 ] .30 ] aload pop [.52 .26 .60] exch rh.tissue
-  [1 .90 .68] rh.tone [ [ 176 .16 ] [ 152 .22 ] ] { aload pop setalpha newpath 262 400 3 -1 roll 0 360 arc fill } forall 1 setalpha
-  newpath [ 262 528 352 490 390 400 352 310 262 272 172 310 134 400 172 490 ] true rh.form rh.path fill
+  [1 .90 .68] rh.tone [ [ 176 .16 ] [ 152 .22 ] ] { aload pop setalpha /r_ exch def newpath [ 0 1 11 { /a_ exch 30 mul def /q_ r_ 1 a_ 137 mul r_ add sin .013 mul add mul def 262 a_ cos q_ mul add 400 a_ sin q_ mul add } for ] true rh.form rh.path fill } forall 1 setalpha
+  newpath [ 264 528 350 493 389 402 354 311 260 273 174 308 135 397 170 488 ] true rh.form rh.path fill
   [ [ 700 600 2.4 ] [ 612 668 1.8 ] [ 842 650 2.6 ] [ 908 540 1.8 ] [ 480 640 2 ] [ 90 640 2.2 ] [ 774 560 1.6 ] [ 560 590 1.6 ] ] { aload pop newpath 0 360 arc fill } forall } bind def
 /tos.town { % three sheets of roofs, each nearer and darker
   [ /c -20 -20 /c -20 196 /c 60 196 /c 60 230 /c 84 230 /c 84 196 /c 150 236 /c 220 190 /c 330 190 /c 330 252 348 274 /c 366 252 /c 366 190 /c 470 190 /c 520 226 /c 572 188 /c 660 188 /c 660 222 /c 690 222 /c 690 188 /c 800 188 /c 860 232 /c 920 186 /c 980 186 /c 980 -20 ] [.34 .20 .52] .50 rh.tissue

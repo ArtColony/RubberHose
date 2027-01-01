@@ -1,7 +1,7 @@
 %!PS
 % ONE RED CENT. Lucky's last penny, a worn hat, and a putt. Painted for two-colour film. 960 x 720
 %   pscat --png one-red-cent.png gallery/one-red-cent.ps
-<< /PageSize [960 720] >> setpagedevice
+/orc where { pop } { << /PageSize [960 720] >> setpagedevice } ifelse
 (lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run (lib/bijou.ps) run
 (lib/paints.ps) run (cast/lucky/model.ps) run (gallery/hatter.ps) run
 /twostrip rh.process
@@ -10,13 +10,15 @@
   gsave 21 25 scale 1 21 div dup scale
   [ -21 0 0 21 21 0 0 -21 ] [.98 .26 .06] 4.4 { [1 .66 .46] rh.tone [ -14 4 .8 -9 13 2.6 4 17 .8 ] rh.brush } rh.celwith
   rotate rh.ink rh.tone [ [ 0 -9 1 0 0 2.4 0 9 1 ] [ -4 5 .8 0 9 2 1 9 1 ] ] rh.marks grestore } bind def
-/putter { [ [ 140 150 3.6 166 86 4.4 188 32 5 203 9 5 224 5 5 238 20 4.2 ] ] /lucky:cane .8 rh.paint 4.2 rh.fuse
-  rh.ink rh.tone [ 139 154 4.6 141.6 146 4.6 ] rh.brush } bind def
+/putter { [ [ 126 184 3.6 166 86 4.4 188 32 5 203 9 5 224 5 5 238 20 4.2 ] ] /lucky:cane .8 rh.paint 4.2 rh.fuse
+  rh.ink rh.tone [ 125 188 4.6 128 180 4.6 ] rh.brush } bind def
 /stroke_ << /turn .95 /gx .8 /gy -.75 /smile .55 /brow .35 /asym -.2 /lid -.25 /tilt -.5 /lean -13 /hip [-6 100]
-  /handL [120 122 -67 1 /hold] /armL -.5 /backL true /handR [136 84 -67 1 /hold] /armR -.3 /holdL { gsave here_ setmatrix putter grestore }
+  /handL [104 162 -72 1 /fist] /armL -.5 /backL true /handR [140 80 -58 -1 /hold] /armR -.3 /holdL { gsave here_ setmatrix putter grestore }
   /footL [-58 21 0 1] /footR [22 21 0 1] /legL .3 /legR -.4 /drag 6 >> lucky.rest rh.pose def
-hatter.set
-[ [ 90 62 1 200 52 9 330 62 1 ] [ 770 40 1 860 32 8 960 42 1 ] ] { hp.dark .6 rh.pencil } forall
+/orc.shades { [ [ 770 40 1 860 32 8 960 42 1 ] ] { hp.dark .6 rh.pencil } forall } def
+/orc where { pop } {
+hatter.set orc.shades
+[ [ 90 62 1 200 52 9 330 62 1 ] ] { hp.dark .6 rh.pencil } forall
 gsave 764 42 translate busker.draw grestore
 gsave 646 42 translate -3 rotate busker.hat grestore
 gsave 196 58 translate 1.12 dup scale /here_ matrix currentmatrix def stroke_ lucky.draw grestore
@@ -24,4 +26,4 @@ gsave 196 58 translate 1.12 dup scale /here_ matrix currentmatrix def stroke_ lu
 [ [ 438 76 .5 458 77 1.8 474 78 .5 ] [ 430 92 .5 452 93 2 470 94 .5 ] [ 440 107 .5 458 108 1.6 473 108 .5 ] ] { rh.ink rh.tone rh.brush } forall
 gsave 500 91 translate -24 penny grestore
 7 hatter.rain
-showpage
+showpage } ifelse

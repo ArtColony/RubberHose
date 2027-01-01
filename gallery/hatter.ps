@@ -53,12 +53,13 @@
     [ x_ y_ .4 x_ l_ .16 mul sub y_ l_ .5 mul sub 1.1 x_ l_ .32 mul sub y_ l_ sub .4 ] hp.pale .5 rh.pencil } for } bind def
 
 % ---- the busker, as much of him as the picture needs; origin at the heel of his near shoe
+/bk.in 0 def /bk.tap 0 def          % how far the bellows are shut, in points; how far his toe is up, in degrees
 /busker.hat { % upturned on the pavement, patched; origin under the crown
   [ [ -60 2 .8 0 -4 5 60 2 .8 ] ] { hp.dark .7 rh.pencil } forall
   [ /c -46 56 -45 26 -24 5 0 1 24 5 45 26 /c 46 56 ] true rh.form hp.felt 4.6 {
     hp.dark rh.tone [ -50 50 5 0 38 6 50 50 5 ] rh.brush
-    [ /c 4 10 /c 8 32 /c 32 34 /c 34 14 ] hp.stone 2.6 rh.cel
-    rh.ink rh.tone [ [ 2 16 .5 7 17 1.5 11 17 .5 ] [ 4 26 .5 8 26 1.5 12 26 .5 ] [ 14 30 .5 14 34 1.5 14 38 .5 ] [ 24 31 .5 24 35 1.5 25 39 .5 ] [ 14 8 .5 14 12 1.5 15 16 .5 ] ] rh.marks } rh.celwith
+gsave -17 1 translate 1.12 dup scale [ /c 2 8 /c 5 32 /c 30 34 /c 32 11 ] [.84 .72 .56] 2.8 rh.cel
+    rh.ink rh.tone [ [ -1 15 .5 3 16 1.6 8 15 .5 ] [ 1 25 .5 5 26 1.6 10 25 .5 ] [ 12 28 .5 12 33 1.6 12 38 .5 ] [ 23 29 .5 23 34 1.6 24 38 .5 ] [ 11 5 .5 11 9 1.6 12 14 .5 ] [ 22 6 .5 22 10 1.6 23 15 .5 ] [ 27 17 .5 31 18 1.6 36 17 .5 ] [ 27 26 .5 31 27 1.6 36 26 .5 ] ] rh.marks grestore } rh.celwith
   [ -72 62 -38 49 0 45 38 49 72 62 40 75 0 79 -40 75 ] hp.felt 4.6 rh.cel
   [ -46 62 -24 54 0 52 24 54 46 62 26 70 0 72 -26 70 ] hp.dark 3 rh.cel } bind def
 /busker.leg {
@@ -66,7 +67,7 @@
   rh.ink rh.tone [ [ -14 52 .6 10 45 2 42 50 .6 ] [ 98 166 .6 84 154 2.2 80 132 .6 ] [ 112 176 .6 92 162 1.8 84 146 .6 ] ] rh.marks
   gsave 44 182 translate 12 rotate [ /c -17 -18 /c -19 16 /c 17 19 /c 18 -16 ] hp.stone 3 rh.cel
     rh.ink rh.tone [ [ -24 -8 .5 -18 -8 1.6 -12 -8 .5 ] [ -24 6 .5 -18 6 1.6 -12 6 .5 ] [ -8 12 .5 -8 18 1.6 -8 24 .5 ] [ 6 12 .5 6 18 1.6 6 24 .5 ] [ 12 2 .5 18 2 1.6 24 2 .5 ] [ 0 -10 .5 0 -17 1.6 0 -23 .5 ] ] rh.marks grestore
-  gsave 10 24 translate -1.22 1.22 scale hp.stone hp.dark 4.4 rh.shoe
+  gsave 10 24 translate bk.tap neg rotate -1.22 1.22 scale hp.stone hp.dark 4.4 rh.shoe
     rh.ink rh.tone [ 46 -8 9 6 ] aload pop rh.disc [1 .93 .8] rh.tone 46 -9 6.4 4 rh.disc grestore       % the hole in it, and the toe
 } bind def
 /busker.concertina { % open: left end at the origin, the rest going off to the right
@@ -78,5 +79,5 @@
 /busker.draw { % his coat, then the leg, then the instrument, and last the arm that comes round to it
   [ /c 190 150 /c 176 300 186 420 /c 220 520 /c 330 540 /c 330 150 ] true rh.form hp.deep 5 { rh.ink rh.tone [ 214 180 1 206 320 2.4 222 440 1 ] rh.brush } rh.celwith
   busker.leg
-  gsave 64 284 translate -8 rotate busker.concertina gsave -38 -34 translate -52 rotate 1.06 dup scale /hold 4.6 rh.glove grestore grestore
-  [ [ 236 450 30 130 424 27 52 372 22 24 312 17 ] ] hp.deep 5 rh.fuse  gsave 30 308 translate -22 rotate [ [ -13 1 7 0 -1 7.6 13 1 7 ] ] hp.pale 4 rh.fuse grestore } bind def
+  gsave 64 bk.in add 284 translate -8 rotate gsave 170 bk.in sub 170 div 1 scale busker.concertina grestore gsave -38 -34 translate -52 rotate 1.06 dup scale /hold 4.6 rh.glove grestore grestore
+  [ [ 236 450 30 130 424 27 52 bk.in .6 mul add 372 22 24 bk.in add 312 17 ] ] hp.deep 5 rh.fuse  gsave 30 bk.in add 308 translate -22 rotate [ [ -13 1 7 0 -1 7.6 13 1 7 ] ] hp.pale 4 rh.fuse grestore } bind def

@@ -1,6 +1,6 @@
 ---
 name: rubberhose-painting
-description: Paint backgrounds and add brush marks, cartoon effects, film damage and tints in the manner of early 1930s cartoons, in PostScript with RubberHose and PSCat's PaintKit. Use when a RubberHose scene needs a set, texture, smoke, speed lines, an iris, grain or a sepia or two-colour print.
+description: Paint backgrounds and add brush marks, cartoon effects, film damage and tints in the manner of early 1930s cartoons, in PostScript with RubberHose and PSCat's PaintKit. Use when a RubberHose scene needs a set, texture, smoke, speed lines, an iris, grain, a sepia print, true colour (two-colour or three-colour film), a flat-ink poster, or a cut-paper silhouette.
 ---
 
 # Paint a RubberHose scene
@@ -33,6 +33,29 @@ showpage
 
 Each file's first comment lists its words and what they take. `gallery/brushes.ps` and
 `gallery/film-lab.ps` show all of them; `gallery/garret.ps` and `gallery/corner.ps` are finished sets.
+
+## In colour
+
+Every tone may be `[r g b]` instead of a grey. Figures take theirs from `rh.paints`, by name; `rh.process` decides what prints.
+
+```postscript
+%!PS
+<< /PageSize [480 360] >> setpagedevice
+(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/paints.ps) run (cast/lucky/model.ps) run
+/twostrip rh.process                                               % or /threestrip, /cinecolour, null
+/rh.paints << /lucky:ribbon [.10 .40 .42] >> rh.castpaints rh.repaint def
+[ /c -10 90 /c -10 370 /c 490 370 /c 490 90 ] [.27 .47 .48] 11 rh.wash
+[ /c -10 -10 /c -10 94 /c 490 90 /c 490 -10 ] [.66 .55 .46] 12 rh.wash
+gsave 240 40 translate .8 dup scale lucky.rest lucky.draw grestore
+showpage
+```
+
+- Load `lib/stock.ps` first. Choose the process before painting, and look at `gallery/colour-sheet.ps` to see what it will do to a hue.
+- One large colour and one small answer to each figure; scenery duller than either; nothing as white as a glove.
+- If one thing matters, give it a colour nothing else has, and add a line to `tests/colour.py` that says so.
+- Each figure's paints are listed at the top of its `model.ps`.
+- A poster is `lib/press.ps` (`gallery/spillproof.ps`): flat inks, no outlines. A silhouette is `lib/shadow.ps`
+  (`gallery/two-os.ps`): one jointed figure in profile, and all its acting in the edge. Cut holes sparingly; two near each other make a face.
 
 ## Rules that keep it good
 

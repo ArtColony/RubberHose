@@ -14,18 +14,24 @@
 /peer_ << /eye 1 /head -14 /neck .7 /lean 6 /wing -62 >> wait_ P def
 /breath_ << /eye 0 /head 22 /neck .2 /swell 1 /lean -7 /wing -50 /tip 10 /back -56 /backtip 8 >> wait_ P def
 /hoot_ << /eye 0 /head 12 /neck .8 /swell .5 /gape 1 /lean 2 /wing -12 /tip 24 /back 6 /backtip 26 >> wait_ P def
+/hoot2_ << /head 26 /neck 1 /lean -5 /hop 5 /wing 16 /tip 32 /back 30 /backtip 30 >> hoot_ P def      % the second time he knows he is good
+/held2_ << /head 22 /gape .9 /hop 0 /swell .2 /wing 22 /tip 36 /back 36 /backtip 34 >> hoot2_ P def
 /held_ << /gape .8 /neck .6 /swell .1 /wing -4 /tip 30 /back 14 /backtip 30 >> hoot_ P def
 /watch_ << /eye 1 /head 0 /neck .2 /gape 0 /wing -58 /tip -4 /back -66 /backtip 0 >> wait_ P def
 /pleased_ << /eye 0 /head 16 /swell .8 /lean -5 /wing -66 /tip -16 /back -70 >> wait_ P def
 /bow_ << /eye 0 /head -34 /neck .3 /lean 15 /wing -38 /tip -50 /back 4 /backtip 20 >> wait_ P def
-/uhoh_ << /eye 1 /head 6 /neck .1 /swell .9 /lean -3 /wing -60 >> wait_ P def
-/hic_ << /eye 1 /head 24 /neck 1 /swell 0 /gape .9 /hop 15 /lean -2 /wing 4 /tip 30 /back 12 /backtip 30 >> wait_ P def
-/caught_ << /eye 1 /head -8 /neck 0 /gape 0 /hop 0 /lean -4 /wing 42 /tip 62 /back -60 >> wait_ P def    % a wing clapped over his bill, too late
-/slink_ << /eye 1 /head -20 /neck 0 /swell 0 /lean 2 /wing -70 /tip -12 /back -78 >> wait_ P def
+/uhoh_ << /eye 1.15 /head 6 /neck .1 /swell .9 /lean -3 /wing -60 >> wait_ P def
+/hic_ << /eye 1.3 /head 34 /neck 1 /swell 0 /gape .9 /hop 40 /lean -7 /wing 4 /tip 30 /back 12 /backtip 30 >> wait_ P def
+/caught_ << /eye 1.25 /px 3 /py 4 /head -2 /neck 0 /gape 0 /hop 0 /lean -4 /wing 2 /tip 84 /back -60 >> wait_ P def    % a wing clapped over his bill, too late; the eye stays clear of it
+/glance_ << /px 5 /py -4 /eye 1.15 /head -7 >> caught_ P def     % has it gone in with the others?
+/away_ << /px -4 /py 2 /eye 1 /head 4 /lean -6 >> caught_ P def     % nothing to do with him
+/again_ << /px 5 /py -4 /eye 1.3 /head -9 /lean 2 >> caught_ P def
+/slink_ << /px 4 /py -3 /eye 1 /head -20 /neck 0 /swell 0 /lean 2 /wing -70 /tip -12 /back -78 >> wait_ P def
 /Acts [ [0 0 wait_ /cut] [1.5 1.9 look_ /ease] [2.5 2.9 peer_ /ease] [3.5 4.2 breath_ /ease]
   [N1 N1 .2 add hoot_ /snap] [5.0 5.9 held_ /ease] [6.0 6.4 watch_ /ease] [6.9 7.5 breath_ /ease]
-  [N2 N2 .2 add hoot_ /snap] [8.1 8.9 held_ /ease] [9.0 9.4 watch_ /ease] [9.8 10.2 pleased_ /ease] [10.5 10.9 bow_ /ease] [11.3 11.7 pleased_ /ease]
-  [11.8 12.0 uhoh_ /snap] [HC HC .09 add hic_ /snap] [12.35 12.6 caught_ /drop] [14.2 14.9 watch_ /ease] [15.9 16.5 slink_ /ease] ] def
+  [N2 N2 .2 add hoot2_ /snap] [8.1 8.9 held2_ /ease] [9.0 9.4 watch_ /ease] [9.8 10.2 pleased_ /ease] [10.5 10.9 bow_ /ease] [11.3 11.7 pleased_ /ease]
+  [11.8 12.0 uhoh_ /snap] [HC HC .09 add hic_ /snap] [12.3 12.5 caught_ /drop] [13.4 13.6 glance_ /ease]
+  [14.9 15.05 away_ /ease] [15.7 15.85 again_ /snap] [16.6 17.2 slink_ /ease] ] def
 % ---- the letters. Each takes to the air at the bill and comes down on the sign from above
 /his.x 248 def /his.y 170 def /his.s .9 def
 /cubic_ { % u a b c d -> point of a cubic

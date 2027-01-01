@@ -12,8 +12,9 @@ filmb() { film sure-thing; }
 filmc() { film motion-lab; }
 filmd() { film type-reel; }
 filme() { film two-os; }
+filmf() { film one-red-cent; }
 # a score that stops at an error still prints what came before it, so ask pscat
-score() { local p=() s; for s in wet-paint sure-thing motion-lab type-reel den two-os; do   # written without an error, and the band can play it
+score() { local p=() s; for s in wet-paint sure-thing motion-lab type-reel den two-os one-red-cent; do   # written without an error, and the band can play it
     { $B/pscat --headless score/$s.ps > build/$s.notes && ! grep Error build/$s.notes && python3 scripts/band.py - build/test-$s.wav < build/$s.notes >/dev/null; } & p+=($!); done
   for s in "${p[@]}"; do wait $s || return 1; done; echo "scores: ok (${#p[@]})"; }
 band()  { python3 tests/band.py; }
@@ -28,6 +29,6 @@ den() { [ -d build/gamingden ] || { echo "den: SKIPPED (run: python3 scripts/den
   python3 scripts/den.py check >/dev/null && (cd build/gamingden && sed 's/(orbit)/(orbit) (lucky) (hoot)/' tests/personas/check.ps | "$OLDPWD/$B/pscat" --read-root . --headless - | grep "personas: 8 passed, 0 failed" >/dev/null) && echo "den: ok"; }
 colour() { python3 tests/colour.py; }
 guides() { python3 scripts/check_guides.py; }
-pids=(); for t in words still frame filma filmb filmc filmd filme score band packages pages guides den colour; do $t & pids+=($!); done
+pids=(); for t in words still frame filma filmb filmc filmd filme filmf score band packages pages guides den colour; do $t & pids+=($!); done
 bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] && echo "all: ok"; exit $bad

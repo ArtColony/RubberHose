@@ -180,10 +180,12 @@
    "id": "one-red-cent",
    "section": "colour",
    "title": "One Red Cent",
-   "image": "one-red-cent.png",
-   "source": "gallery/one-red-cent.ps",
+   "source": "gallery/one-red-cent-film.ps",
    "alt": "A die in a straw hat putts a red penny with his cane toward a busker's patched hat, outside a hat shop at night",
-   "text": "Lucky's last penny, and how he parts with it. In two colours, as cartoons were about 1930: nothing else in the street is red."
+   "text": "Lucky drops his last penny, saves it, and then sees the hat it nearly went into. In two colours, as cartoons were about 1930: nothing else in the street is red. 25 seconds.",
+   "video": true,
+   "poster": 15.5,
+   "score": "score/one-red-cent.ps"
   },
   {
    "id": "borrowed-blue",
