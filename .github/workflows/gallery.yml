@@ -21,7 +21,7 @@ jobs:
   render:
     strategy:
       matrix:
-        films: ["den wet-paint", "sure-thing type-reel", "motion-lab"]
+        films: ["den wet-paint two-os one-red-cent", "sure-thing type-reel", "motion-lab"]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -42,6 +42,7 @@ jobs:
           path: |
             build/*.png
             build/*.mp4
+            build/*.src
   site:
     needs: [test, render]
     runs-on: ubuntu-24.04

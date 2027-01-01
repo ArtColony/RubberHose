@@ -219,7 +219,7 @@
     { /m [ hw neg 0 drop -0.5 mul add 0 drop 0.12 mul mw 0.08 mul add hw drop -0.5 mul 0 drop -1.06 mul ] true rh.form def }
     { /m [ /c hw neg cl 0 sag jaw mw mul 0.06 mul add /c hw cr hw 0.62 mul sag drop 0.62 mul sub 0 sag drop sub hw -0.62 mul sag drop 0.62 mul sub ] true rh.form def } ifelse
     m rh.ink wt { 
-      0.62 setgray hw 0.12 mul sag drop 1.02 mul sub hw 0.62 mul drop 0.42 mul tongue 0.6 add mul rh.disc
+      /tongue 0.62 rh.paint rh.tone hw 0.12 mul sag drop 1.02 mul sub hw 0.62 mul drop 0.42 mul tongue 0.6 add mul rh.disc
       roundness 0.4 lt { 1 setgray newpath hw neg cl 2 add moveto hw -0.3 mul sag 2 add hw 0.3 mul sag 2 add hw cr 2 add curveto
         hw 0.8 mul sag drop 0.2 mul sub hw -0.8 mul sag drop 0.2 mul sub hw neg cl 2 add curveto closepath fill } if
     } rh.celwith

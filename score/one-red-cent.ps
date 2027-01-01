@@ -1,0 +1,39 @@
+%!PS
+% Music for ONE RED CENT: "A Penny for It", original, CC0. The busker plays it: two reeds in thirds stand in for his
+% concertina. It stops when the penny lands, and then he can hardly keep up with himself. The clock is the picture's.
+(lib/score.ps) run
+/rh.beat .5 def /rh.bar0 0 def
+/go { 4 -1 roll rh.beat div 4 1 roll rh.tune pop } def           % second /voice gain [...] go
+/reed { % second gain [ upper ] [ lower ] reed
+  4 dict begin /lo exch def /up exch def /g exch def /t exch def t /clarinet g up go t /clarinet g .7 mul lo go end } def
+/bass { % second [ (root) (fifth) ... ] beats each bass
+  4 dict begin /b_ exch def /n_ exch def /t_ exch def t_ /pizz .5 [ n_ { b_ } forall ] go end } def
+% the card: four notes and the penny falls off it
+.1 .34 [ (G4) .5 (C5) .5 (E5) 1 (D5) .5 (C5) .5 ] [ (E4) .5 (G4) .5 (C5) 1 (B4) .5 (A4) .5 ] reed
+1.75 /slide .22 [ 900 240 .5 ] rh.hit
+% he comes along to it, one foot to a beat of .4
+2.5 .3 [ (C5) .67 (D5) .33 (E5) .67 (C5) .33 (D5) .67 (E5) .33 (G5) 1  (A5) .67 (G5) .33 (E5) .67 (C5) .33 (D5) 1 (-) .2 ]
+       [ (E4) .67 (F4) .33 (G4) .67 (E4) .33 (F4) .67 (G4) .33 (B4) 1  (C5) .67 (B4) .33 (G4) .67 (E4) .33 (F4) 1 (-) .2 ] reed
+2.5 [ (C3) (G2) (C3) (G2) (F2) (C3) (G2) (D3) ] 1 bass
+[ 2.8 3.2 3.6 4.0 4.4 ] { /tok .25 [ ] rh.hit } forall
+[ 2.9 3.7 5.1 5.8 ] { /bell .12 [ 2093 ] rh.hit } forall
+% missed it
+6.2 /zip .2 [ .25 ] rh.hit 6.52 /bell .3 [ 1760 ] rh.hit 6.52 /tok .3 [ ] rh.hit 6.84 /bell .2 [ 1865 ] rh.hit
+6.9 /muted .4 [ (C4>A4) 1.1 ] go 7.05 /slide .18 [ 300 900 .4 ] rh.hit 7.55 /tok .7 [ ] rh.hit 7.57 /bell .25 [ 1480 ] rh.hit
+8.0 /muted .35 [ (E4>C4) 1 ] go 8.5 /creak .12 [ .5 ] rh.hit
+% the slow half: the same tune with the life gone out of it
+9.3 .24 [ (C5) 1 (D5) .5 (E5) 1.5 (D5) 1 (B4) .5 (C5) 1.5 (A4) 1 (G4) 2 ] [ (A4) 1 (B4) .5 (C5) 1.5 (A4) 1 (G#4) .5 (A4) 1.5 (F4) 1 (E4) 2 ] reed
+9.3 [ (A2) (E3) (F2) ] 2 bass 12.3 [ (D3) (G2) ] 1.5 bass
+13.9 .28 [ (G4) .5 (A4) .5 (B4) 1.2 ] [ (E4) .5 (F4) .5 (G4) 1.2 ] reed
+% the putt
+15.28 /zip .2 [ .2 ] rh.hit 15.5 /tok .9 [ ] rh.hit 15.5 /slide .2 [ 420 1250 .8 ] rh.hit 15.92 /bell .2 [ 1760 ] rh.hit
+16.35 /thud .5 [ ] rh.hit 16.35 /bell .5 [ 1319 ] rh.hit 16.42 /bell .3 [ 2637 ] rh.hit
+% and off he goes, twice as happy
+/rh.beat .25 def
+17.1 .34 [ (G4) .67 (A4) .33 (B4) 1  (C5) .67 (D5) .33 (E5) .67 (C5) .33 (D5) .67 (E5) .33 (G5) 1  (A5) .67 (G5) .33 (E5) .67 (C5) .33 (D5) 2
+  (E5) .67 (F5) .33 (G5) .67 (E5) .33 (A5) 1 (F5) 1  (G5) .67 (E5) .33 (D5) .67 (B4) .33 (C5) 2  (C5) .67 (D5) .33 (E5) .67 (C5) .33 (D5) .67 (E5) .33 (G5) 1 (A5) .67 (F5) .33 (D5) .67 (B4) .33 (C5) 1.6 ]
+  [ (E4) .67 (F4) .33 (G4) 1  (E4) .67 (F4) .33 (G4) .67 (E4) .33 (F4) .67 (G4) .33 (B4) 1  (C5) .67 (B4) .33 (G4) .67 (E4) .33 (F4) 2
+  (C5) .67 (D5) .33 (E5) .67 (C5) .33 (F5) 1 (A4) 1  (E5) .67 (C5) .33 (B4) .67 (G4) .33 (E4) 2  (E4) .67 (F4) .33 (G4) .67 (E4) .33 (F4) .67 (G4) .33 (B4) 1 (C5) .67 (A4) .33 (F4) .67 (G4) .33 (E4) 1.6 ] reed
+17.6 [ (C3) (G2) (C3) (G2) (F2) (C3) (G2) (D3)  (C3) (G2) (F2) (A2) (G2) (D3) (C3) (G2)  (C3) (G2) (C3) (G2) (F2) (G2) (C3) ] 1 bass
+[ 20.3 20.7 21.1 21.5 ] { /tok .2 [ ] rh.hit } forall
+23.9 /pizz .6 [ (C3 G3 E4) 2 ] go 24.15 /bell .25 [ 1319 ] rh.hit

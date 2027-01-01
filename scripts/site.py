@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """The gallery page, from gallery/manifest.json and what scripts/render.sh left in build/. Writes build/site.
 
-    python3 scripts/site.py            fails if a piece is missing, silent when it should sound, or the wrong length
+    python3 scripts/site.py            fails if a piece is missing, older than its source, silent when it should sound, or the wrong length
 """
 import json, re, shutil, subprocess
+from inputs import inputs
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from pathlib import Path
@@ -12,6 +13,7 @@ from string import Template
 ROOT = Path(__file__).resolve().parents[1]
 OUT, B, BIN = ROOT / "build/site", ROOT / "build", ROOT / ".tools/bin"
 BLOB = "https://github.com/ArtColony/RubberHose/blob/main"
+NOW = inputs()
 M = json.loads((ROOT / "gallery/manifest.json").read_text())
 shutil.rmtree(OUT, ignore_errors=True)   # ours: made by this script
 OUT.mkdir(parents=True)
@@ -34,6 +36,12 @@ def probe(p):
     return json.loads(r.stdout)
 
 
+def fresh(k):
+    f = B / f"{k}.src"
+    if not f.is_file() or f.read_text().strip() != NOW:
+        raise SystemExit(f"{k} was drawn from older files: run scripts/render.sh")
+
+
 def size(png):
     b = png.read_bytes()[16:24]
     return int.from_bytes(b[:4], "big"), int.from_bytes(b[4:], "big")
@@ -43,6 +51,7 @@ def piece(i):
     links, k = [], i["id"]
     if i.get("video"):
         src = ROOT / i["file"] if "file" in i else B / f"{k}.mp4"
+        "file" in i or fresh(k)
         p = probe(src)
         v = next(s for s in p["streams"] if s["codec_type"] == "video")
         assert any(s["codec_type"] == "audio" for s in p["streams"]), f"{k} has no sound"
@@ -54,6 +63,7 @@ def piece(i):
         links += [f'<a href="{k}.mp4" download>Download</a>'] + ([f'<a href="{BLOB}/{i["score"]}">Score</a>'] if "score" in i else [])
     else:
         src = B / i["image"]
+        fresh("stills")
         shutil.copy(src, OUT)
         w, h = size(src)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=1200:-2:flags=lanczos", "-q:v", "3", str(OUT / f"{k}.jpg")], check=True)

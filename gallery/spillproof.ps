@@ -1,0 +1,33 @@
+%!PS
+% SPILLPROOF. A poster for a product that is not: one object, one ground, one word. Flat inks, no outline. 900 x 1260
+%   pscat --png spillproof.png gallery/spillproof.ps
+save      % so that a page after this one is not printed in its colours
+<< /PageSize [900 1260] >> setpagedevice
+(lib/stock.ps) run (lib/ink.ps) run (lib/parts.ps) run (lib/rig.ps) run (lib/scene.ps) run (lib/letter.ps) run (lib/brushes.ps) run (lib/bijou.ps) run (lib/press.ps) run (cast/inkwell/model.ps) run
+/paper [.955 .885 .735] def /verm [.85 .29 .17] def /pruss [.17 .40 .55] def /blk [.10 .09 .10] def
+paper rh.tone 0 0 900 1260 rectfill
+% ground: vermilion to the trim, with the paper left for what is white
+verm { newpath -10 -10 920 1280 rectfill } rh.pull
+/at_ { 446 812 translate 3.06 dup scale 176 rotate 0 -56 translate } def
+/shape { true rh.form newpath rh.path fill } def
+blk { gsave at_ inkwell.bottle newpath rh.path fill  [ /c -34 136 /c -36 154 0 157 /c 36 154 /c 34 136 ] shape grestore } rh.pull
+paper { gsave at_ << /turn 0 >> inkwell.rest rh.pose begin 20 dict begin inkwell.label newpath rh.path fill end end
+  [ 64 28 2 69 56 4.4 63 86 1.6 ] rh.brush [ -28 145.6 1 0 148 2.6 28 145.6 1 ] rh.brush grestore } rh.pull
+% his face: the eyes look straight down at it
+blk { gsave at_
+  [ -1 1 ] { /sd exch def gsave sd 19 mul 74 translate newpath 0 0 15.6 25 rh.addoval 0 0 13 22.4 rh.addoval eofill
+      gsave 0 0 13 22.4 rh.oval clip newpath 2 9 translate newpath 0 0 9.4 13.4 rh.addoval fill grestore grestore } forall
+  paper rh.tone [ -1 1 ] { /sd exch def gsave sd 19 mul 2 add 83 translate newpath 0 0 moveto 7 15 lineto 14 9 lineto closepath fill grestore } forall blk rh.tone
+  newpath 0 48 10 7.4 rh.addoval fill
+  [ -22 31 2.2 -12 23.5 3.6 0 21 3.8 12 23.5 3.6 22 31 2.2 ] rh.brush
+  paper rh.tone [ [ -40 108 1 -28 115 3.4 -16 112 1 ] [ 16 112 1 28 115 3.4 40 108 1 ] ] rh.marks grestore } rh.pull
+% the beret has stayed on out of loyalty
+pruss { gsave at_ 4 rotate 0 4 translate inkwell.beret newpath rh.path fill [ -8 202 5.2 -6 211 5 ] rh.brush grestore } rh.pull
+paper { gsave at_ 4 rotate 0 4 translate [ -76 160 .8 -40 166 2.6 0 161 2.8 38 168 2.4 62 173 .8 ] rh.brush grestore } rh.pull      % the fold of its brim
+% and the evidence
+gsave 37 0 translate blk { [ /c 440 262 430 236 413 212 411 186 422 167 440 160 458 167 469 186 467 212 450 236 ] shape } rh.pull
+paper { [ 423 200 1 421 187 3.4 428 176 1 ] rh.brush } rh.pull grestore
+paper rh.tone /Bijou rh.bijou 42 rh.inflate 132 scalefont setfont
+/w_ (SPILLPROOF) stringwidth pop 9 11 mul add def 450 w_ 2 div sub 5 add 1088 moveto 11 0 (SPILLPROOF) ashow
+/Bijou rh.bijou 24 rh.inflate 40 scalefont setfont /t_ (INKWELL'S DRAWING INK) def /w_ t_ stringwidth pop t_ length 1 sub 5 mul add def 450 w_ 2 div sub 52 moveto 5 0 t_ ashow
+0 0 900 1260 3 rh.stone showpage restore

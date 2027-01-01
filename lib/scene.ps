@@ -25,7 +25,7 @@
 /rh.wash {
   24 dict begin /sd exch def /tn exch def dup type /arraytype eq { sd rh.rough } if rh.asform /fm exch def
   gsave
-    tn setgray newpath fm rh.path gsave fill grestore
+    tn rh.tone newpath fm rh.path gsave fill grestore
     gsave clip pathbbox newpath /y1 exch def /x1 exch def /y0 exch def /x0 exch def
       /w x1 x0 sub def /h y1 y0 sub def /m w h add 2 div def
       % blooms, a few pale and a few dark, each a stack of soft ovals
@@ -53,12 +53,12 @@
 } bind def
 
 % [x y w ...] tone alpha rh.pencil -     soft drawing over the wash
-/rh.pencil { gsave setalpha setgray rh.brush grestore } bind def
+/rh.pencil { gsave setalpha rh.tone rh.brush grestore } bind def
 
 % x0 y0 r0 x1 y1 r1 tone alpha rh.glow -     light (or dark) falling away from a point
 /rh.glow {
   12 dict begin /al exch def /tn exch def /r1 exch def /y1 exch def /x1 exch def /r0 exch def /y0 exch def /x0 exch def
-  gsave tn setgray al 44 div setalpha
+  gsave tn rh.tone al 44 div setalpha
   0 1 43 { 43 div /u exch def newpath
     x0 x1 x0 sub u mul add y0 y1 y0 sub u mul add r1 r0 r1 sub u mul add 0 360 arc fill } for
   grestore end

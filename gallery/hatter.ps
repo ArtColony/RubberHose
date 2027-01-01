@@ -1,0 +1,83 @@
+%!PS
+% Outside the hatter's, after rain: a street painted for two-colour film. 960 x 720. Needs lib/ink, parts, rig,
+% scene, letter, bijou. Everything here is cold blue-green or warm stone, and nothing in it is red: the
+% one red thing in the picture is the penny.
+/hp.cold [.27 .47 .48] def /hp.deep [.17 .33 .35] def /hp.dark [.10 .20 .22] def /hp.stone [.66 .55 .46] def /hp.shade [.45 .41 .36] def
+/hp.glow [.97 .90 .74] def /hp.pale [.78 .84 .74] def /hp.felt [.60 .68 .62] def
+/hatter.hats <<   % three good hats, on stands, each a shape against the light
+  /topper { [ /c -30 20 -27 52 /c -33 88 0 92 /c 33 88 27 52 /c 30 20 0 15 ] hp.dark 3 rh.cel [ -54 24 -30 14 0 11 30 14 54 24 32 20 0 18 -32 20 ] hp.dark 3 rh.cel [ -28 30 4 0 26 5 28 30 4 ] hp.stone hp.brush }
+  /cloche { [ -46 18 -40 54 -18 78 10 80 36 58 44 22 30 10 0 6 -32 8 ] hp.stone 3.4 rh.cel [ -44 26 4 -4 18 6 42 28 4 ] hp.deep hp.brush [ 24 30 3 42 52 8 40 74 .6 ] hp.deep hp.brush }
+  /homburg { [ -38 22 -38 62 -16 74 0 66 16 74 38 62 38 22 0 16 ] hp.deep 3.4 rh.cel [ -62 30 -40 16 0 10 40 16 62 30 34 24 0 20 -34 24 ] hp.deep 3.4 rh.cel [ -37 32 4 0 27 5 37 32 4 ] hp.dark hp.brush }
+>> def
+/hp.brush { gsave rh.tone rh.brush grestore } bind def            % marks tone
+/hatter.stand { [ [ 0 -60 3 0 16 3 ] [ -20 -62 1 0 -56 5 20 -62 1 ] ] { hp.shade hp.brush } forall } bind def
+/hatter.set {
+  % the wall, and the night above it
+  [ /c -20 220 /c -20 740 /c 980 740 /c 980 220 ] hp.cold 101 rh.wash
+  [ [ 40 300 200 ] [ 60 332 190 ] [ 20 366 170 ] [ 50 640 210 ] [ 30 610 180 ] [ 790 640 950 ] [ 800 600 940 ] [ 812 566 950 ] [ 796 530 930 ] ] { aload pop
+    /x1_ exch def /y_ exch def /x0_ exch def [ x0_ y_ .6 x0_ x1_ add 2 div y_ 1.5 add 1.7 x1_ y_ .6 ] hp.dark .5 rh.pencil } forall
+  % the shop front: a dark frame, and everything warm inside it
+  [ /c 268 214 /c 262 640 /c 776 640 /c 770 214 ] hp.deep 102 rh.wash
+  gsave newpath 300 292 moveto 298 560 lineto 742 560 lineto 740 292 lineto closepath clip newpath
+    [ /c 290 280 /c 290 570 /c 750 570 /c 750 280 ] hp.glow 103 rh.wash
+    [ /c 290 280 /c 290 334 /c 750 334 /c 750 280 ] hp.stone 104 rh.wash
+    gsave hp.stone rh.tone .30 setalpha newpath 290 570 moveto 750 570 lineto 750 470 lineto 620 520 430 524 290 480 curveto closepath fill grestore   % a blind, and the shade it throws
+    gsave 380 412 translate hatter.stand hatter.hats /topper get exec grestore
+    gsave 526 392 translate hatter.stand 1.08 dup scale hatter.hats /cloche get exec grestore
+    gsave 666 410 translate hatter.stand hatter.hats /homburg get exec grestore
+    [ [ 320 540 .6 400 430 7 470 310 .6 ] [ 350 552 .6 430 440 3 500 320 .6 ] ] { [1 .97 .86] .28 rh.pencil } forall grestore
+  [ [ 299 290 5 297 426 5 299 562 5 ] [ 741 290 5 743 426 5 741 562 5 ] [ 296 292 5 520 289 6 744 292 5 ] ] { hp.dark .9 rh.pencil } forall
+  [ /c 276 222 /c 276 280 /c 762 280 /c 762 222 ] hp.shade 105 rh.wash
+  [ [ 300 234 1 302 250 2 301 268 1 ] [ 300 268 1 410 270 2 500 268 1 ] [ 540 268 1 640 270 2 738 268 1 ] [ 738 234 1 740 250 2 739 268 1 ] ] { hp.dark .5 rh.pencil } forall
+  % the fascia, and a striped awning rolled nearly home
+  [ /c 256 588 /c 254 652 /c 784 652 /c 782 588 ] hp.dark 106 rh.wash
+  hp.pale rh.tone /Bijou rh.bijou 14 rh.inflate 44 scalefont setfont (PERKIN, HATTER) 520 604 rh.cshow
+  0 1 10 { /k_ exch def [ /c 270 k_ 45.6 mul add 556 /c 268 k_ 46 mul add 590 /c 314 k_ 46 mul add 590 /c 315.6 k_ 45.6 mul add 556 292.8 k_ 45.6 mul add 542 ] true rh.form
+    k_ 2 mod 0 eq { hp.pale } { hp.stone } ifelse 107 k_ add rh.wash } for
+  % pavement: warm where the window falls on it, cold everywhere else, and wet
+  [ /c -20 -20 /c -20 226 /c 980 226 /c 980 -20 ] hp.stone 120 rh.wash
+  gsave hp.deep rh.tone .62 setalpha newpath [ -40 240 120 236 230 200 170 120 60 60 -40 -30 ] true rh.form rh.path fill
+    newpath [ 1000 240 840 232 776 196 850 110 930 40 1000 -30 ] true rh.form rh.path fill
+    newpath [ -40 46 200 26 480 20 780 28 1000 44 1000 -40 480 -60 -40 -40 ] true rh.form rh.path fill grestore
+  [ [ 150 226 .5 96 140 1.4 20 40 1.4 ] [ 330 226 .5 306 140 1.3 262 20 1.4 ] [ 690 226 .5 712 140 1.3 752 20 1.4 ] [ 866 226 .5 916 140 1.4 980 50 1.4 ] [ -10 150 .5 400 154 1.3 970 148 .5 ] ] { hp.dark .42 rh.pencil } forall
+  % the window, upside down in the wet: broken bars of light, widest under the glass
+  0 1 5 { /c_ exch def /x_ 346 c_ 66 mul add def      % each bar is a stack of short strokes that part as they come nearer
+    0 1 8 { /k_ exch def /q_ c_ 31 mul k_ 7 mul add def /y_ 212 k_ 14 mul sub k_ k_ mul .5 mul sub def
+      k_ 3 lt c_ 0 gt c_ 5 lt and or k_ 7 lt c_ 1 gt c_ 4 lt and or and q_ 9 add rh.hash .16 gt and {
+        /w_ 30 k_ 2 mul sub q_ rh.hash 14 mul add def /x2_ x_ q_ 3 add rh.hash 16 mul 8 sub k_ .16 mul mul add def
+        [ x2_ w_ sub y_ .5 x2_ y_ 1 add 4.6 k_ .25 mul sub x2_ w_ add y_ 1 sub .5 ] hp.glow .6 rh.pencil } if } for } for
+  [ /c -20 222 /c -20 238 /c 980 238 /c 980 222 ] hp.deep 121 rh.wash
+} bind def
+/hatter.rain { % seed: what is left of it, off the awning and out of the sky
+  /sd_ exch def 0 1 21 { /k_ exch def /x_ sd_ k_ 3 mul add rh.hash 1000 mul 20 sub def /y_ sd_ 50 add k_ 5 mul add rh.hash 620 mul 120 add def /l_ sd_ 90 add k_ add rh.hash 26 mul 20 add def
+    [ x_ y_ .4 x_ l_ .16 mul sub y_ l_ .5 mul sub 1.1 x_ l_ .32 mul sub y_ l_ sub .4 ] hp.pale .5 rh.pencil } for } bind def
+
+% ---- the busker, as much of him as the picture needs; origin at the heel of his near shoe
+/bk.in 0 def /bk.tap 0 def          % how far the bellows are shut, in points; how far his toe is up, in degrees
+/busker.hat { % upturned on the pavement, patched; origin under the crown
+  [ [ -60 2 .8 0 -4 5 60 2 .8 ] ] { hp.dark .7 rh.pencil } forall
+  [ /c -46 56 -45 26 -24 5 0 1 24 5 45 26 /c 46 56 ] true rh.form hp.felt 4.6 {
+    hp.dark rh.tone [ -50 50 5 0 38 6 50 50 5 ] rh.brush
+gsave -17 1 translate 1.12 dup scale [ /c 2 8 /c 5 32 /c 30 34 /c 32 11 ] [.84 .72 .56] 2.8 rh.cel
+    rh.ink rh.tone [ [ -1 15 .5 3 16 1.6 8 15 .5 ] [ 1 25 .5 5 26 1.6 10 25 .5 ] [ 12 28 .5 12 33 1.6 12 38 .5 ] [ 23 29 .5 23 34 1.6 24 38 .5 ] [ 11 5 .5 11 9 1.6 12 14 .5 ] [ 22 6 .5 22 10 1.6 23 15 .5 ] [ 27 17 .5 31 18 1.6 36 17 .5 ] [ 27 26 .5 31 27 1.6 36 26 .5 ] ] rh.marks grestore } rh.celwith
+  [ -72 62 -38 49 0 45 38 49 72 62 40 75 0 79 -40 75 ] hp.felt 4.6 rh.cel
+  [ -46 62 -24 54 0 52 24 54 46 62 26 70 0 72 -26 70 ] hp.dark 3 rh.cel } bind def
+/busker.leg {
+  [ [ 250 190 42 150 200 41 62 196 37 ] [ 62 196 37 44 128 31 14 36 29 ] ] hp.cold 5 rh.fuse        % a thigh, a knee, and a shin under it
+  rh.ink rh.tone [ [ -14 52 .6 10 45 2 42 50 .6 ] [ 98 166 .6 84 154 2.2 80 132 .6 ] [ 112 176 .6 92 162 1.8 84 146 .6 ] ] rh.marks
+  gsave 44 182 translate 12 rotate [ /c -17 -18 /c -19 16 /c 17 19 /c 18 -16 ] hp.stone 3 rh.cel
+    rh.ink rh.tone [ [ -24 -8 .5 -18 -8 1.6 -12 -8 .5 ] [ -24 6 .5 -18 6 1.6 -12 6 .5 ] [ -8 12 .5 -8 18 1.6 -8 24 .5 ] [ 6 12 .5 6 18 1.6 6 24 .5 ] [ 12 2 .5 18 2 1.6 24 2 .5 ] [ 0 -10 .5 0 -17 1.6 0 -23 .5 ] ] rh.marks grestore
+  gsave 10 24 translate bk.tap neg rotate -1.22 1.22 scale hp.stone hp.dark 4.4 rh.shoe
+    rh.ink rh.tone [ 46 -8 9 6 ] aload pop rh.disc [1 .93 .8] rh.tone 46 -9 6.4 4 rh.disc grestore       % the hole in it, and the toe
+} bind def
+/busker.concertina { % open: left end at the origin, the rest going off to the right
+  [ [ 20 -44 20 44 ] ] pop
+  [ /c 8 -46 /c 8 46 /c 30 54 /c 44 40 /c 60 56 /c 76 42 /c 92 58 /c 108 44 /c 124 60 /c 170 62 /c 170 -50 /c 124 -50 /c 108 -38 /c 92 -52 /c 76 -38 /c 60 -50 /c 44 -38 /c 30 -48 ] true rh.form hp.pale 4.6 {
+    hp.deep rh.tone [ 44 76 108 ] { /x_ exch def [ x_ -44 5 x_ 2 2.4 x_ 46 5 ] rh.brush } forall
+    rh.ink rh.tone [ [ 30 -52 .8 29 0 1.6 30 56 .8 ] [ 60 -54 .8 59 0 1.6 60 58 .8 ] [ 92 -56 .8 91 0 1.6 92 60 .8 ] [ 124 -56 .8 123 0 1.6 124 62 .8 ] ] rh.marks } rh.celwith
+  [ /c -14 -40 /c -18 0 /c -14 42 /c 12 52 /c 12 -50 ] true rh.form hp.stone 4.8 { rh.ink rh.tone [ [ -4 18 ] [ -4 0 ] [ -4 -18 ] ] { aload pop 2.6 3.4 rh.disc } forall } rh.celwith } bind def
+/busker.draw { % his coat, then the leg, then the instrument, and last the arm that comes round to it
+  [ /c 190 150 /c 176 300 186 420 /c 220 520 /c 330 540 /c 330 150 ] true rh.form hp.deep 5 { rh.ink rh.tone [ 214 180 1 206 320 2.4 222 440 1 ] rh.brush } rh.celwith
+  busker.leg
+  gsave 64 bk.in add 284 translate -8 rotate gsave 170 bk.in sub 170 div 1 scale busker.concertina grestore gsave -38 -34 translate -52 rotate 1.06 dup scale /hold 4.6 rh.glove grestore grestore
+  [ [ 236 450 30 130 424 27 52 bk.in .6 mul add 372 22 24 bk.in add 312 17 ] ] hp.deep 5 rh.fuse  gsave 30 bk.in add 308 translate -22 rotate [ [ -13 1 7 0 -1 7.6 13 1 7 ] ] hp.pale 4 rh.fuse grestore } bind def

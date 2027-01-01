@@ -7,7 +7,10 @@ and these files are PostScript that runs in either.
 
 | File | Gives you | Needs |
 |---|---|---|
-| `lib/stock.ps` | print stocks: silver, sepia, night, two-colour. Load first, or leave out | |
+| `lib/stock.ps` | print stocks (silver, sepia, night, two-colour) and colour processes. Load first, or leave out | |
+| `lib/paints.ps` | colours for the three originals, and a test wheel | ink |
+| `lib/press.ps` | flat inks, overprinting and the stone's grain, for posters | ink, scene |
+| `lib/shadow.ps` | jointed black card and coloured tissue, for silhouettes | ink, scene |
 | `lib/ink.ps` | shapes from a few points, brushed outlines, fused strokes | |
 | `lib/parts.ps` | poses, limbs, gloves, shoes, eyes, brows, mouths | ink |
 | `lib/rig.ps` | a body with hanging limbs, and hands that hold things | parts |
@@ -46,8 +49,15 @@ path as PaintKit's presets do, and washes, foliage and dry brush in `gallery/bru
 PaintKit's `pkwash`, `pkdab` and `pkdry`. `rh.wash` stays because a film redraws its set every
 time the cache is cold, and it is cheap and needs no random stream.
 
-**Colour is a print, not a drawing.** Scenes are made in greys, as they were. A stock maps grey
-to colour underneath the drawing, so nothing is drawn twice and the clean version always exists.
+**Colour is two things: the paint and the print.** A figure asks for its paints by name and brings a grey for each
+(`/inkwell:bow .62 rh.paint`), so the black and white pictures are as they were and a production in colour is one dictionary,
+`rh.paints`. Under the drawing, `rh.process` decides what the film could see: everything for `/threestrip`, and only a red record
+and a green one for `/twostrip` and `/cinecolour`. Restraint is then a property of the process, not of the painter's memory: two-colour
+work cannot contain a yellow by accident. A stock is the older idea and still there: it tints a scene made in greys.
+All of these are matched by eye.
+
+**Print and paper are not film.** `lib/press.ps` pulls flat inks one at a time and overprints them; `lib/shadow.ps` cuts jointed
+figures out of black card and lays them over tissue. Neither has an outline, so neither uses `rh.cel`.
 
 **Film damage is optional and last.** `/filmprint false` gives the clean cels, which are what to
 judge a drawing by. Nothing shakes the picture.

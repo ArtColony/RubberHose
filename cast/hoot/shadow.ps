@@ -1,0 +1,34 @@
+%!PS
+% Professor Hoot in black card: in profile, facing right, standing on y = 0, about 290 to the tufts.
+% Needs lib/ink.ps and lib/shadow.ps. Every channel is optional over /hootcard.rest.
+%   /wing deg   the near wing, before him: 0 level, + up, -75 hanging      /tip deg   its outer half, bent further
+%   /back deg   the other wing, behind him, the same way                   /backtip deg
+%   /head deg   + looks up      /neck 0..1  drawn out      /gape 0..1  the bill opens
+%   /swell 0..1 a chest full of air      /lean deg   the whole owl, from the feet      /hop h  off the ground
+%   /eye 0..1.3 0 shut in an arch, 1 open: a small round hole, never a white eyeball; past 1 it is wider with fright
+%   /px /py     where he looks: the pupil's place in the hole, from 3 0
+/hootcard.rest << /wing -78 /tip -6 /back -80 /backtip -4 /head 0 /neck 0 /gape 0 /swell 0 /lean 0 /hop 0 /eye 0 /px 3 /py 0 >> def
+/hc.p { true rh.form rh.path } bind def
+/hc.wing { % outer-half angle; the shoulder's pin is the origin and the wing lies along +x. Feathers are snipped straight
+  /wt_ exch def
+  { [ /c -18 -4 -8 15 20 19 46 16 /c 66 9 /c 64 -12 /c 52 -44 /c 38 -24 /c 24 -46 /c 8 -22 -10 -18 ] hc.p } { [ /c 2 7 22 11.6 /c 46 8 22 7.6 ] hc.p } rh.card
+  54 0 wt_ { { [ /c -12 -12 /c -10 11 16 16 /c 46 15 /c 84 17 /c 66 0 /c 84 -14 /c 56 -14 /c 62 -38 /c 34 -24 /c 26 -48 /c 8 -22 ] hc.p } { [ /c 6 7 /c 52 9 /c 52 5.6 ] hc.p } rh.card } rh.joint } bind def      % four blades each, and the two halves overlap at the pin
+/hc.head { % the neck's pin is the origin. A great round head, and hardly any bill
+  56 37 gape -62 mul 16 add { { [ /c -14 6 /c 2 6 /c 15 -6 2 -13 -14 -10 ] hc.p } { } rh.card } rh.joint
+  % his spectacles, pushed up and forgotten: two rings on the brow, one behind the other
+  { 46 104 14 rh.pinhole } { 46 104 10.4 rh.pinhole } rh.card  { 64 96 14 rh.pinhole } { 64 96 10.4 rh.pinhole } rh.card
+  { [ /c 36 -12 /c -34 -12 -60 18 -65 54 /c -58 78 /c -74 142 /c -30 108 -14 113 /c -10 113 /c -18 138 /c 10 112 40 98 56 78 /c 62 62 75 54 /c 80 32 70 41 /c 54 41 56 12 ] hc.p }
+  { eye .5 gt { 30 62 11 eye 1 gt { eye mul } if rh.pinhole 30 px add 62 py add 5 rh.pinhole }
+      { [ /c 8 58 26 76 /c 46 60 26 68 ] hc.p [ /c 30 51 37 44 /c 40 54 ] hc.p } ifelse } rh.card } bind def      % shut for the high note, with one lash
+/hootcard.draw { 60 dict copy begin 30 dict begin gsave 0 hop translate lean rotate
+  -26 128 0 { -1 1 scale back rotate backtip hc.wing } rh.joint
+  [ -18 16 ] { /x_ exch def   % short trousers of feather, three toes before and one behind
+    { [ /c x_ 16 sub 52 /c x_ 9 sub 16 /c x_ 24 sub 0 /c x_ 2 sub 6 /c x_ 8 add 0 /c x_ 13 add 7 /c x_ 30 add 0 /c x_ 9 add 18 /c x_ 16 add 52 ] hc.p } { } rh.card } forall
+  { [ /c -20 84 /c -50 76 /c -112 34 /c -90 32 /c -104 10 /c -78 16 /c -82 -6 /c -56 10 /c -10 44 ] hc.p } { [ /c -52 62 /c -86 36 /c -66 44 ] hc.p } rh.card
+  /nk_ neck 30 mul def /sw_ swell 12 mul def
+  { [ /c -36 160 nk_ add -56 122 -54 80 -36 48 0 36 32 46 sw_ .5 mul add 50 78 54 sw_ add 112 42 sw_ .4 mul add 142 /c 36 160 nk_ add ] hc.p }
+  { [ [ 20 104 ] [ 2 88 ] [ 24 84 ] [ 8 68 ] ] { aload pop /y_ exch def sw_ .5 mul add /x_ exch def
+      [ /c x_ 9 sub y_ 4 add x_ y_ 5 sub /c x_ 9 add y_ 4 add x_ y_ 1 sub ] hc.p } forall } rh.card
+  0 156 nk_ add head { hc.head } rh.joint
+  18 122 wing { tip hc.wing } rh.joint
+  grestore end end } bind def

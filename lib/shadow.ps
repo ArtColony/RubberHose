@@ -1,0 +1,17 @@
+%!PS
+% RubberHose shadows: the cut-paper silhouette film. Needs lib/ink.ps, lib/scene.ps.
+% A figure is black card, jointed, in profile, on a lit table: there is no line and no tone, so the whole
+% performance is in its edge, and detail is what has been cut out of it. Scenery is sheets of tissue,
+% each further one letting more light through.
+%
+%   {outline} {holes} rh.card -             one piece of card: paths, the second cut out of the first
+%   x y deg {piece} rh.joint -              a piece hung on a pin at x y, turned; the piece's pin is its origin
+%   pts tone alpha rh.tissue -              one sheet of coloured tissue, torn soft along its edge
+%   x y r rh.pinhole -                      add a round hole to the path
+/rh.cardink [.05 .04 .07] def
+/rh.card { gsave rh.cardink rh.tone newpath exch exec exec eofill grestore } bind def
+/rh.joint { gsave 4 1 roll 3 1 roll translate rotate exec grestore } bind def
+/rh.pinhole { 3 dict begin /r_ exch def /y_ exch def /x_ exch def x_ r_ add y_ moveto x_ y_ r_ 0 360 arc closepath end } bind def
+/rh.tissue { 4 dict begin /a_ exch def /t_ exch def /p_ exch def
+  gsave t_ rh.tone a_ setalpha newpath p_ dup type /arraytype eq { 17 rh.rough } if rh.path fill
+    a_ .25 mul setalpha 5 setlinewidth 1 setlinejoin newpath p_ dup type /arraytype eq { 18 rh.rough } if rh.path stroke grestore end } bind def

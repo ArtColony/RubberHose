@@ -1,0 +1,119 @@
+%!PS
+% ONE RED CENT, the picture, in two colours. 960 x 720, 24 frames a second, 25 seconds.
+%   psanim render - -o one-red-cent.mp4 --audio build/one-red-cent.wav < gallery/one-red-cent-film.ps
+<< /Size [960 720] /Duration 25 /FPS 24 /Background [0.03 0.03 0.03] /Bleed [0 25] >> animation
+/orc true def (gallery/one-red-cent.ps) run (lib/motion.ps) run (lib/fx.ps) run (lib/film.ps) run
+/P { rh.pose } bind def
+/Z 1.12 def                                                  % his size on the page: poses are in his own units
+% ---- the cane turned upside down: from the hand that grips it to a crook at /tip
+%   /two 1 leaves room on the shaft for the other hand
+%   /crook /round holds a penny in front of it; /crook /putt strikes one behind it
+/hook { gsave here_ setmatrix 12 dict begin /tx_ tip 0 get def /ty_ tip 1 get def
+  /ga handR 2 get def /gx_ handR 0 get ga sin 27 mul sub def /gy_ handR 1 get ga cos 27 mul add def      % where the fist closes on it
+  /dx_ gx_ tx_ sub def /dy_ gy_ ty_ sub def /dl_ dx_ dup mul dy_ dup mul add sqrt 1 add def
+  /el_ two 52 mul 40 add def /ex gx_ dx_ dl_ div el_ mul add def /ey gy_ dy_ dl_ div el_ mul add def
+  [ crook /putt eq { [ ex ey 3.6 gx_ .5 mul tx_ 18 sub .5 mul add gy_ .5 mul ty_ 24 add .5 mul add 4.4 tx_ 16 sub ty_ 24 add 5 tx_ ty_ 1 add 5 tx_ 21 add ty_ 3 sub 5 tx_ 35 add ty_ 12 add 4.2 ] }
+    { [ ex ey 3.6 gx_ .5 mul tx_ 4 sub .5 mul add gy_ .5 mul ty_ 52 add .5 mul add 4.4 tx_ 2 add ty_ 52 add 4.8 tx_ 28 add ty_ 40 add 5 tx_ 31 add ty_ 14 add 5 tx_ 12 add ty_ 2 sub 4.2 ] } ifelse ]
+    /lucky:cane .8 rh.paint 4.2 rh.fuse end grestore } bind def
+/grip { 4 dict begin /a_ exch def /y_ exch def /x_ exch def [ x_ a_ sin 27 mul add y_ a_ cos 27 mul sub a_ 1 /hold ] end } bind def   % a point of the cane, its slope -> a hand
+/upper { 12 dict begin /a_ exch def /ty_ exch def /tx_ exch def /y_ exch def /x_ exch def      % x y of the lower grip, the tip, a slope -> the other fist, over the handle
+  /d_ x_ tx_ sub dup mul y_ ty_ sub dup mul add sqrt def
+  [ x_ x_ tx_ sub d_ div 74 mul add a_ sin 30 mul add y_ y_ ty_ sub d_ div 74 mul add a_ cos 30 mul sub a_ 1 /fist ] end } bind def
+/stick { -80 rotate -20 -30 translate lucky.cane } bind def
+% ---- his poses
+/stroll << /turn .65 /gx .4 /gy .3 /smile .8 /brow .4 /lean -6 /handL [-104 92 180 1 /hold] /holdL { stick } /handR [112 132 -14 1 /open] /armR .5 /tip [200 60] /crook /round /two 0 >> lucky.rest P def
+/flip << /handR [112 168 -14 1 /open] /gy .8 /lean -9 >> stroll P def
+/listen << /turn .8 /gx .9 /gy .2 /lean 2 /smile .6 /lid -.3 >> stroll P def
+/fumble << /turn .8 /gx .8 /gy -.5 /smile -.2 /jaw .5 /roundness .5 /brow 1 /lid .9 /lean -10 /hip [-8 116] /handR [126 150 -40 1 /splay] /hatup 16 >> listen P def
+/cross_ << /turn .9 /gx .9 /gy -.6 /jaw .3 /lean -2 /hip [4 104] /handL [98 70 110 1 /hold] /armL -.3 /holdL { stick } /backL false /handR [150 118 -50 1 /open] /hatup 8 >> fumble P def      % across him with it, as it bounces
+/both_ << /backL true /lean 6 /hip [14 98] /jaw .2 /two 1 /holdL null /holdR { hook } /handR 182 94 -34 grip /handL 182 94 250 68 -48 upper /tip [250 68] >> cross_ P def      % and for a moment it is in both hands
+/reach << /two 0 /backL true /turn .95 /gx 1 /gy -.7 /smile -.4 /jaw .25 /roundness 0 /brow .6 /lid .5 /lean 24 /hip [54 84] /squash .95 /hatup 4
+  /footL [-58 21 0 1] /legL -.3 /footR [104 21 0 1] /legR -.5 /handL [-92 176 50 -1 /splay] /armL 1 /holdL null
+  /handR 226 92 -24 grip /armR -.25 /holdR { hook } /tip [311 8] /crook /round >> fumble P def
+/whew << /backL false /gx .9 /gy -.6 /jaw 0 /smile .7 /brow .5 /blink 1 /lid -.2 /lean 12 /hip [44 88] /handL [-50 70 200 1 /relax] /armL -.8 >> reach P def
+/drag_ << /blink 0 /lean -7 /hip [-4 100] /footR [30 21 0 1] /footL [-46 21 0 1] /legL .3 /handR 158 112 -38 grip /tip [259 8] /smile .6 >> whew P def
+/hears << /gx 1 /gy .25 /smile .2 /brow .3 /asym .2 /lid 0 /lean -2 /handL [-88 76 190 1 /relax] >> drag_ P def           % that hat
+/sees << /gx 1 /gy -.35 /smile -.25 /brow .7 /lid .25 /lean 5 /tilt -.5 /hip [4 98] >> hears P def                       % that patch
+/mine << /gx .75 /gy -.95 /smile -.35 /brow .45 /asym -.3 /lid -.2 /lean 7 /tilt -.3 >> sees P def                       % my last one
+/well << /gx 1 /gy .1 /smile .5 /brow .6 /asym .3 /lid -.15 /lean 0 /tilt .3 /hip [0 102] >> mine P def
+/over_ << /handR 150 150 -40 grip /tip [214 74] /gx .7 /gy -.5 /brow .3 >> well P def
+/address << /two 1 /turn .95 /gx .8 /gy -.85 /smile .5 /brow .2 /asym -.2 /lid -.25 /tilt -.5 /lean 11 /hip [-2 98] /footL [-58 21 0 1] /footR [22 21 0 1]
+  /backL true /handL 161 90 207 8 -62 upper /holdL { hook } /holdR null /armL -.4 /handR 161 90 -62 grip /armR -.3 /tip [207 8] /crook /putt >> over_ P def
+/back_ << /lean 4 /hip [-16 96] /squash .96 /handL 122 84 136 34 -84 upper /handR 122 84 -84 grip /tip [136 34] >> address P def
+/hit_ << /lean 14 /hip [8 100] /handL 184 102 207 10 -56 upper /handR 184 102 -46 grip /tip [207 10] >> address P def
+/follow << /handL 184 102 234 34 -50 upper /tip [234 34] /gx 1 /gy -.4 /brow .9 /lid .4 /smile .2 /lean 4 /hip [6 108] /squash 1.06 >> hit_ P def
+/gather << /gx 1 /gy -.5 /smile .7 /brow .8 /lean -2 /hip [0 106] /backL false /handL [70 84 120 1 /hold] /armL -.3 /holdL { stick } /handR [112 120 -60 1 /relax] /armR -.5 /holdR null >> follow P def      % it goes back to its own hand across him
+/joy << /gx 1 /gy 0 /smile 1 /jaw .5 /brow .7 /lid .2 /lean -6 /hip [0 110] /squash 1.05 /backL false /handL [-104 92 180 1 /hold] /armL -1 /holdL { stick } /handR [116 176 -20 1 /open] /armR -1 /holdR null >> follow P def
+/hail << /jaw 0 /blink 1 /smile .8 /doff .735 /lean 14 /hip [0 98] /squash .98 /handR [110 118 -170 -1 /relax] >> joy P def
+/hail2 << /lean 17 /hip [1 95] /squash .955 /tilt -.5 >> hail P def      % a breath, down there
+/done_ << /blink 0 /doff 0 /handR [118 96 -176 -1 /relax] /armR .8 /gx .9 /gy .1 /lean -3 /hip [0 104] >> hail P def
+/off_ << /turn -.6 /gx -.4 /gy .4 /smile .9 /lean 5 /tilt .2 /brow .5 /handL [-100 104 176 1 /hold] /handR [104 110 -170 -1 /relax] /footL [-34 21 0 -1] /footR [32 21 0 -1] /armR .8 >> done_ P def
+% ---- the clock: /drop he misses it, /caught the crook is round it, /strike, /plunk
+/drop 6.2 def /caught 7.55 def /strike 15.5 def /plunk 16.35 def
+/Acts [ [0 0 stroll /cut]
+  [4.6 4.9 listen /ease] [5.0 5.15 flip /snap] [5.25 5.5 listen /ease] [5.7 5.85 flip /snap] [drop .1 sub drop .06 add fumble /over]
+  [6.5 6.72 cross_ /ease] [6.74 6.88 both_ /ease] [6.96 7.34 reach /wind] [7.9 8.2 whew /ease] [8.5 9.0 drag_ /ease] [9.5 9.8 hears /ease] [10.2 10.5 sees /ease] [12.15 12.45 mine /ease] [13.2 13.6 well /ease]
+  [14.1 14.35 over_ /ease] [14.35 14.65 address /ease] [14.95 15.3 back_ /ease] [15.36 strike hit_ /drop] [strike strike .2 add follow /snap]
+  [plunk .05 add plunk .3 add gather /ease] [plunk .3 add plunk .65 add joy /over] [17.2 17.9 hail /ease] [17.95 18.35 hail2 /ease] [18.7 19.3 done_ /ease] [19.5 19.9 off_ /ease] ] def
+/su { dup 0 lt { pop 0 } if dup 1 gt { pop 1 } if } bind def
+/sm { su dup dup mul exch 2 mul 3 exch sub mul } bind def
+/tw { 3 dict begin /b_ exch def /a_ exch def a_ sub b_ a_ sub div sm end } bind def
+/hump { su dup 1 exch sub mul 4 mul } bind def
+% where he is: in on his own feet, and out on them
+/In 4.4 def /Out 19.9 def /pace 4 24 mul .8 div Z mul def
+/lx { tt In lt { 196 In tt sub pace mul sub } { tt Out gt { 196 tt Out sub pace mul sub } { 196 } ifelse } ifelse } bind def
+% ---- the penny: x y turn
+/cent { % -> x y
+  tt drop lt {
+    /h_ now_ /handR get def /th tt 2.9 lt { 0 } { tt 4.5 lt { tt 2.9 sub .8 div dup floor sub hump 62 mul } { tt 5.1 ge tt 5.6 lt and { tt 5.1 sub .5 div hump 84 mul } { tt 5.8 ge { tt 5.8 sub .52 div hump 110 mul } { 0 } ifelse } ifelse } ifelse } ifelse def
+    lx h_ 0 get 8 add Z mul add 58 h_ 1 get 62 add th add Z mul add }
+  { tt drop .32 add lt { /u tt drop sub .32 div def /h_ Acts drop rh.play /handR get def      % from where it was when he missed it
+      /x0_ h_ 0 get 8 add Z mul lx add def /y0_ h_ 1 get 62 add drop 5.8 sub .52 div hump 110 mul add Z mul 58 add def
+      x0_ 382 x0_ sub u mul add y0_ 91 y0_ sub u .6 mul u u mul .4 mul add mul add }
+    { tt drop .64 add lt { /u tt drop .32 add sub .32 div def 382 u 46 mul add 91 u hump 46 mul add }
+      { tt strike lt {
+          tt 8.5 lt { /u tt drop .64 add sub caught drop .64 add sub div su def 428 u 2 u sub mul 116 mul add 91 }
+          { 544 tt 8.5 9.0 tw 58 mul sub 91 } ifelse }
+        { /u tt strike sub plunk strike sub div su def u .5 lt { 486 u 2 mul 78 mul add 91 } { /v u .5 sub 2 mul def 564 v 82 mul add 91 v 34 mul add v hump 86 mul add } ifelse } ifelse } ifelse } ifelse } ifelse } bind def
+/scene {
+  /tt now def
+  now 2.4 lt { % ---- the card: the penny is in the title already
+    hp.dark rh.tone 0 0 960 720 rectfill
+    /F_ /Bijou rh.bijou 18 rh.inflate def F_ 150 scalefont setfont hp.pale rh.tone
+    /u_ now 1.75 sub .5 div su def
+    (NE) 462 430 moveto show (RED CENT) 480 250 rh.cshow F_ 34 scalefont setfont hp.stone rh.tone (A RubberHose Picture in Two Colours) 480 150 rh.cshow
+    gsave 386 482 u_ u_ mul 620 mul sub u_ hump 60 mul add translate 2.15 dup scale now .4 sub 3 mul su 360 mul u_ -200 mul add penny grestore
+  } {
+    % what he sees, close: the patch. It is why he does it, so nobody may miss it
+    /near tt 10.6 ge tt 12.0 lt and def
+    gsave near { 480 330 translate 2.7 2.7 scale -628 -92 translate hatter.set orc.shades } { /street { hatter.set orc.shades } cachedlayer } ifelse
+    % ---- the busker: in time, but for the moment when it lands
+    /q_ tt plunk sub def /rest_ q_ 0 gt q_ .7 lt and def /bt q_ .7 gt { .25 } { .5 } ifelse def
+    /bk.in rest_ { 20 } { tt 4 bt mul div 360 mul sin 14 mul 8 add q_ .7 gt { tt 720 mul sin 5 mul add } if } ifelse def
+    /bk.tap rest_ { 0 } { tt bt 2 mul div dup floor sub 360 mul sin dup 0 lt { pop 0 } if 15 mul } ifelse def
+    gsave 764 42 translate busker.draw grestore
+    /hs q_ 0 gt q_ .4 lt and { q_ 900 mul cos 1 q_ .4 div sub mul .1 mul } { 0 } ifelse def
+    gsave 646 42 translate -3 rotate 1 hs add 1 hs sub scale busker.hat grestore
+    % ---- him, and it
+    /now_ Acts tt rh.play def
+    tt In lt { /now_ now_ tt In sub .8 24 17 1 rh.strut def } if
+    tt Out gt { /now_ now_ tt Out sub .8 24 24 -1 rh.strut def } if
+    tt Out lt tt In gt and { /now_ now_ tt q_ .7 gt { .5 } { 1 } ifelse tt 9 gt tt 15 lt and { 1.6 } { 3 } ifelse rh.bounce def } if
+    gsave lx 58 translate Z dup scale
+      gsave hp.dark rh.tone .6 setalpha newpath now_ /hip get 0 get -4 104 9 rh.oval fill grestore
+      /here_ matrix currentmatrix def
+      << now_ { } forall >> [ 3.3 9.4 12.9 14.0 19.2 ] tt rh.blinks /him exch def grestore
+    /coin { cent /cy exch def /cx exch def
+      cy 92 lt { [ cx 24 sub 66 .5 cx 4 sub 62 3.6 cx 28 add 66 .5 ] hp.dark .7 rh.pencil } if
+      tt plunk lt { gsave tt strike .66 add gt { newpath 0 118 960 600 rectclip newpath } if cx cy translate cx -2.4 mul tt drop lt { pop tt 620 mul } if penny grestore } if } def
+    coin
+    gsave lx 58 translate Z dup scale him lucky.draw grestore
+    % marks for what goes too fast to see
+    tt strike sub dup 0 gt exch .16 lt and { rh.ink rh.tone [ [ 438 78 .5 458 79 1.8 474 80 .5 ] [ 430 94 .5 452 95 2 470 96 .5 ] ] rh.marks } if
+    q_ 0 ge q_ .4 lt and { gsave 646 132 translate q_ .4 div 20 52 7 rh.burst grestore } if
+    tt 10 mul floor cvi 7 mul hatter.rain
+    grestore
+    now 2.9 lt { 0 0 960 720 300 300 now 2.4 sub .5 div sm 760 mul rh.iris } if
+    now 22.8 gt { 0 0 960 720 648 104 1 now 22.8 sub 1.1 div sm sub 700 mul 54 add 1 now 24.2 sub .3 div sm sub mul rh.iris } if
+  } ifelse
+} def

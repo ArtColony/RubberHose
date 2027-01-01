@@ -1,0 +1,26 @@
+%!PS
+% RubberHose paints: colour for the cast, and what a colour scheme is made of. Needs lib/ink.ps; use with
+% a process from lib/stock.ps. Colours are paint as it left the jar: the process decides what prints.
+%
+%   rh.castpaints                 a dictionary for rh.paints: the original cast in everyday colours
+%   <<changes>> base rh.repaint   another: the base with some paints changed, and the base left alone
+%   rh.wheel                      six plain hues, for testing what a process can see
+% A figure keeps one large colour and one small one that answers it. Gloves and eyes stay white.
+/rh.castpaints <<
+  /tongue [.80 .36 .32]
+  % Inkwell: petrol beret, vermilion bow. The bottle is ink, and stays ink
+  /inkwell:beret [.10 .46 .50] /inkwell:bow [.86 .24 .16] /inkwell:stripe [1 .93 .80]
+  /inkwell:label [1 .94 .80] /inkwell:rule [.72 .46 .34] /inkwell:cork [.80 .58 .38] /inkwell:lip [.74 .86 .84]
+  /inkwell:quill [1 .98 .93] /inkwell:vane [.66 .78 .80] /inkwell:shoe [.72 .40 .24] /inkwell:sole [.30 .17 .12]
+  /inkwell:handle [.80 .55 .33] /inkwell:ferrule [.86 .84 .78] /inkwell:board [.84 .62 .40]
+  /inkwell:dab1 [.12 .12 .14] /inkwell:dab2 [.16 .34 .70] /inkwell:dab3 [.86 .24 .16] /inkwell:dab4 [1 .97 .9] /inkwell:dab5 [.96 .76 .24]
+  % Lucky: ivory with cold shadow, a straw boater, a red ribbon, and spats the colour of fog
+  /lucky:front [1 .97 .88] /lucky:right [.52 .62 .66] /lucky:left [.76 .80 .78] /lucky:top [1 .93 .78] /lucky:under [.34 .44 .50] /lucky:back [.66 .72 .72]
+  /lucky:straw [.94 .78 .46] /lucky:crown [.97 .84 .54] /lucky:ribbon [.82 .20 .14] /lucky:cane [.84 .62 .36]
+  /lucky:spat [.84 .88 .86] /lucky:sole [.40 .22 .15]
+  % Professor Hoot: evening black, a bill and feet of old orange, and a red book
+  /hoot:belly [.80 .66 .50] /hoot:tabs [1 .97 .9] /hoot:neck [.56 .44 .36] /hoot:lid [.78 .60 .46] /hoot:leg [.56 .42 .34]
+  /hoot:face [1 .95 .84] /hoot:bill [.93 .56 .20] /hoot:billunder [.76 .38 .14] /hoot:foot [.94 .60 .26] /hoot:book [.66 .16 .14] /hoot:glass [.78 .90 .92]
+>> def
+/rh.repaint { dup length 40 add dict copy exch { 2 index 3 1 roll put } forall } bind def
+/rh.wheel << /red [.85 .16 .12] /orange [.93 .52 .14] /yellow [.97 .84 .22] /green [.30 .58 .24] /blue [.18 .34 .74] /violet [.48 .26 .58] >> def
