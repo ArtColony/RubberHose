@@ -42,7 +42,7 @@
 /gather << /gx 1 /gy -.5 /smile .7 /brow .8 /lean -2 /hip [0 106] /backL false /handL [70 84 120 1 /hold] /armL -.3 /holdL { stick } /handR [112 120 -60 1 /relax] /armR -.5 /holdR null >> follow P def      % it goes back to its own hand across him
 /joy << /gx 1 /gy 0 /smile 1 /jaw .5 /brow .7 /lid .2 /lean -6 /hip [0 110] /squash 1.05 /backL false /handL [-104 92 180 1 /hold] /armL -1 /holdL { stick } /handR [116 176 -20 1 /open] /armR -1 /holdR null >> follow P def
 /hail << /jaw 0 /blink 1 /smile .8 /doff .735 /lean 14 /hip [0 98] /squash .98 /handR [110 118 -170 -1 /relax] >> joy P def
-/done_ << /blink 0 /doff 0 /gx .9 /gy .1 /lean -3 /hip [0 104] >> hail P def
+/done_ << /blink 0 /doff 0 /handR [118 96 -176 -1 /relax] /armR .8 /gx .9 /gy .1 /lean -3 /hip [0 104] >> hail P def
 /off_ << /turn -.6 /gx -.4 /gy .4 /smile .9 /lean 5 /tilt .2 /brow .5 /handL [-100 104 176 1 /hold] /handR [104 110 -170 -1 /relax] /footL [-34 21 0 -1] /footR [32 21 0 -1] /armR .8 >> done_ P def
 % ---- the clock: /drop he misses it, /stop the crook is round it, /strike, /plunk
 /drop 6.2 def /stop 7.55 def /strike 15.5 def /plunk 16.35 def
@@ -99,7 +99,7 @@
       << now_ { } forall >> [ 3.3 9.4 12.9 14.0 19.2 ] tt rh.blinks /him exch def grestore
     /coin { cent /cy exch def /cx exch def
       cy 92 lt { [ cx 24 sub 66 .5 cx 4 sub 62 3.6 cx 28 add 66 .5 ] hp.dark .7 rh.pencil } if
-      tt plunk lt { gsave tt strike .45 add gt { newpath 0 118 960 600 rectclip newpath } if cx cy translate cx -2.4 mul tt drop lt { pop tt 620 mul } if penny grestore } if } def
+      tt plunk lt { gsave tt strike .66 add gt { newpath 0 118 960 600 rectclip newpath } if cx cy translate cx -2.4 mul tt drop lt { pop tt 620 mul } if penny grestore } if } def
     coin
     gsave lx 58 translate Z dup scale him lucky.draw grestore
     % marks for what goes too fast to see
