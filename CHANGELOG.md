@@ -6,6 +6,7 @@
   two kinds of two-colour. With no paints chosen every earlier picture is the same, byte for byte.
 - **New ways of working.** Silhouettes in cut card (`lib/shadow.ps`) and posters in flat inks (`lib/press.ps`).
 - **Pictures.** *A Borrowed Blue*, *Spillproof* and a sheet of the cast printed three ways; and two films with their own music, *Two O's*, 20 seconds in silhouette, and *One Red Cent*, 25 seconds in two colours.
+- **Sound.** The owner says the music is fine.
 - [Where the style could go next](docs/styles.md), from advice by one of the reviewers, with its history checked.
 
 ## 0.1.0-rc.1
