@@ -30,7 +30,8 @@ den() { [ -d build/gamingden ] || { echo "den: SKIPPED (run: python3 scripts/den
 colour() { python3 tests/colour.py; }
 alone() { local out; out=$($B/pscat --headless tests/alone.ps 2>&1); echo "$out" | tail -3; grep -q '^alone: ok$' <<<"$out"; }
 penny() { local out; out=$($B/pscat --headless tests/penny.ps 2>&1); echo "$out" | tail -3; grep -q '^penny: ok$' <<<"$out"; }
+sunday() { python3 tests/sunday.py; }
 guides() { python3 scripts/check_guides.py; }
-pids=(); for t in words still frame filma filmb filmc filmd filme filmf score band packages pages guides den colour alone penny; do $t & pids+=($!); done
+pids=(); for t in words still frame filma filmb filmc filmd filme filmf score band packages pages guides den colour alone penny sunday; do $t & pids+=($!); done
 bad=0; for p in "${pids[@]}"; do wait "$p" || bad=1; done
 [ $bad = 0 ] && echo "all: ok"; exit $bad

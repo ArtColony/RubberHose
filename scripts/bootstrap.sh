@@ -22,3 +22,14 @@ while read -r digest archive; do
   test "$(bin/$name --version)" = "$name $version"
   "bin/$name" --version
 done < ../scripts/engines.sha256
+# Newsprint prints the Sunday page (scripts/sunday.sh). It is fetched at one commit, never copied into this repository. It draws our
+# characters from its own .tools/rubberhose, which here is a link to these very files. Never run its own bootstrap: that undoes the link.
+np=$(cat ../scripts/newsprint.rev)
+if [[ ! -d newsprint/.git || $(git -C newsprint rev-parse HEAD 2>/dev/null) != "$np" ]]; then
+  [[ -d newsprint/.git ]] || git init -q newsprint
+  git -C newsprint sparse-checkout set lib scripts fonts
+  git -C newsprint fetch -q --depth 1 --filter=blob:none https://github.com/ArtColony/newsprint.git "$np"
+  git -C newsprint -c advice.detachedHead=false checkout -q FETCH_HEAD
+fi
+mkdir -p newsprint/.tools && ln -sfn ../../.. newsprint/.tools/rubberhose
+echo "Newsprint ${np:0:7}"

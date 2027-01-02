@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FROM = ["lib/**/*.ps", "cast/**/*.ps", "cast/*/character.json", "gallery/*.ps", "score/*.ps", "fixtures/**/*.ps", "fixtures/**/*.wav", "adapters/**/*.ps",
-        "scripts/band.py", "scripts/den.py", "scripts/package.py", "scripts/render.sh", "scripts/engines.sha256"]
+        "scripts/band.py", "scripts/den.py", "scripts/package.py", "scripts/render.sh", "scripts/engines.sha256", "scripts/sunday.sh", "scripts/newsprint.rev"]
 
 
 def inputs():

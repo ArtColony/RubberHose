@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
-      - run: python3 -m pip install --break-system-packages numpy==2.3.5
+      - run: python3 -m pip install --break-system-packages numpy==2.3.5 pillow==12.2.0
       - run: scripts/bootstrap.sh
       - run: python3 scripts/den.py setup
       - run: tests/run.sh
@@ -29,7 +29,7 @@ jobs:
         with: {persist-credentials: false}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          python3 -m pip install --break-system-packages numpy==2.3.5
+          python3 -m pip install --break-system-packages numpy==2.3.5 pillow==12.2.0
           scripts/bootstrap.sh
       - run: scripts/render.sh
         env:

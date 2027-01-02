@@ -208,6 +208,15 @@
    "score": "score/two-os.ps"
   },
   {
+   "id": "longest-throw",
+   "section": "colour",
+   "title": "Lucky's Longest Throw",
+   "image": "longest-throw.png",
+   "source": "gallery/longest-throw.ps",
+   "alt": "A Sunday comic page. Lucky boasts that nobody tells him where to go. A huge glove throws him down the page, through washing, a cake, a pond, a drum, an awning and a manhole. In the last panel the Professor and Inkwell are playing a board game, and the board is this page. The Professor says: a three.",
+   "text": "A Sunday comic page, as they were from about 1900: numbered panels, flat colour, and a last one that changes the rest. Printed on newsprint by Newsprint, another ArtColony library."
+  },
+  {
    "id": "spillproof",
    "section": "colour",
    "title": "Spillproof",
