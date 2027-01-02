@@ -36,17 +36,23 @@
 /lucky { /s_ exch def /a_ exch def /y_ exch def /x_ exch def /p_ exch def    % pose x y angle scale: x y is the middle of his cube
   gsave x_ y_ translate a_ rotate s_ dup scale 0 -170 translate p_ lucky.draw
     p_ /hip get aload pop translate p_ /lean get rotate 0 66 translate worn grestore } bind def
+/pressed { /sy_ exch def /sx_ exch def gsave 4 copy pop pop translate sx_ sy_ scale 4 2 roll pop pop 0 0 4 2 roll lucky grestore } bind def   % pose x y angle scale across up
 /roll. { /s_ exch def /a_ exch def /tu_ exch def /sp_ exch def /y_ exch def /x_ exch def       % x y spin tumble angle scale: only the cube
   gsave x_ y_ translate a_ rotate s_ dup scale gsave 0 -170 translate
     << lucky.rest { } forall /limbs false /hat false /lean 0 /hip [0 104] /turn 0 /spin sp_ /tumble tu_ /smile -.2 /jaw .9 /roundness .8 /brow .9 /lid .6 >> lucky.draw grestore worn grestore } bind def
 /hat { at lucky.boater grestore } bind def                                   % x y angle scale: the boater, always one step behind
 /whiz { kk mk } bind def
-/say { % np.balloon, and a complaint if it leaves a sloping panel, which np.polypanel does not make
-  dup np.balloonbox /bh_ exch def /bw_ exch def /by_ exch ox_ pop oy_ add def /bx_ exch ox_ add def
-  /bm_ bx_ bw_ 2 div add pp_ 0 get sub pp_ 2 get pp_ 0 get sub div def         % how far along the panel its middle is
-  bx_ pp_ 0 get lt  bx_ bw_ add pp_ 2 get gt or
-  by_ pp_ 1 get pp_ 3 get pp_ 1 get sub bm_ mul add lt or  by_ bh_ add pp_ 7 get pp_ 5 get pp_ 7 get sub bm_ mul add gt or
-    { (BALLOON leaves its panel: ) print dup /Text get == } if np.balloon } bind def
+% does it stay in its panel? np.polypanel does not ask. A foot or a head that slopes is y = c + k x; a shape is clear of it
+% when the most it reaches across that line is. Points are the panel's own.
+/inside { /px_ exch def /py_ exch def /rx_ exch def /ry_ exch def            % y-reach x-reach y x inside bool : a balloon's oval, or a point with no reach
+  /ok_ px_ rx_ sub 0 ge  px_ rx_ add pp_ 2 get pp_ 0 get sub le and def
+  [ [ 1 3 1 ] [ 7 5 -1 ] ] { aload pop /sd_ exch def /j_ exch def /i_ exch def
+    /kl_ pp_ j_ get pp_ i_ get sub pp_ 2 get pp_ 0 get sub div def
+    /far_ rx_ kl_ mul abs 1.714 exp ry_ 1.714 exp add 1 1.714 div exp def      % a balloon is an oval of power 2.4
+    py_ kl_ px_ mul sub pp_ i_ get pp_ 1 get sub sub sd_ mul far_ lt { /ok_ false def } if } forall ok_ } bind def
+/say { dup /bl_ exch def np.balloonbox /bh_ exch def /bw_ exch def /by_ exch def /bx_ exch def      % with the thickness of its line
+  bh_ 2 div 1.9 add bw_ 2 div 1.9 add by_ bh_ 2 div add bx_ bw_ 2 div add inside  0 0 bl_ /Tail get aload pop exch inside and not
+    { (BALLOON leaves its panel: ) print bl_ /Text get == } if bl_ np.balloon } bind def
 /SS 7.6 def
 
 % what he collects
@@ -69,7 +75,7 @@
 % ---- the frame of the page --------------------------------------------------------------------------------------
 /sl .075 def                                   % how steeply the rows run down to the left
 /Y { 32 sub sl mul add } bind def              % y-at-the-left x Y y : along a slope
-% a panel: left right, its foot and its head at the page's left margin; a head of null is level at the given height
+% left right foot head room panel     foot and head are heights at the page's left margin, and slope; flat: its head is level
 /room { /hd exch def /ft exch def /xr exch def /xl exch def
   [ xl ft xl Y  xr ft xr Y  xr hd xr Y  xl hd xl Y ] } bind def
 /flat { /hd exch def /ft exch def /xr exch def /xl exch def [ xl ft xl Y  xr ft xr Y  xr hd  xl hd ] } bind def
@@ -80,7 +86,10 @@
 
 /BF /Ballyhoo rh.font def
 /SF BF 8 rh.inflate 20 kk rh.outline 1 rh.lilt def
-/sound { /tn_ exch def /sz_ exch def /a_ exch def /y_ exch def /x_ exch def gsave x_ y_ translate a_ rotate SF sz_ scalefont setfont tn_ rh.tone 0 0 rh.cshow grestore } bind def   % (words) x y angle size tone
+/sound { /tn_ exch def /sz_ exch def /a_ exch def /y_ exch def /x_ exch def /wd_ exch def gsave x_ y_ translate a_ rotate SF sz_ scalefont setfont
+  /hw_ wd_ stringwidth pop 2 div def true [ [ -1 -.05 ] [ 1 -.05 ] [ -1 .72 ] [ 1 .72 ] ] { aload pop sz_ mul /v_ exch def hw_ mul /u_ exch def
+    0 0 y_ u_ a_ sin mul add v_ a_ cos mul add x_ u_ a_ cos mul add v_ a_ sin mul sub inside and } forall not
+    { (OVERFLOW: a sound leaves its panel: ) print wd_ == } if tn_ rh.tone wd_ 0 0 rh.cshow grestore } bind def   % (words) x y angle size tone
 
 /p1 32 520 828 1076 flat def          /p2 528 832 828 1076 flat def
 /p3 32 290 564 766 room def           /p4 298 560 564 766 room def      /p5 568 832 564 766 room def
@@ -102,8 +111,8 @@ p1 { -10 -10 520 300 lem box
   lucky.rest { .55 /turn S .9 /gx S -.3 /gy S .7 /brow S -.35 /lid S 1 /smile S .55 /jaw S -7 /lean S 1 104 .9 20 /hold H { 0 27 translate 180 rotate 0 -27 translate lucky.cane } /holdR S -1 46 .55 0 /fist H } pose
   dup /footL [ -48 26 14 -1 ] put dup /footR [ 46 21 0 1 ] put 128 120 0 .56 lucky
   % the shadow of a hand: black screened over the wall, the pavement and him, for it is coming his way
-  0 0 0 .38 np.ink gsave 418 196 translate 118 rotate 2.9 dup scale newpath rh.gloves /splay get /Parts get { 2 rh.mark } forall fill grestore
-  gsave 418 196 translate 118 rotate 2.9 dup scale newpath [ [ -14 -6 7 14 -6 7 ] [ 0 -16 9 4 -90 9 ] ] { 2 rh.mark } forall fill grestore
+  0 0 0 .32 np.ink gsave 392 206 translate 128 rotate -2.1 2.1 scale newpath rh.gloves /open get /Parts get { 2.4 rh.mark } forall
+    [ [ -15 -1 8 15 -1 8 ] [ 0 -14 8 6 -90 8 ] ] { 2 rh.mark } forall fill grestore
   << /Text (Nobody tells *Lucky* where to go! | go where | *please!*) /At [252 218] /Tail [172 150] /Size SS >> say
   15 236 (1) no } scene
 
@@ -159,42 +168,51 @@ p5 { -10 -10 300 230 lgr box
   [ [ 30 120 24 52 138 26 76 120 22 ] [ 206 130 22 230 146 24 256 130 22 ] ] { grn mk } forall
   grn [ -5 -5 -5 96 290 96 290 -5 ] f.
   132 52 116 38 kk ov 132 53 113 35.4 ww ov 132 50 103 29 sky ov
-  lucky.rest { -.3 /turn S 1 /smile S .5 /jaw S .6 /brow S -.3 /lid S -1 104 1 0 /open H 1 134 1 0 /splay H false /hat S 0 /lean S { gsave 0 54 translate fish grestore } /overR S } pose
-  gsave newpath -5 60 300 200 rectclip 120 92 4 .5 lucky grestore
-  [ /c 62 50 60 82 72 62 86 92 96 60 112 78 128 54 146 80 160 58 174 92 184 62 198 80 /c 200 50 176 30 132 24 88 30 ] pal 2.4 cel
-  [ [ 52 112 4 ] [ 70 136 3 ] [ 206 112 4 ] [ 222 92 3 ] [ 38 88 3 ] ] { aload pop dup 1.4 add 3 index 3 index 3 -1 roll dup kk ov dup pal ov } forall
-  (SPLASH!) 112 17 4 28 ww sound
-  << /Text (Time for my *bath!*) /At [60 168] /Tail [100 104] /Size SS >> say
-  226 66 14 .4 hat 14 186 (5) no } scene
+  % at his ease, as if he had run it himself: hands behind his head, feet out at the other end
+  [ /c 34 62 20 92 40 84 50 124 66 92 88 132 104 96 126 140 140 96 164 124 172 90 200 112 206 80 230 88 /c 226 62 ] pal 2.4 cel
+  gsave newpath -5 58 300 200 rectclip
+  lucky.rest { .35 /turn S 1 /smile S .25 /jaw S .5 /brow S -.45 /lid S -1 /crown 20 /relax K 1 /crown -20 /relax K false /hat S 0 /lean S } pose
+  dup /footL [ 168 142 66 1 ] put dup /footR [ 222 124 52 1 ] put 96 82 16 .5 /worn { icing } def lucky grestore
+  [ /c 30 62 44 70 62 64 84 72 108 64 130 71 154 64 178 72 202 64 222 69 /c 236 60 216 36 132 22 48 36 ] pal 2.4 cel
+  [ [ 62 52 .6 84 48 1.4 110 50 .6 ] [ 150 46 .6 176 48 1.4 196 54 .6 ] ] { kk mk } forall
+  gsave 214 128 translate -38 rotate .56 dup scale fish grestore
+  [ [ 52 140 4 ] [ 150 152 3 ] [ 190 140 4 ] [ 30 108 3 ] ] { aload pop dup 1.4 add 3 index 3 index 3 -1 roll dup kk ov dup pal ov } forall
+  (SPLASH!) 130 25 4 28 ww sound
+  << /Text (Time for my *bath!*) /At [60 176] /Tail [90 126] /Size SS >> say
+  176 192 -14 .4 hat 14 186 (5) no } scene
 
 % ---- 6. music -------------------------------------------------------------------------------------------------------------
 p6 { -10 -10 300 230 lem box 0 1 13 { /i_ exch def yel [ 140 100 140 340 i_ 25.7 mul cos mul add 100 340 i_ 25.7 mul sin mul add 140 340 i_ 25.7 mul 12 add cos mul add 100 340 i_ 25.7 mul 12 add sin mul add ] f. } for
   brn [ -5 -5 -5 26 300 26 300 -5 ] f. [ -5 26 1 140 27 1.8 290 26 1 ] kk mk
-  [ 88 10 4 104 40 4 ] kk mk [ 196 14 4 178 40 4 ] kk mk
-  140 98 82 82 kk ov 140 98 79 79 red ov 140 98 70 70 kk ov 140 98 68 68 ww ov
-  22.5 45 360 { /i_ exch def gsave 140 98 translate i_ rotate [ 66 0 2.6 86 0 2.6 ] kk mk [ 69 0 1.2 83 0 1.2 ] sun mk grestore } for
-  [ /c 96 128 /c 84 148 /c 112 142 /c 132 160 /c 152 142 /c 184 152 /c 180 120 /c 198 98 /c 182 78 /c 186 48 /c 154 56 /c 136 38 /c 118 56 /c 90 50 /c 98 78 /c 80 98 ] kk 2 cel
-  lucky.rest { .5 /turn S 1 /smile S .9 /jaw S .7 /brow S -.3 /lid S -1 92 1 0 /open H 1 142 1 0 /splay H false /hat S 0 /lean S { gsave 0 54 translate fish grestore } /overR S } pose
-  dup /footL [ -62 40 -40 -1 ] put dup /footR [ 66 44 44 1 ] put 142 104 -8 .5 lucky
-  (BOOM!) 208 20 6 35 red sound
-  << /Text (| *love* music!) /At [44 158] /Tail [110 118] /Size SS >> say
-  40 62 -20 .4 hat 14 186 (6) no } scene
+  % the drum from the side, and him flat on the head of it
+  [ 150 6 3.4 168 34 3.4 ] kk mk [ 246 12 3.4 228 36 3.4 ] kk mk
+  234 92 19 64 kk ov 138 28 96 128 kk box 232 92 18 61.4 red ov 138 30.6 94 122.8 red box
+  [ [ 156 150 186 34 ] [ 186 34 204 150 ] [ 204 150 232 34 ] ] { aload pop /yb_ exch def /xb_ exch def /ya_ exch def /xa_ exch def [ xa_ ya_ 1.3 xb_ yb_ 1.3 ] sun mk } forall
+  [ 226 34 3 246 62 3 249 92 3 246 122 3 226 150 3 ] sun mk
+  144 92 23 66 kk ov 143 92 21.4 63.6 sun ov 137 92 21.4 63 kk ov 136.4 92 19.8 60.6 ww ov
+  92 92 38 88 15 9 np.star ww rh.tone gsave fill grestore kk rh.tone 1.4 setlinewidth stroke
+  lucky.rest { .5 /turn S .6 /smile S 1 /jaw S .9 /brow S .8 /lid S -1 128 1 0 /splay H 1 128 1 0 /splay H false /hat S 0 /lean S { gsave 0 54 translate fish grestore } /overL S } pose
+  dup /footL [ -84 52 -56 -1 ] put dup /footR [ 84 52 56 1 ] put 112 94 4 .5 /worn { rope icing } def .62 1.16 pressed
+    (BOOM!) 214 180 6 34 red sound
+  << /Text (| *love* music!) /At [62 172] /Tail [104 120] /Size SS >> say
+  36 40 -20 .4 hat 14 186 (6) no } scene
 
 % ---- 7. the awning -----------------------------------------------------------------------------------------------------------
 p7 { -10 -10 280 240 ros box
-  [ [24 130] [104 130] [184 130] ] { aload pop 2 copy 40 52 kk box 2 add exch 2 add exch 36 48 pal box } forall
+  [ [24 120] [184 128] ] { aload pop 2 copy 40 52 kk box 2 add exch 2 add exch 36 48 pal box } forall
   tan [ 20 -5 20 46 230 52 230 -5 ] f. sky [ 34 0 34 40 110 42 110 0 ] f. sky [ 128 0 128 42 214 46 214 0 ] f.
   % striped canvas, and the dent he puts in it
   /tp { 3.5 sub abs 2.6 div dup 1 gt { pop 1 } if 180 mul 90 sub sin 1 add 17 mul 64 add } def
   0 1 6 { /i_ exch def /xl_ 12 i_ 32.5 mul add def /xr_ xl_ 32.5 add def
     [ /c xl_ i_ tp /c xr_ i_ 1 add tp /c xr_ 48 xr_ 8 sub 37 xl_ 16 add 33 xl_ 8 add 37 /c xl_ 48 ] true rh.form i_ 2 mod 0 eq { red } { ww } ifelse 2.2 rh.cel
     [ xl_ 48 .5 xl_ 16 add 47 1 xr_ 48 .5 ] kk mk } for
-  lucky.rest { .4 /turn S 1 /smile S .9 /jaw S 1 /brow S .3 /lid S -1 98 1 0 /open H 1 126 1 0 /splay H false /hat S 0 /lean S { gsave 0 54 translate fish grestore } /overR S } pose
-  dup /footL [ -50 40 -30 -1 ] put dup /footR [ 52 30 30 1 ] put 124 134 6 .44 lucky
-  [ 96 78 .5 92 92 1.6 92 106 .5 ] whiz [ 126 72 .5 126 82 1.8 127 92 .5 ] whiz [ 158 78 .5 162 92 1.6 162 106 .5 ] whiz
+  lucky.rest { .4 /turn S 1 /smile S .7 /jaw S 1 /brow S .3 /lid S -1 42 .9 0 /open H 1 42 .9 0 /open H false /hat S 0 /lean S } pose
+  dup /footL [ -24 4 -58 -1 ] put dup /footR [ 26 -2 58 1 ] put 124 156 -4 .44 .8 1.34 pressed
+  gsave 46 150 translate 24 rotate .5 dup scale fish grestore
+  [ [ 88 92 .5 86 116 1.8 88 140 .5 ] [ 160 92 .5 163 116 1.8 161 140 .5 ] [ 100 84 .5 99 98 1.5 100 112 .5 ] [ 149 84 .5 150 98 1.5 149 112 .5 ] ] { whiz } forall
   (BOING!) 124 15 4 30 yel sound
-  << /Text (Higher, *please!*) /At [72 182] /Tail [106 124] /Size SS >> say
-  214 106 18 .4 hat 14 184 (7) no } scene
+  << /Text (Higher, *please!*) /At [204 196] /Tail [146 158] /Size SS >> say
+  206 118 18 .4 hat 14 184 (7) no } scene
 
 % ---- 8. the hole --------------------------------------------------------------------------------------------------------------
 p8 { -10 -10 300 240 lil box
@@ -238,13 +256,13 @@ p9 { -10 -10 830 350 grn box
   [ 770 610 440 270 96 ] { dup dup 766 exch Y 30 add pip dup 502 exch Y 30 add pip } forall
   % the two of them
   hoot.rest { .55 /turn S .7 /gx S -.6 /gy S 1 /specs S .35 /jaw S .3 /smile S 1 74 .8 10 /open H } pose gsave 116 16 translate .74 dup scale hoot.draw grestore
-  inkwell.rest { -.55 /turn S -.7 /gx S -.5 /gy S -.9 /brow S -.3 /lid S -.7 /smile S .7 /jaw S -1 92 .92 50 /splay H 1 -26 .6 0 /fist H } pose gsave 690 14 translate .78 dup scale inkwell.draw grestore
+  inkwell.rest { -.55 /turn S -.7 /gx S -.5 /gy S -1 /brow S -.1 /lid S -1 /smile S 1 /jaw S -1 92 .92 50 /splay H 1 -26 .6 0 /fist H } pose gsave 690 14 translate .78 dup scale inkwell.draw grestore
   % and the one they threw
   /worn { rope gsave 32 -30 translate .74 dup scale icing grestore } def
   lucky.rest { .25 /turn S 24 /tumble S .9 /smile S .3 /jaw S .5 /brow S -.3 /lid S false /hat S -1 50 .7 0 /fist H 1 120 1 0 /open H { gsave 0 54 translate fish grestore } /overR S } pose 386 106 0 .46 lucky
   << /Text (A *three.*) /At [246 226] /Tail [184 190] /Size 9 >> say
   << /Text (All that for a *three?!* Throw him *again!*) /At [546 254] /Tail [646 168] /Size 9 >> say
-  << /Text (Just where | *meant* to go!) /At [376 226] /Tail [388 154] /Size 8 >> say
+  << /Text (Just where | *meant* to go!) /At [376 226] /Tail [388 184] /Size 8 >> say
   456 190 24 .4 hat [ 460 214 .4 467 228 1.4 470 244 .4 ] whiz [ 474 210 .4 482 223 1.4 486 240 .4 ] whiz
   14 228 (9) no } scene
 

@@ -10,7 +10,7 @@ mostly against secondary sources and by extracts, so treat a date as good to a y
 |---|---|---|---|---|
 | 1 | Silhouette film, Germany, 1920s | Jointed card, black, in profile; all the acting is in the edge; light comes through tissue | *Two O's*: Hoot hoots back the letters a sign has lost | Film made, 20 s |
 | 2 | Object poster (Sachplakat), Germany, from about 1906 | One object, one flat ground, one word, two or three inks | *Spillproof* | Made |
-| 3 | Sunday colour comic page, United States, 1900-1930 | A black outline plate over red, blue and yellow; a big masthead; the last panel changes the rest | *Lucky's Longest Throw*: a die rolls down the page through the gutters | |
+| 3 | Sunday colour comic page, United States, 1900-1930 | A black outline plate over red, blue and yellow; a big masthead; the last panel changes the rest | *Lucky's Longest Throw*: a die rolls down the page through the gutters, and the page is a board game | Made, and printed by [Newsprint](https://github.com/ArtColony/newsprint) |
 | 4 | Cut patterned paper (chiyogami) film, Japan, from 1926 | Patterned paper, visible cut edges, profile action | *The Professor's Library*: books unfold into birds. Our own patterns only | |
 | 5 | Stencil-coloured fashion plate (pochoir), Paris, 1912-1925 | Fine line, flat hand-stencilled colour, much bare paper | *The Autumn Collection*: six impossible bows | |
 | 6 | Film painted without a camera, Britain, 1935 | Streaks, dots and cells in time with music; sudden lettering | *Special Delivery*: the word POST comes apart | |

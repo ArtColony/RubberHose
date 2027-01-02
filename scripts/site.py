@@ -64,6 +64,8 @@ def piece(i):
     else:
         src = B / i["image"]
         fresh("stills")
+        if not src.is_file():
+            raise SystemExit(f"{src.name} is missing: run scripts/render.sh")
         shutil.copy(src, OUT)
         w, h = size(src)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vf", "scale=1200:-2:flags=lanczos", "-q:v", "3", str(OUT / f"{k}.jpg")], check=True)
