@@ -51,7 +51,7 @@
     /far_ rx_ kl_ mul abs 1.714 exp ry_ 1.714 exp add 1 1.714 div exp def      % a balloon is an oval of power 2.4
     py_ kl_ px_ mul sub pp_ i_ get pp_ 1 get sub sub sd_ mul far_ lt { /ok_ false def } if } forall ok_ } bind def
 /say { dup /bl_ exch def np.balloonbox /bh_ exch def /bw_ exch def /by_ exch def /bx_ exch def      % with the thickness of its line
-  bh_ 2 div 1.9 add bw_ 2 div 1.9 add by_ bh_ 2 div add bx_ bw_ 2 div add inside  0 0 bl_ /Tail get aload pop exch inside and not
+  bh_ 2 div 1.9 add bw_ 2 div 1.9 add by_ bh_ 2 div add bx_ bw_ 2 div add inside  .9 .9 bl_ /Tail get aload pop exch inside and not
     { (BALLOON leaves its panel: ) print bl_ /Text get == } if bl_ np.balloon } bind def
 /SS 7.6 def
 
@@ -86,9 +86,11 @@
 
 /BF /Ballyhoo rh.font def
 /SF BF 8 rh.inflate 20 kk rh.outline 1 rh.lilt def
-/sound { /tn_ exch def /sz_ exch def /a_ exch def /y_ exch def /x_ exch def /wd_ exch def gsave x_ y_ translate a_ rotate SF sz_ scalefont setfont
-  /hw_ wd_ stringwidth pop 2 div def true [ [ -1 -.05 ] [ 1 -.05 ] [ -1 .72 ] [ 1 .72 ] ] { aload pop sz_ mul /v_ exch def hw_ mul /u_ exch def
-    0 0 y_ u_ a_ sin mul add v_ a_ cos mul add x_ u_ a_ cos mul add v_ a_ sin mul sub inside and } forall not
+/sound { /tn_ exch def /sz_ exch def /a_ exch def /y_ exch def /x_ exch def /wd_ exch def gsave /cm_ matrix currentmatrix def x_ y_ translate a_ rotate SF sz_ scalefont setfont
+  /ft_ SF def /b_ sz_ .028 mul def /in_ true def wd_ stringwidth pop -2 div sz_ .001 mul dup scale 1000 mul sz_ div 0 translate      % b_: how far a letter's fat and its border reach past its outline
+  wd_ { /gn_ exch StandardEncoding exch get def newpath gn_ ft_ /P get exec ft_ /W get gn_ exch exec /adv_ exch def
+    gsave cm_ setmatrix flattenpath /see_ { b_ b_ 4 2 roll exch inside not { /in_ false def } if } def { see_ } { see_ } { } { } pathforall grestore adv_ 0 translate } forall
+  cm_ setmatrix x_ y_ translate a_ rotate newpath in_ not
     { (OVERFLOW: a sound leaves its panel: ) print wd_ == } if tn_ rh.tone wd_ 0 0 rh.cshow grestore } bind def   % (words) x y angle size tone
 
 /p1 32 520 828 1076 flat def          /p2 528 832 828 1076 flat def
