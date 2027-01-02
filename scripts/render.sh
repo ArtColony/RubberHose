@@ -18,6 +18,7 @@ $B/psanim frame - --at 12.85 -o build/take-film.png < $F & pids+=($!)
 ($B/pscat --headless score/motion-lab.ps | python3 scripts/band.py - build/motion-lab.wav --seconds 50) & pids+=($!)
 ($B/pscat --headless score/sure-thing.ps | python3 scripts/band.py - build/sure-thing.wav --seconds 57) & pids+=($!)
 for p in "${pids[@]}"; do wait "$p"; done
+scripts/sunday.sh gallery > /dev/null
 echo "$NOW" > build/stills.src
 $B/psanim sheet - --from 0.2 --to 21.5 --count 66 --cols 6 --thumb 320 -o build/film-sheet.png < $F & a=$!
 $B/psanim sheet - --from 11.6 --to 14.1 --count 30 --cols 6 --thumb 320 -o build/take-twos.png < $F & b=$!

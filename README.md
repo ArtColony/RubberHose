@@ -19,7 +19,8 @@ and two characters talking, and *A Night at the Den*, in which Lucky and Hoot pl
 ![Inkwell paints a modest likeness](reviews/candidates/11/wet-paint.png)
 
 ```sh
-scripts/bootstrap.sh     # pinned pscat 0.8.0 and psanim 0.4.0, checksummed, into .tools/
+scripts/bootstrap.sh     # pinned pscat 0.8.0 and psanim 0.4.0, checksummed, and Newsprint, into .tools/
+python3 -m pip install numpy pillow     # the band needs the first, the Sunday page the second
 scripts/render.sh        # every piece into build/
 python3 scripts/site.py  # the gallery page, from those, into build/site/
 scripts/studio.sh        # talk to them: a window with a microphone and voices (Apple Silicon)
